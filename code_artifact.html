@@ -1,0 +1,2293 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تحليلات الأعمال والتنقيب في البيانات - Eng Rahma ayman</title>
+  
+  <!-- خطوط Google Fonts العربية (Cairo & Tajawal) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  
+  <!-- مكتبة Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- إعدادات Tailwind المخصصة -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            slatebg: {
+              950: '#090d16',
+              900: '#0f172a',
+              800: '#1e293b',
+              700: '#334155',
+              600: '#475569'
+            },
+            brand: {
+              indigo: '#6366f1',
+              cyan: '#38bdf8',
+              emerald: '#10b981',
+              amber: '#f59e0b'
+            }
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            tajawal: ['Tajawal', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0f172a;
+      color: #f1f5f9;
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* شريط تمرير مخصص */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #6366f1;
+    }
+
+    /* تأثيرات البطاقات والخيارات */
+    .chapter-card {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .chapter-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 35px -15px rgba(0, 0, 0, 0.7), 0 0 25px rgba(99, 102, 241, 0.16);
+    }
+
+    .option-card {
+      transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .option-card:hover {
+      transform: translateY(-2px);
+      border-color: #38bdf8;
+      background-color: rgba(56, 189, 248, 0.09);
+    }
+    .option-selected {
+      border-color: #10b981 !important;
+      background-color: rgba(16, 185, 129, 0.14) !important;
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.2);
+    }
+
+    /* تنسيق الطباعة لإخراج الشهادة فقط */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #certificate-print-area,
+      #certificate-print-area * {
+        visibility: visible;
+      }
+      #certificate-print-area {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #ffffff;
+        z-index: 9999;
+      }
+      #certificate-canvas {
+        max-width: 100%;
+        max-height: 100%;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-brand-indigo selection:text-white">
+
+  <!-- ============================================================ -->
+  <!-- الشريط العلوي الثابت                                          -->
+  <!-- ============================================================ -->
+  <header class="sticky top-0 z-40 bg-slatebg-900/95 backdrop-blur-md border-b border-slatebg-700/80 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div id="header-brand-btn" class="flex items-center gap-3 cursor-pointer group">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-indigo via-brand-cyan to-brand-emerald flex items-center justify-center text-slatebg-950 font-black text-xl shadow-md group-hover:scale-105 transition">
+          📊
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-black text-white leading-tight group-hover:text-brand-cyan transition">
+            تحليلات الأعمال والتنقيب في البيانات
+          </h1>
+          <p id="header-subtitle" class="text-xs sm:text-sm text-slate-300 font-semibold">
+            <span dir="ltr" class="inline-block font-bold text-brand-cyan">Eng Rahma ayman</span> • المستوى الرابع - نظم معلومات الأعمال
+          </p>
+        </div>
+      </div>
+
+      <!-- أزرار سريعة أثناء الاختبار أو المراجعة -->
+      <div id="header-actions" class="hidden flex items-center gap-2 sm:gap-3">
+        <button
+          id="header-summary-btn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl bg-slatebg-800 hover:bg-slatebg-700 text-brand-cyan border border-brand-cyan/40 hover:border-brand-cyan text-xs sm:text-sm font-bold transition flex items-center gap-1.5 shadow-sm"
+        >
+          <span>📖</span>
+          <span>قراءة الملخص</span>
+        </button>
+
+        <button
+          id="header-home-btn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl bg-slatebg-800 hover:bg-rose-500/15 text-slate-200 hover:text-rose-300 border border-slatebg-700 hover:border-rose-400/40 text-xs sm:text-sm font-bold transition flex items-center gap-1.5"
+        >
+          <span>🏠</span>
+          <span>الرئيسية</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================ -->
+  <!-- المحتوى الرئيسي للتطبيق                                      -->
+  <!-- ============================================================ -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-8 sm:py-12">
+
+    <!-- 1. الواجهة الرئيسية (Dashboard) -->
+    <section id="home-screen" class="space-y-10">
+      <!-- قسم الترحيب ومعلومات المقرر -->
+      <div class="text-center max-w-4xl mx-auto space-y-4">
+        <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-brand-indigo/15 text-indigo-300 border border-brand-indigo/30 text-xs sm:text-sm font-extrabold">
+          <span>🎓 المستوى الرابع — نظم معلومات الأعمال</span>
+          <span class="text-slate-500">|</span>
+          <span dir="ltr" class="text-brand-cyan font-black tracking-wide">Eng Rahma ayman</span>
+        </div>
+
+        <h2 class="text-3xl sm:text-5xl font-black text-white leading-tight">
+          منصة <span class="text-transparent bg-clip-text bg-gradient-to-l from-brand-cyan via-brand-indigo to-brand-emerald">تحليلات الأعمال والتنقيب في البيانات</span>
+        </h2>
+
+        <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+          اختر الفصل الدراسي المناسب لمراجعة <strong class="text-white">الملخص البسيط</strong> قبل الاختبار، أو الدخول مباشرة إلى <strong class="text-brand-cyan">الاختبار التفاعلي (20 سؤالاً)</strong> والحصول على شهادة تقدير فورية باسمك عند تحقيق <strong class="text-amber-300">18 من 20 فأكثر</strong>.
+        </p>
+      </div>
+
+      <!-- شبكة الفصول الثلاثة -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+
+        <!-- بطاقة الفصل الأول -->
+        <div class="chapter-card bg-slatebg-800 border-2 border-slatebg-700 hover:border-brand-indigo/70 rounded-3xl p-6 sm:p-7 shadow-2xl flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-28 h-28 bg-brand-indigo/10 rounded-br-full pointer-events-none"></div>
+
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="px-3.5 py-1 rounded-full bg-brand-indigo/20 text-indigo-300 border border-brand-indigo/40 text-xs font-extrabold">
+                الفصل الأول
+              </span>
+              <span class="text-xs font-bold text-slate-300 bg-slatebg-900 px-3 py-1 rounded-lg border border-slatebg-700">
+                20 سؤالاً
+              </span>
+            </div>
+
+            <div class="flex items-start gap-3.5 mb-4">
+              <div class="w-13 h-13 p-3 rounded-2xl bg-slatebg-900 border border-brand-indigo/40 flex items-center justify-center text-2xl shrink-0">
+                📈
+              </div>
+              <div>
+                <h3 class="text-xl font-black text-white mb-1.5 leading-snug">
+                  أساسيات تحليلات الأعمال
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  مفهوم تحليلات الأعمال، عناصرها الأساسية (جمع البيانات، التحليل الوصفي والتشخيصي والتنبؤي، عرض النتائج)، والبيانات الضخمة.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 my-5 text-center">
+              <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-xl p-2">
+                <div class="text-white font-extrabold text-xs sm:text-sm">10 أسئلة</div>
+                <div class="text-[11px] text-slate-400">اختياري</div>
+              </div>
+              <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-xl p-2">
+                <div class="text-white font-extrabold text-xs sm:text-sm">10 أسئلة</div>
+                <div class="text-[11px] text-slate-400">صواب وخطأ</div>
+              </div>
+              <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-xl p-2">
+                <div class="text-amber-300 font-extrabold text-xs sm:text-sm">18 / 20</div>
+                <div class="text-[11px] text-slate-400">للشهادة</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 pt-2">
+            <button
+              type="button"
+              onclick="openChapterSummary(1)"
+              class="w-full py-3 px-4 rounded-2xl bg-slatebg-900 hover:bg-slatebg-700 text-indigo-300 hover:text-white border border-brand-indigo/40 font-extrabold text-sm transition flex items-center justify-center gap-2"
+            >
+              <span>📖</span>
+              <span>قراءة الملخص البسيط</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="openNameModal(1)"
+              class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-l from-brand-indigo to-brand-cyan hover:opacity-95 text-white font-black text-sm sm:text-base shadow-lg shadow-brand-indigo/25 transition transform active:scale-[0.99] flex items-center justify-center gap-2"
+            >
+              <span>🚀</span>
+              <span>ابدأ الامتحان الآن</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- بطاقة الفصل الثاني -->
+        <div class="chapter-card bg-slatebg-800 border-2 border-slatebg-700 hover:border-brand-emerald/70 rounded-3xl p-6 sm:p-7 shadow-2xl flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-28 h-28 bg-brand-emerald/10 rounded-br-full pointer-events-none"></div>
+
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="px-3.5 py-1 rounded-full bg-brand-emerald/20 text-emerald-300 border border-brand-emerald/40 text-xs font-extrabold">
+                الفصل الثاني
+              </span>
+              <span class="text-xs font-bold text-slate-300 bg-slatebg-900 px-3 py-1 rounded-lg border border-slatebg-700">
+                20 سؤالاً
+              </span>
+            </div>
+
+            <div class="flex items-start gap-3.5 mb-4">
+              <div class="w-13 h-13 p-3 rounded-2xl bg-slatebg-900 border border-brand-emerald/40 flex items-center justify-center text-2xl shrink-0">
+                🗄️
+              </div>
+              <div>
+                <h3 class="text-xl font-black text-white mb-1.5 leading-snug">
+                  جمع البيانات وتحليلها
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  البيانات الهيكلية وغير الهيكلية، طرق جمع البيانات الأولية والثانوية، قواعد ومستودعات البيانات، إنترنت الأشياء وأدوات التحليل.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 my-5 text-center">
+              <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-xl p-2">
+                <div class="text-white font-extrabold text-xs sm:text-sm">10 أسئلة</div>
+                <div class="text-[11px] text-slate-400">اختياري</div>
+              </div>
+              <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-xl p-2">
+                <div class="text-white font-extrabold text-xs sm:text-sm">10 أسئلة</div>
+                <div class="text-[11px] text-slate-400">صواب وخطأ</div>
+              </div>
+              <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-xl p-2">
+                <div class="text-amber-300 font-extrabold text-xs sm:text-sm">18 / 20</div>
+                <div class="text-[11px] text-slate-400">للشهادة</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 pt-2">
+            <button
+              type="button"
+              onclick="openChapterSummary(2)"
+              class="w-full py-3 px-4 rounded-2xl bg-slatebg-900 hover:bg-slatebg-700 text-emerald-300 hover:text-white border border-brand-emerald/40 font-extrabold text-sm transition flex items-center justify-center gap-2"
+            >
+              <span>📖</span>
+              <span>قراءة الملخص البسيط</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="openNameModal(2)"
+              class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-l from-brand-emerald to-teal-400 hover:opacity-95 text-slatebg-950 font-black text-sm sm:text-base shadow-lg shadow-brand-emerald/25 transition transform active:scale-[0.99] flex items-center justify-center gap-2"
+            >
+              <span>🚀</span>
+              <span>ابدأ الامتحان الآن</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- بطاقة الفصل الثالث -->
+        <div class="chapter-card bg-slatebg-800 border-2 border-slatebg-700 hover:border-brand-amber/70 rounded-3xl p-6 sm:p-7 shadow-2xl flex flex-col justify-between relative overflow-hidden md:col-span-2 lg:col-span-1">
+          <div class="absolute top-0 left-0 w-28 h-28 bg-brand-amber/10 rounded-br-full pointer-events-none"></div>
+
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="px-3.5 py-1 rounded-full bg-brand-amber/20 text-amber-300 border border-brand-amber/40 text-xs font-extrabold">
+                الفصل الثالث
+              </span>
+              <span class="text-xs font-bold text-slate-300 bg-slatebg-900 px-3 py-1 rounded-lg border border-slatebg-700">
+                20 سؤالاً
+              </span>
+            </div>
+
+            <div class="flex items-start gap-3.5 mb-4">
+              <div class="w-13 h-13 p-3 rounded-2xl bg-slatebg-900 border border-brand-amber/40 flex items-center justify-center text-2xl shrink-0">
+                📗
+              </div>
+              <div>
+                <h3 class="text-xl font-black text-white mb-1.5 leading-snug">
+                  أداة تحليلات الأعمال الشائعة (Excel)
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  برنامج Microsoft Excel، التعامل مع ورقة العمل، الصيغ والدوال (SUM, AVERAGE, COUNT, IF)، الجداول المحورية، و Solver.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 my-5 text-center">
+              <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-xl p-2">
+                <div class="text-white font-extrabold text-xs sm:text-sm">10 أسئلة</div>
+                <div class="text-[11px] text-slate-400">اختياري</div>
+              </div>
+              <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-xl p-2">
+                <div class="text-white font-extrabold text-xs sm:text-sm">10 أسئلة</div>
+                <div class="text-[11px] text-slate-400">صواب وخطأ</div>
+              </div>
+              <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-xl p-2">
+                <div class="text-amber-300 font-extrabold text-xs sm:text-sm">18 / 20</div>
+                <div class="text-[11px] text-slate-400">للشهادة</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 pt-2">
+            <button
+              type="button"
+              onclick="openChapterSummary(3)"
+              class="w-full py-3 px-4 rounded-2xl bg-slatebg-900 hover:bg-slatebg-700 text-amber-300 hover:text-white border border-brand-amber/40 font-extrabold text-sm transition flex items-center justify-center gap-2"
+            >
+              <span>📖</span>
+              <span>قراءة الملخص البسيط</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="openNameModal(3)"
+              class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-l from-brand-amber to-yellow-400 hover:opacity-95 text-slatebg-950 font-black text-sm sm:text-base shadow-lg shadow-brand-amber/25 transition transform active:scale-[0.99] flex items-center justify-center gap-2"
+            >
+              <span>🚀</span>
+              <span>ابدأ الامتحان الآن</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 2. شاشة الاختبار التفاعلي                                    -->
+    <!-- ============================================================ -->
+    <section id="quiz-screen" class="hidden max-w-4xl mx-auto space-y-6">
+      <!-- شريط معلومات الطالب والتقدم -->
+      <div class="bg-slatebg-800 border border-slatebg-700 rounded-2xl p-4 sm:p-5 shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-sm sm:text-base">
+            <span id="quiz-chapter-pill" class="px-3 py-1 rounded-lg bg-brand-indigo/20 text-indigo-300 border border-brand-indigo/40 text-xs sm:text-sm font-extrabold">
+              الفصل الأول
+            </span>
+            <div>
+              <span class="text-slate-400">الطالب:</span>
+              <span id="display-student-name" class="font-extrabold text-white"></span>
+            </div>
+          </div>
+          <div class="text-xs sm:text-sm font-bold">
+            <span class="px-3 py-1 rounded-lg bg-slatebg-900 text-brand-cyan border border-slatebg-700">
+              المُجاب: <span id="answered-count" class="text-brand-emerald">0</span> / 20
+            </span>
+          </div>
+        </div>
+
+        <!-- شريط التقدم البصري -->
+        <div class="w-full h-2.5 bg-slatebg-900 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-gradient-to-l from-brand-emerald via-brand-cyan to-brand-indigo transition-all duration-300" style="width: 5%"></div>
+        </div>
+      </div>
+
+      <!-- خريطة التنقل السريع بين أرقام الأسئلة -->
+      <div class="bg-slatebg-800 border border-slatebg-700 rounded-2xl p-4 shadow-md">
+        <div class="flex items-center justify-between mb-2.5">
+          <span class="text-xs font-bold text-slate-300">خريطة الأسئلة (اضغط للانتقال السريع):</span>
+          <div class="flex items-center gap-3 text-xs">
+            <span class="flex items-center gap-1 text-slate-300"><span class="w-2.5 h-2.5 rounded-full bg-brand-emerald inline-block"></span> مجاب</span>
+            <span class="flex items-center gap-1 text-slate-400"><span class="w-2.5 h-2.5 rounded-full bg-slatebg-900 border border-slatebg-600 inline-block"></span> غير مجاب</span>
+          </div>
+        </div>
+        <div id="question-nav-grid" class="grid grid-cols-10 gap-1.5 sm:gap-2">
+          <!-- أزرار 1 إلى 20 تُولد برمجياً -->
+        </div>
+      </div>
+
+      <!-- بطاقة السؤال الحالي -->
+      <div class="bg-slatebg-800 border border-slatebg-700 rounded-3xl p-6 sm:p-8 shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-5 pb-4 border-b border-slatebg-700">
+          <span id="question-section-badge" class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-brand-cyan/15 text-brand-cyan border border-brand-cyan/30">
+            القسم الأول: اختيار من متعدد
+          </span>
+          <span class="text-sm font-extrabold text-slate-300">
+            السؤال <span id="current-q-num" class="text-brand-cyan text-lg">1</span> من 20
+          </span>
+        </div>
+
+        <!-- نص السؤال -->
+        <h3 id="question-text" class="text-lg sm:text-2xl font-extrabold text-white leading-relaxed mb-6">
+          <!-- نص السؤال يظهر هنا -->
+        </h3>
+
+        <!-- حاوية الخيارات -->
+        <div id="options-container" class="space-y-3.5">
+          <!-- الخيارات تُولد برمجياً -->
+        </div>
+
+        <!-- تنبيه وجود أسئلة غير مجابة -->
+        <div id="unanswered-warning" class="hidden mt-6 p-4 rounded-2xl bg-amber-500/15 border border-amber-400/40 text-amber-200 text-sm font-bold">
+          <div class="flex items-start gap-2.5">
+            <span class="text-lg">⚠️</span>
+            <div>
+              <p id="unanswered-warning-text">يوجد أسئلة لم تقم بالإجابة عليها بعد.</p>
+              <div class="mt-3 flex flex-wrap gap-2">
+                <button id="confirm-submit-anyway-btn" type="button" class="px-4 py-1.5 rounded-xl bg-amber-400 text-slatebg-950 font-extrabold text-xs hover:bg-amber-300 transition">
+                  تسليم الاختبار على أي حال
+                </button>
+                <button id="cancel-submit-warning-btn" type="button" class="px-4 py-1.5 rounded-xl bg-slatebg-900 text-white border border-slatebg-700 font-bold text-xs hover:border-brand-cyan transition">
+                  العودة لإكمال الأسئلة
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- أزرار التحكم (السابق / التالي / تسليم الاختبار) -->
+        <div class="mt-8 pt-5 border-t border-slatebg-700 flex flex-wrap items-center justify-between gap-3">
+          <button
+            id="prev-btn"
+            type="button"
+            class="px-5 py-3 rounded-xl bg-slatebg-900 hover:bg-slatebg-700 disabled:opacity-40 disabled:pointer-events-none text-white border border-slatebg-700 font-bold text-sm sm:text-base transition flex items-center gap-2"
+          >
+            <span>➡️</span>
+            <span>السؤال السابق</span>
+          </button>
+
+          <button
+            id="next-btn"
+            type="button"
+            class="px-6 py-3 rounded-xl bg-brand-indigo hover:bg-indigo-500 text-white font-extrabold text-sm sm:text-base transition flex items-center gap-2 shadow-md"
+          >
+            <span>السؤال التالي</span>
+            <span>⬅️</span>
+          </button>
+
+          <button
+            id="submit-quiz-btn"
+            type="button"
+            class="hidden px-6 py-3.5 rounded-xl bg-gradient-to-l from-brand-emerald to-teal-400 hover:opacity-95 text-slatebg-950 font-black text-sm sm:text-base transition flex items-center gap-2 shadow-lg shadow-brand-emerald/25"
+          >
+            <span>✅</span>
+            <span>تسليم الاختبار وعرض النتيجة</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 3. شاشة النتائج والشهادة ومراجعة الإجابات                    -->
+    <!-- ============================================================ -->
+    <section id="result-screen" class="hidden max-w-5xl mx-auto space-y-8">
+      
+      <!-- بطاقة النتيجة النهائية -->
+      <div class="bg-slatebg-800 border border-slatebg-700 rounded-3xl p-6 sm:p-10 shadow-2xl text-center">
+        <div id="result-badge-icon" class="text-5xl sm:text-6xl mb-3">🎉</div>
+        <span id="result-chapter-badge" class="inline-block px-4 py-1 rounded-full bg-brand-indigo/20 text-indigo-300 border border-brand-indigo/40 text-xs sm:text-sm font-extrabold mb-3">
+          الفصل الأول: أساسيات تحليلات الأعمال
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-white mb-2">
+          نتيجة الاختبار النهائية
+        </h2>
+        <p id="result-student-greeting" class="text-base sm:text-lg text-brand-cyan font-bold mb-6"></p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto mb-6">
+          <div class="bg-slatebg-900 border border-slatebg-700 rounded-2xl p-4">
+            <div class="text-xs text-slate-400 mb-1">الدرجة المستحقة</div>
+            <div class="text-3xl font-black text-brand-emerald">
+              <span id="final-score">0</span> <span class="text-base text-slate-400">/ 20</span>
+            </div>
+          </div>
+          <div class="bg-slatebg-900 border border-slatebg-700 rounded-2xl p-4">
+            <div class="text-xs text-slate-400 mb-1">النسبة المئوية</div>
+            <div id="final-percentage" class="text-3xl font-black text-brand-cyan">0%</div>
+          </div>
+          <div class="bg-slatebg-900 border border-slatebg-700 rounded-2xl p-4">
+            <div class="text-xs text-slate-400 mb-1">التقدير العام</div>
+            <div id="final-grade" class="text-2xl font-black text-amber-400">-</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button
+            id="retake-quiz-btn"
+            type="button"
+            class="px-6 py-3 rounded-xl bg-slatebg-900 hover:bg-slatebg-700 text-brand-cyan border border-brand-cyan/40 font-bold text-sm sm:text-base transition inline-flex items-center gap-2"
+          >
+            <span>🔄</span>
+            <span>إعادة اختبار نفس الفصل</span>
+          </button>
+
+          <button
+            id="back-home-from-result-btn"
+            type="button"
+            class="px-6 py-3 rounded-xl bg-slatebg-900 hover:bg-slatebg-700 text-white border border-slatebg-700 font-bold text-sm sm:text-base transition inline-flex items-center gap-2"
+          >
+            <span>🏠</span>
+            <span>اختيار فصل آخر</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- قسم الشهادة (يظهر فقط لمن حصل على 18 من 20 فأكثر) -->
+      <div id="certificate-section" class="hidden bg-slatebg-800 border-2 border-brand-emerald/50 rounded-3xl p-5 sm:p-8 shadow-2xl">
+        <div class="text-center mb-6">
+          <span class="inline-block px-4 py-1 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30 text-xs sm:text-sm font-extrabold mb-2">
+            🏅 تهانينا على التفوق! لقد حققت شرط الحصول على الشهادة (18/20 فأكثر)
+          </span>
+          <h3 class="text-xl sm:text-2xl font-black text-white">
+            شهادة التقدير المعتمدة باسمك
+          </h3>
+        </div>
+
+        <!-- حاوية عرض الشهادة المرسومة بـ Canvas -->
+        <div id="certificate-print-area" class="w-full overflow-hidden rounded-2xl border border-slatebg-700 bg-white shadow-xl mb-6">
+          <canvas id="certificate-canvas" width="1600" height="1131" class="w-full h-auto block"></canvas>
+        </div>
+
+        <!-- أزرار تحميل وطباعة الشهادة -->
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <button
+            id="download-cert-btn"
+            type="button"
+            class="px-6 py-3.5 rounded-2xl bg-gradient-to-l from-brand-emerald to-teal-400 hover:opacity-95 text-slatebg-950 font-black text-sm sm:text-base shadow-lg transition flex items-center gap-2"
+          >
+            <span>📥</span>
+            <span>تحميل الشهادة كصورة عالية الجودة (PNG)</span>
+          </button>
+
+          <button
+            id="print-cert-btn"
+            type="button"
+            class="px-6 py-3.5 rounded-2xl bg-slatebg-900 hover:bg-slatebg-700 text-white border border-slatebg-700 font-bold text-sm sm:text-base transition flex items-center gap-2"
+          >
+            <span>🖨️</span>
+            <span>طباعة الشهادة</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- بطاقة تشجيعية في حال الحصول على أقل من 18 من 20 -->
+      <div id="no-certificate-section" class="hidden bg-slatebg-800 border border-amber-400/40 rounded-3xl p-6 sm:p-8 text-center shadow-xl">
+        <div class="text-4xl mb-3">💪</div>
+        <h3 class="text-xl sm:text-2xl font-extrabold text-white mb-2">
+          أحسنت المحاولة! اقتربت من الحصول على الشهادة
+        </h3>
+        <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto mb-5 leading-relaxed">
+          للحصول على <strong class="text-brand-emerald">شهادة التقدير المعتمدة باسمك</strong>، يُشترط تحقيق درجة <strong class="text-amber-300">18 من 20 فأكثر</strong>. راجع الملخص البسيط والتعليلات العلمية بالأسفل لتثبيت المعلومات ثم أعد المحاولة!
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button
+            id="review-summary-from-result-btn"
+            type="button"
+            class="px-5 py-3 rounded-xl bg-slatebg-900 hover:bg-slatebg-700 text-brand-cyan border border-brand-cyan/40 font-extrabold text-sm sm:text-base transition"
+          >
+            📖 قراءة الملخص البسيط
+          </button>
+          <button
+            id="retry-for-cert-btn"
+            type="button"
+            class="px-6 py-3 rounded-xl bg-gradient-to-l from-brand-indigo to-brand-cyan text-white font-black text-sm sm:text-base shadow-md hover:opacity-95 transition"
+          >
+            🔄 أعد الاختبار الآن للحصول على الشهادة
+          </button>
+        </div>
+      </div>
+
+      <!-- قسم مراجعة الإجابات والتعليلات التفصيلية -->
+      <div class="bg-slatebg-800 border border-slatebg-700 rounded-3xl p-6 sm:p-8 shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-slatebg-700">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-black text-white">
+              📋 مراجعة الإجابات والتعليلات العلمية
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+              استعرض إجاباتك وقارنها بالإجابات النموذجية مع شرح التعليل العلمي لكل سؤال
+            </p>
+          </div>
+
+          <!-- أزرار الفلترة -->
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-brand-indigo text-white transition">
+              الكل (20)
+            </button>
+            <button type="button" data-filter="correct" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-slatebg-900 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/10 transition">
+              الإجابات الصحيحة
+            </button>
+            <button type="button" data-filter="wrong" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-slatebg-900 text-rose-400 border border-rose-500/30 hover:bg-rose-500/10 transition">
+              الأخطاء فقط
+            </button>
+          </div>
+        </div>
+
+        <div id="review-list" class="space-y-4">
+          <!-- بطاقات المراجعة تُولد برمجياً هنا -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================ -->
+  <!-- 4. نافذة تسجيل الاسم الإجبارية قبل بدء الامتحان               -->
+  <!-- ============================================================ -->
+  <div id="name-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slatebg-800 border-2 border-brand-indigo/50 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative">
+      <div class="text-center mb-6">
+        <span id="name-modal-chapter-badge" class="inline-block px-4 py-1 rounded-full bg-brand-indigo/20 text-indigo-300 border border-brand-indigo/40 text-xs font-extrabold mb-3">
+          الفصل الأول: أساسيات تحليلات الأعمال
+        </span>
+        <h3 class="text-xl sm:text-2xl font-black text-white mb-2">
+          تسجيل بيانات الطالب قبل بدء الامتحان
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          يتكون الامتحان من <strong class="text-white">20 سؤالاً</strong> (10 اختيار من متعدد + 10 صواب وخطأ)، وتُمنح شهادة التقدير للحاصلين على <strong class="text-amber-300">18 من 20 فأكثر</strong>.
+        </p>
+      </div>
+
+      <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-2xl p-4 sm:p-5 mb-6">
+        <label for="student-name-input" class="block text-sm sm:text-base font-extrabold text-brand-cyan mb-2">
+          ✍️ الاسم الثلاثي أو الرباعي كما سيظهر في الشهادة <span class="text-rose-400">(إجباري *)</span>
+        </label>
+        <input
+          type="text"
+          id="student-name-input"
+          placeholder="اكتب اسمك بالكامل هنا..."
+          autocomplete="name"
+          class="w-full px-4 py-3.5 rounded-xl bg-slatebg-800 border-2 border-slatebg-700 focus:border-brand-cyan focus:outline-none text-white text-base font-bold placeholder:text-slate-500 transition"
+        />
+        <div id="name-error-msg" class="hidden mt-3 px-3.5 py-2 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 text-xs sm:text-sm font-bold flex items-center gap-2">
+          <span>⚠️</span>
+          <span>يرجى إدخال اسمك بالكامل (اسمين على الأقل) قبل بدء الاختبار.</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <button
+          id="confirm-start-quiz-btn"
+          type="button"
+          class="flex-1 py-3.5 px-5 rounded-xl bg-gradient-to-l from-brand-indigo to-brand-cyan hover:opacity-95 text-white font-black text-base shadow-lg shadow-brand-indigo/25 transition flex items-center justify-center gap-2"
+        >
+          <span>🚀</span>
+          <span>بدء الاختبار الآن</span>
+        </button>
+
+        <button
+          id="cancel-name-modal-btn"
+          type="button"
+          class="py-3.5 px-5 rounded-xl bg-slatebg-900 hover:bg-slatebg-700 text-slate-200 border border-slatebg-700 font-bold text-sm sm:text-base transition"
+        >
+          إلغاء
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 5. نافذة الملخص البسيط الديناميكية (للفصل الأول والثاني والثالث) -->
+  <!-- ============================================================ -->
+  <div id="summary-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slatebg-800 border border-brand-cyan/40 rounded-3xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <!-- رأس النافذة -->
+      <div class="px-6 py-4 bg-slatebg-900 border-b border-slatebg-700 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">📖</span>
+          <h3 id="summary-modal-title" class="text-base sm:text-xl font-black text-white">
+            ملخص الفصل
+          </h3>
+        </div>
+        <button id="close-summary-btn" type="button" class="w-9 h-9 rounded-xl bg-slatebg-800 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 flex items-center justify-center font-bold transition shrink-0">
+          ✕
+        </button>
+      </div>
+
+      <!-- محتوى الملخص القابل للتمرير -->
+      <div id="summary-modal-body" class="p-6 overflow-y-auto space-y-4 text-sm sm:text-base leading-relaxed">
+        <!-- يُملأ برمجياً حسب الفصل المختار -->
+      </div>
+
+      <!-- تذييل النافذة -->
+      <div class="px-6 py-4 bg-slatebg-900 border-t border-slatebg-700 flex flex-wrap items-center justify-between gap-3">
+        <button
+          id="summary-go-exam-btn"
+          type="button"
+          class="px-5 py-2.5 rounded-xl bg-gradient-to-l from-brand-emerald to-teal-400 hover:opacity-95 text-slatebg-950 font-black text-sm shadow-md transition flex items-center gap-2"
+        >
+          <span>🚀</span>
+          <span>ابدأ الامتحان الآن</span>
+        </button>
+
+        <button
+          id="close-summary-footer-btn"
+          type="button"
+          class="px-4 py-2.5 rounded-xl bg-slatebg-800 hover:bg-slatebg-700 text-slate-200 border border-slatebg-700 font-bold text-sm transition"
+        >
+          إغلاق الملخص
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- التذييل (Footer)                                             -->
+  <!-- ============================================================ -->
+  <footer class="bg-slatebg-950 border-t border-slatebg-800 py-5 px-4 text-center">
+    <p dir="ltr" class="text-xs sm:text-sm text-slate-400 font-semibold tracking-wide">
+      Created by <span class="text-brand-cyan font-extrabold">Eng Rahma ayman</span>
+    </p>
+  </footer>
+
+  <!-- ============================================================ -->
+  <!-- المنطق البرمجي الكامل للمنصة (60 سؤالاً + الملخصات + الشهادة)  -->
+  <!-- ============================================================ -->
+  <script>
+    const chaptersData = {
+      1: {
+        id: 1,
+        shortTitle: 'الفصل الأول',
+        fullTitle: 'الفصل الأول: أساسيات تحليلات الأعمال',
+        summaryHtml: `
+          <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-2xl p-4">
+            <h4 class="text-brand-cyan font-extrabold text-base sm:text-lg mb-1.5">1️⃣ تعريف تحليلات الأعمال (Business Analytics)</h4>
+            <p class="text-slate-200">
+              عملية منهجية لجمع البيانات وتحليلها وتفسيرها لاستنباط رؤى ذات قيمة تساعد المؤسسات في اتخاذ قرارات مستنيرة، وتحسين الأداء، وتحديد الفرص والمخاطر، وزيادة الكفاءة وتقليل الهدر.
+            </p>
+          </div>
+
+          <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-2xl p-4">
+            <h4 class="text-indigo-300 font-extrabold text-base sm:text-lg mb-1.5">2️⃣ العناصر الأساسية لتحليلات الأعمال</h4>
+            <ul class="list-disc list-inside space-y-1.5 text-slate-200">
+              <li><strong class="text-white">جمع البيانات وتنظيمها:</strong> من مصادر داخلية (مثل أنظمة ERP و CRM والمبيعات) وخارجية (بيانات السوق والمنافسين).</li>
+              <li><strong class="text-white">تنقية البيانات (Data Cleaning):</strong> إزالة الأخطاء والتكرارات ومعالجة القيم الناقصة لضمان جودة البيانات.</li>
+              <li><strong class="text-white">تحليل البيانات:</strong> يعتمد على ثلاثة أنواع رئيسية وهي: <strong class="text-brand-emerald">التحليل الوصفي، التحليل التشخيصي، والتحليل التنبؤي</strong>.</li>
+              <li><strong class="text-white">عرض النتائج (Data Visualization):</strong> تقديم نتائج التحليل في شكل رسومات ومخططات واضحة تسهل على الإدارة فهمها واتخاذ القرار.</li>
+            </ul>
+          </div>
+
+          <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-2xl p-4">
+            <h4 class="text-brand-emerald font-extrabold text-base sm:text-lg mb-1.5">3️⃣ مفاهيم تقنية وأهمية تحليلات الأعمال</h4>
+            <ul class="list-disc list-inside space-y-1.5 text-slate-200">
+              <li><strong class="text-white">البيانات الضخمة (Big Data):</strong> مجموعات ضخمة ومعقدة من البيانات تتجاوز قدرات أدوات الإدارة التقليدية في معالجتها وتحليلها.</li>
+              <li><strong class="text-white">التنقيب في البيانات والذكاء الاصطناعي:</strong> استكشاف البيانات الكبيرة لاكتشاف الأنماط الخفية، واستخدام التعلم الآلي للتنبؤ بالمستقبل.</li>
+              <li><strong class="text-white">الأهمية الاستراتيجية:</strong> تحقيق ميزة تنافسية، رفع الكفاءة التشغيلية، وفهم سلوك العملاء وتفضيلاتهم لتعزيز رضاهم.</li>
+            </ul>
+          </div>
+        `,
+        questions: [
+          // MCQ (1-10)
+          {
+            id: 1,
+            type: 'mcq',
+            question: 'ما المقصود بتحليلات الأعمال (Business Analytics)؟',
+            options: [
+              'تخزين الملفات الورقية في أرشيف الشركة فقط',
+              'تحليل البيانات لتحسين القرارات ورفع الكفاءة',
+              'تصميم الشعارات والهوية البصرية للمؤسسة',
+              'الاعتماد على الحدس الشخصي دون أي بيانات'
+            ],
+            correctIndex: 1,
+            explanation: 'تحليلات الأعمال هي عملية منهجية لجمع البيانات وتحليلها وتفسيرها لدعم اتخاذ قرارات مستنيرة وتحسين الأداء.'
+          },
+          {
+            id: 2,
+            type: 'mcq',
+            question: 'أيٌّ من العناصر التالية يُعد الركيزة الأولى التي تبدأ بها عملية تحليلات الأعمال قبل تحليلها أو تفسيرها؟',
+            options: [
+              'تقديم التوصيات النهائية',
+              'جمع البيانات وتنظيمها',
+              'تصميم لوحات العرض البياني',
+              'تقييم نتائج القرارات المتخذة'
+            ],
+            correctIndex: 1,
+            explanation: 'تبدأ دورة العمل الفعلية على البيانات بجمعها من مصادرها المختلفة وتنظيمها تمهيداً لتنظيفها وتحليلها.'
+          },
+          {
+            id: 3,
+            type: 'mcq',
+            question: 'ما الدور الرئيسي الذي يقوم به عنصر "عرض النتائج" (Data Visualization) في تحليلات الأعمال؟',
+            options: [
+              'حذف السجلات المكررة من قواعد البيانات',
+              'تقديم النتائج برسوم ومخططات واضحة',
+              'جمع الاستبيانات الورقية من العملاء',
+              'إعداد كشوف المرتبات الشهرية للموظفين'
+            ],
+            correctIndex: 1,
+            explanation: 'يعمل تصور وعرض النتائج على تحويل الأرقام المعقدة إلى مخططات ورسوم بيانية سهلة الفهم لمتخذي القرار.'
+          },
+          {
+            id: 4,
+            type: 'mcq',
+            question: 'أيٌّ من المجموعات التالية تمثل أنواع التحليل الثلاثة التي يعتمد عليها عنصر "تحليل البيانات" في تحليلات الأعمال؟',
+            options: [
+              'الوصفي والتشخيصي والتنبؤي',
+              'الميداني والورقي واليدوي',
+              'المالي والتسويقي والإنتاجي',
+              'البصري والسمعي والكتابي'
+            ],
+            correctIndex: 0,
+            explanation: 'يعتمد عنصر تحليل البيانات على تقنيات التحليل المختلفة وهي تحديداً: التحليل الوصفي، التحليل التشخيصي، والتحليل التنبؤي.'
+          },
+          {
+            id: 5,
+            type: 'mcq',
+            question: 'ما المصطلح الذي يُطلق على مجموعات البيانات الضخمة والمعقدة التي تتجاوز قدرات أدوات الإدارة التقليدية؟',
+            options: [
+              'الجداول الحسابية البسيطة',
+              'البيانات الضخمة (Big Data)',
+              'البيانات الورقية المؤرشفة',
+              'الملاحظات الميدانية المباشرة'
+            ],
+            correctIndex: 1,
+            explanation: 'البيانات الضخمة (Big Data) تتميز بحجمها الهائل وتعقيدها وسرعة تدفقها بما يفوق قدرة الأدوات التقليدية.'
+          },
+          {
+            id: 6,
+            type: 'mcq',
+            question: 'تُعد أنظمة تخطيط موارد المؤسسات (ERP) وإدارة علاقات العملاء (CRM) من أمثلة:',
+            options: [
+              'مصادر البيانات الداخلية للمؤسسة',
+              'أدوات الرسم الهندسي ثلاثي الأبعاد',
+              'التقارير الحكومية الخارجية العامة',
+              'وسائل التواصل الاجتماعي المفتوحة'
+            ],
+            correctIndex: 0,
+            explanation: 'توفر أنظمة ERP و CRM بيانات تشغيلية ومعاملات داخلية غنية تمثل مصدراً أساسياً للتحليل داخل المؤسسة.'
+          },
+          {
+            id: 7,
+            type: 'mcq',
+            question: 'كيف تساهم تحليلات الأعمال في تعزيز "الميزة التنافسية" للمؤسسات في الأسواق الحديثة؟',
+            options: [
+              'بتجاهل بيانات المنافسين واتجاهات السوق',
+              'باكتشاف الفرص مبكراً وتلبية احتياجات العملاء',
+              'بزيادة الهدر في الموارد وتقليل الإنتاجية',
+              'بالاعتماد على التخمين العشوائي في التسعير'
+            ],
+            correctIndex: 1,
+            explanation: 'تمنح تحليلات الأعمال المؤسسة قدرة استباقية على فهم السوق وتوقعات العملاء واقتناص الفرص قبل المنافسين.'
+          },
+          {
+            id: 8,
+            type: 'mcq',
+            question: 'أيٌّ من الفوائد التالية يعكس دور تحليلات الأعمال في رفع "الكفاءة التشغيلية" داخل الشركات؟',
+            options: [
+              'تحديد نقاط الاختناق وتقليل الهدر في العمليات',
+              'إلغاء جميع أنظمة المراقبة والمتابعة الدورية',
+              'زيادة التكاليف الإدارية دون عائد ملموس',
+              'الاكتفاء بالتقارير السنوية المتأخرة فقط'
+            ],
+            correctIndex: 0,
+            explanation: 'تحليل العمليات التشغيلية يكشف مواطن الضعف والهدر ويساعد في تحسين سلاسل التوريد والإنتاج.'
+          },
+          {
+            id: 9,
+            type: 'mcq',
+            question: 'الفرع من الذكاء الاصطناعي الذي يتيح للأنظمة التحسن تلقائياً من البيانات والتجربة دون برمجة صريحة هو:',
+            options: [
+              'تنقية البيانات اليدوية',
+              'التعلم الآلي (Machine Learning)',
+              'أرشفة المستندات الورقية',
+              'تصميم واجهات المستخدم'
+            ],
+            correctIndex: 1,
+            explanation: 'التعلم الآلي يطور نماذج وخوارزميات تتعلم الأنماط من البيانات التاريخية للتنبؤ واتخاذ القرارات.'
+          },
+          {
+            id: 10,
+            type: 'mcq',
+            question: 'أيٌّ من المهارات التالية تُمكّن محلل الأعمال من فحص البيانات بموضوعية واكتشاف الثغرات قبل قبول النتائج؟',
+            options: [
+              'التفكير النقدي',
+              'الطباعة السريعة',
+              'التصميم الجرافيكي',
+              'الحفظ الآلي للأرقام'
+            ],
+            correctIndex: 0,
+            explanation: 'التفكير النقدي يمكّن المحلل من تقييم صحة البيانات والافتراضات بمنطق وموضوعية.'
+          },
+
+          // True/False (11-20)
+          {
+            id: 11,
+            type: 'tf',
+            question: 'تعتمد تحليلات الأعمال الحديثة على الحدس والتخمين الشخصي للمديرين بدلاً من البيانات الدقيقة.',
+            options: ['صواب ✓', 'خطأ ✗'],
+            correctIndex: 1,
+            explanation: 'تحليلات الأعمال تهدف أساساً إلى استبدال التخمين العشوائي بقرارات مستنيرة قائمة على تحليل البيانات.'
+          },
+          {
+            id: 12,
+            type: 'tf',
+            question: 'تساعد تحليلات الأعمال على فهم سلوك العملاء وتفضيلاتهم مما يساهم في تحسين المنتجات وتعزيز رضاهم.',
+            options: ['صواب ✓', 'خطأ ✗'],
+            correctIndex: 0,
+            explanation: 'تحليل بيانات العملاء يكشف أنماط الشراء والتفضيلات ويساعد في تصميم عروض ومنتجات أكثر ملاءمة.'
+          },
+          {
+            id: 13,
+            type: 'tf',
+            question: 'تبدأ خطوات تحليلات الأعمال السبع بمرحلة جمع البيانات قبل تحديد المشكلة أو الهدف.',
+            options: ['صواب ✓', 'خطأ ✗'],
+            correctIndex: 1,
+            explanation: 'الخطوة الأولى دائماً هي "تحديد المشكلة أو الهدف"، وتأتي "جمع البيانات" في المرتبة الثانية.'
+          },
+          {
+            id: 14,
+            type: 'tf',
+            question: 'تشمل مرحلة تنظيف وتحضير البيانات تصحيح الأخطاء وحذف السجلات المكررة ومعالجة القيم الناقصة.',
+            options: ['صواب ✓', 'خطأ ✗'],
+            correctIndex: 0,
+            explanation: 'تنظيف البيانات خطوة جوهرية لضمان دقة وموثوقية نتائج التحليل اللاحقة.'
+          },
+          {
+            id: 15,
+            type: 'tf',
+            question: 'يقتصر جمع البيانات في تحليلات الأعمال على المصادر الداخلية للشركة ولا يشمل أي مصادر خارجية.',
+            options: ['صواب ✓', 'خطأ ✗'],
+            correctIndex: 1,
+            explanation: 'تعتمد تحليلات الأعمال على تكامل المصادر الداخلية (كالمبيعات) والخارجية (كبيانات السوق والمنافسين).'
+          },
+          {
+            id: 16,
+            type: 'tf',
+            question: 'تساعد تحليلات الأعمال المؤسسات على اكتشاف المخاطر والتهديدات المحتملة مبكراً قبل تفاقمها.',
+            options: ['صواب ✓', 'خطأ ✗'],
+            correctIndex: 0,
+            explanation: 'من أبرز فوائد التحليلات تحديد المخاطر والانحرافات مبكراً لاتخاذ إجراءات وقائية في الوقت المناسب.'
+          },
+          {
+            id: 17,
+            type: 'tf',
+            question: 'يُعد الذكاء الاصطناعي فرعاً صغيراً يندرج تحت مظلة التعلم الآلي.',
+            options: ['صواب ✓', 'خطأ ✗'],
+            correctIndex: 1,
+            explanation: 'العكس هو الصحيح؛ الذكاء الاصطناعي هو المجال الأوسع، والتعلم الآلي فرع متخصص منه.'
+          },
+          {
+            id: 18,
+            type: 'tf',
+            question: 'تكتمل منظومة تحليلات الأعمال بمجرد شراء البرمجيات الحديثة دون الحاجة لخبرة بشرية متخصصة لتفسير النتائج.',
+            options: ['صواب ✓', 'خطأ ✗'],
+            correctIndex: 1,
+            explanation: 'تعتمد تحليلات الأعمال على تكامل الأدوات والتقنيات مع الخبرة والمعرفة المتخصصة لاستخلاص رؤى قابلة للتنفيذ.'
+          },
+          {
+            id: 19,
+            type: 'tf',
+            question: 'تُعد مهارة التواصل من المهارات الأساسية لمحلل الأعمال لتوضيح النتائج والتوصيات للإدارة بلغة مفهومة.',
+            options: ['صواب ✓', 'خطأ ✗'],
+            correctIndex: 0,
+            explanation: 'لا تكتمل قيمة التحليل إلا بقدرة المحلل على توصيل النتائج بوضوح وإقناع لصناع القرار.'
+          },
+          {
+            id: 20,
+            type: 'tf',
+            question: 'تنتهي خطوات تحليلات الأعمال السبع بمرحلة تقييم النتائج للتأكد من فاعلية القرارات بعد تنفيذها.',
+            options: ['صواب ✓', 'خطأ ✗'],
+            correctIndex: 0,
+            explanation: 'متابعة وتقييم النتائج بعد التنفيذ هي الخطوة السابعة والأخيرة لضمان تحقيق الأهداف المرجوة.'
+          }
+        ]
+      },
+
+      2: {
+        id: 2,
+        shortTitle: 'الفصل الثاني',
+        fullTitle: 'الفصل الثاني: جمع البيانات وتحليلها',
+        summaryHtml: `
+          <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-2xl p-4">
+            <h4 class="text-brand-emerald font-extrabold text-base sm:text-lg mb-1.5">1️⃣ أنواع البيانات (الهيكلية وغير الهيكلية)</h4>
+            <ul class="list-disc list-inside space-y-1.5 text-slate-200">
+              <li><strong class="text-white">البيانات الهيكلية (Structured Data):</strong> منظمة في صفوف وأعمدة وجداول قواعد بيانات علائقية، وتتميز بسهولة التخزين والبحث عبر استعلامات SQL.</li>
+              <li><strong class="text-white">البيانات غير الهيكلية (Unstructured Data):</strong> لا تتبع تنسيقاً جدولياً محدداً مثل النصوص والصور والفيديو؛ ويُستخدم <strong class="text-brand-cyan">التنقيب النصي (Text Mining)</strong> لتحويل النصوص إلى هيكلية، و<strong class="text-brand-cyan">الرؤية الحاسوبية (Computer Vision)</strong> لتحليل الصور والفيديو.</li>
+            </ul>
+          </div>
+
+          <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-2xl p-4">
+            <h4 class="text-brand-cyan font-extrabold text-base sm:text-lg mb-1.5">2️⃣ طرق جمع البيانات الأولية (Primary Data)</h4>
+            <p class="text-slate-200 mb-1.5">بيانات يجمعها الباحث بنفسه مباشرة من المصدر الأصلي، وتشمل:</p>
+            <ul class="list-disc list-inside space-y-1 text-slate-200">
+              <li><strong class="text-white">الاستبيانات والاستطلاعات:</strong> الاستطلاع مفهوم أوسع قد يشمل استبيانات مكتوبة أو مقابلات وملاحظات.</li>
+              <li><strong class="text-white">المقابلات:</strong> موجهة (أسئلة ثابتة)، غير موجهة (حوار حر)، وشبه موجهة (تجمع بين الأسئلة المحددة ومرونة إضافة أسئلة).</li>
+              <li><strong class="text-white">الملاحظات:</strong> بسيطة، مشاركة (اندماج الباحث داخل المجموعة)، منظمة، وغير منظمة؛ توفر بيانات دقيقة لكنها تستهلك وقتاً طويلاً.</li>
+              <li><strong class="text-white">التجارب العلمية:</strong> تتحكم في المتغيرات لاختبار علاقة السبب والنتيجة.</li>
+            </ul>
+          </div>
+
+          <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-2xl p-4">
+            <h4 class="text-indigo-300 font-extrabold text-base sm:text-lg mb-1.5">3️⃣ البيانات الثانوية وقواعد ومستودعات البيانات</h4>
+            <ul class="list-disc list-inside space-y-1.5 text-slate-200">
+              <li><strong class="text-white">البيانات الثانوية:</strong> جاهزة ومنشورة مسبقاً (المصادر الحكومية، التقارير الأكاديمية، البيانات التجارية، الدراسات السابقة) وتتميز بانخفاض التكلفة وتوفير الوقت.</li>
+              <li><strong class="text-white">قواعد البيانات vs المستودعات:</strong> قواعد البيانات للعمليات التشغيلية اليومية (تُدار بلغة SQL مثل SELECT و UPDATE)، بينما مستودعات البيانات لتجميع البيانات التاريخية للتحليل الاستراتيجي.</li>
+              <li><strong class="text-white">التقارير vs الدراسات السابقة:</strong> التقارير تعرض معلومات ونتائج حالية موثقة، بينما الدراسات السابقة توفر خلفية علمية للبحث.</li>
+            </ul>
+          </div>
+
+          <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-2xl p-4">
+            <h4 class="text-amber-300 font-extrabold text-base sm:text-lg mb-1.5">4️⃣ التقنيات الحديثة وأدوات التحليل</h4>
+            <ul class="list-disc list-inside space-y-1 text-slate-200">
+              <li><strong class="text-white">إنترنت الأشياء (IoT):</strong> ربط الأجهزة المادية المزودة بمستشعرات عبر الإنترنت لجمع البيانات باستمرار.</li>
+              <li><strong class="text-white">أدوات التحليل الرقمي:</strong> Hadoop و Spark (للبيانات الكبيرة)، Tableau و Power BI (للتصور البياني)، SPSS و SAS و Python (للتحليل الإحصائي والبرمجي).</li>
+              <li><strong class="text-white">خطوات استخراج البيانات (Data Mining):</strong> جمع البيانات ← تنظيفها ← تحليلها ← التفسير والتقييم ← التطبيق.</li>
+            </ul>
+          </div>
+        `,
+        questions: [
+          // MCQ (1-10)
+          {
+            id: 1,
+            type: 'mcq',
+            question: 'أيٌّ من التقنيات التالية يُستخدم لتحويل البيانات غير الهيكلية (مثل النصوص والمستندات) إلى بيانات هيكلية قابلة للتحليل؟',
+            options: [
+              'الرؤية الحاسوبية (Computer Vision)',
+              'التنقيب النصي (Text Mining)',
+              'قواعد البيانات العلائقية (SQL)',
+              'الملاحظة البسيطة والمشاركة'
+            ],
+            correctIndex: 1,
+            explanation: 'يُستخدم التنقيب النصي لاستخراج الكلمات الرئيسية والمفاهيم من النصوص وتحويلها لهيكلية، بينما تُستخدم الرؤية الحاسوبية لتحليل الصور والفيديوهات.'
+          },
+          {
+            id: 2,
+            type: 'mcq',
+            question: 'عند مقارنة أنواع المقابلات في جمع البيانات الأولية، ما الذي يميز "المقابلات شبه الموجهة"؟',
+            options: [
+              'طرح أسئلة ثابتة بنفس الترتيب للجميع',
+              'الاعتماد على الحوار الحر دون أسئلة مسبقة',
+              'الجمع بين الأسئلة المحددة ومرونة إضافة أسئلة',
+              'مراقبة سلوك الأفراد من مسافة دون تفاعل'
+            ],
+            correctIndex: 2,
+            explanation: 'المقابلات شبه الموجهة تجمع بين وجود قائمة أسئلة أساسية وبين المرونة في طرح أسئلة إضافية حسب مجرى الحوار.'
+          },
+          {
+            id: 3,
+            type: 'mcq',
+            question: 'ما الفارق الجوهري بين "قواعد البيانات" (Databases) و"مستودعات البيانات" (Data Warehouses) من حيث الغرض الأساسي؟',
+            options: [
+              'قواعد البيانات للتحليل التاريخي والمستودعات للعمليات اليومية',
+              'قواعد البيانات للعمليات اليومية والمستودعات للتحليل الاستراتيجي',
+              'كلاهما يقتصر على تخزين البيانات غير الهيكلية فقط',
+              'كلاهما يُحدث البيانات بشكل يدوي مرة كل عام'
+            ],
+            correctIndex: 1,
+            explanation: 'تُستخدم قواعد البيانات لإدارة العمليات التشغيلية اليومية، بينما تركز المستودعات على تجميع البيانات التاريخية من مصادر متعددة لدعم القرارات الاستراتيجية طويلة الأجل.'
+          },
+          {
+            id: 4,
+            type: 'mcq',
+            question: 'أداة لجمع البيانات الأولية تعتمد على مراقبة وتسجيل سلوك أو ظواهر معينة في سياقها الطبيعي مع المشاركة داخل المجموعة هي:',
+            options: [
+              'الملاحظة البسيطة',
+              'الملاحظة المنظمة',
+              'الملاحظة المشاركة',
+              'التجربة العلمية'
+            ],
+            correctIndex: 2,
+            explanation: 'الملاحظة المشاركة تعني اندماج الباحث في البيئة أو النشاط وملاحظة السلوك من داخل المجموعة، بخلاف الملاحظة البسيطة التي تتم من مسافة دون تدخل.'
+          },
+          {
+            id: 5,
+            type: 'mcq',
+            question: 'أيٌّ من الأدوات التالية ينتمي إلى فئة "أدوات تحليل البيانات الكبيرة" وليس إلى "أدوات التصور البياني"؟',
+            options: [
+              'برنامج Tableau',
+              'أداة Power BI',
+              'إطار عمل Hadoop',
+              'الجداول المحورية في Excel'
+            ],
+            correctIndex: 2,
+            explanation: 'يُعد Hadoop (ومعه Apache Spark) من أدوات معالجة وتحليل البيانات الكبيرة، بينما يختص Tableau و Power BI بالتصور البياني التفاعلي.'
+          },
+          {
+            id: 6,
+            type: 'mcq',
+            question: 'ما الذي يميز أسلوب "التجارب العلمية" (Experiments) عن غيره من طرق جمع البيانات الأولية؟',
+            options: [
+              'انخفاض التكلفة وسرعة التنفيذ الميداني',
+              'جمع بيانات جاهزة من التقارير الحكومية',
+              'التحكم في المتغيرات لاختبار السبب والنتيجة',
+              'الاعتماد على الحوار الحر مع المستجيبين'
+            ],
+            correctIndex: 2,
+            explanation: 'تهدف التجارب العلمية إلى اختبار الفرضيات واستكشاف علاقة السبب والنتيجة من خلال تعديل عامل محدد ومراقبة تأثيره تحت ظروف محكمة.'
+          },
+          {
+            id: 7,
+            type: 'mcq',
+            question: 'إذا أراد باحث الحصول على بيانات جاهزة حول "الإحصاءات الوطنية والتقارير السنوية الرسمية"، فأي مصدر من مصادر البيانات الثانوية يعتمد عليه؟',
+            options: [
+              'التقارير الأكاديمية',
+              'المصادر الحكومية',
+              'البيانات التجارية',
+              'الملاحظة غير المنظمة'
+            ],
+            correctIndex: 1,
+            explanation: 'تصنف الإحصاءات الوطنية والتقارير السنوية الصادرة عن الهيئات الرسمية ضمن المصادر الحكومية للبيانات الثانوية.'
+          },
+          {
+            id: 8,
+            type: 'mcq',
+            question: 'عند المفاضلة بين برنامجي التحليل الإحصائي (SPSS) و (SAS)، أيٌّ منهما يُعد الأنسب للمستخدمين المتقدمين الذين يحتاجون تحكماً دقيقاً في البيانات الضخمة والمعقدة؟',
+            options: [
+              'برنامج SAS',
+              'برنامج SPSS',
+              'برنامج Excel',
+              'منصة LinkedIn'
+            ],
+            correctIndex: 0,
+            explanation: 'يُعد SPSS خياراً أسهل للمبتدئين بفضل واجهته الرسومية، بينما يُعتبر SAS أقوى وأكثر مرونة للمستخدمين المتقدمين مع البيانات الكبيرة والمعقدة.'
+          },
+          {
+            id: 9,
+            type: 'mcq',
+            question: 'ما هي الخطوة الأولى التي تبدأ بها خطوات عملية "استخراج البيانات" (Data Mining) قبل تنظيف البيانات وتحليلها؟',
+            options: [
+              'التفسير والتقييم',
+              'جمع البيانات',
+              'تطبيق النتائج',
+              'إعداد التقارير المالية'
+            ],
+            correctIndex: 1,
+            explanation: 'تمر عملية استخراج البيانات بخمس خطوات متتالية تبدأ بـ: (1. جمع البيانات ← 2. تنظيف البيانات ← 3. تحليل البيانات ← 4. التفسير والتقييم ← 5. التطبيق).'
+          },
+          {
+            id: 10,
+            type: 'mcq',
+            question: 'التقنية التي تُمكّن الأجهزة المادية كالثلاجات وأجهزة الاستشعار الطبية والمركبات من الاتصال وجمع البيانات بشكل مستمر تُعرف باسم:',
+            options: [
+              'الاستبيانات الإلكترونية',
+              'إنترنت الأشياء (IoT)',
+              'الدراسات السابقة',
+              'قواعد البيانات العلائقية'
+            ],
+            correctIndex: 1,
+            explanation: 'يربط إنترنت الأشياء (IoT) الأجهزة المادية المزودة بمستشعرات عبر الإنترنت لجمع البيانات وأتمتة العمليات والتحكم عن بعد.'
+          },
+
+          // True/False (11-20)
+          {
+            id: 11,
+            type: 'tf',
+            question: 'تُعد "البيانات الهيكلية" (Structured Data) سهلة التخزين والبحث باستخدام استعلامات SQL لأنها منظمة في صفوف وأعمدة.',
+            options: ['صواب ✓', 'خطأ ✗'],
+            correctIndex: 0,
+            explanation: 'البيانات الهيكلية تتبع تنظيماً واضحاً في جداول وقواعد بيانات علائقية مما يسهل البحث والتصفية عبر SQL.'
+          },
+          {
+            id: 12,
+            type: 'tf',
+            question: 'تُصنف الصور ومقاطع الفيديو ومنشورات وسائل التواصل الاجتماعي ضمن البيانات الهيكلية لسهولة تنظيمها في جداول تقليدية.',
+            options: ['صواب ✓', 'خطأ ✗'],
+            correctIndex: 1,
+            explanation: 'الصور والفيديوهات والنصوص لا تتبع تنسيقاً جدولياً محدداً، لذا تُصنف ضمن البيانات غير الهيكلية وتتطلب أدوات متخصصة لتحليلها.'
+          },
+          {
+            id: 13,
+            type: 'tf',
+            question: 'تُعد "البيانات الأولية" بيانات تم جمعها ونشرها مسبقاً بواسطة جهات أخرى لأغراض بحثية سابقة.',
+            options: ['صواب ✓', 'خطأ ✗'],
+            correctIndex: 1,
+            explanation: 'هذا تعريف البيانات الثانوية؛ أما البيانات الأولية فهي التي يجمعها الباحث بنفسه مباشرة من المصدر الأصلي.'
+          },
+          {
+            id: 14,
+            type: 'tf',
+            question: 'من مميزات الاعتماد على "البيانات الثانوية" انخفاض التكلفة وتوفير الوقت مقارنة بجمع البيانات الأولية.',
+            options: ['صواب ✓', 'خطأ ✗'],
+            correctIndex: 0,
+            explanation: 'لأن البيانات الثانوية جاهزة ومتاحة مسبقاً في التقارير والدراسات، فإنها توفر الوقت والتكلفة وتتيح نطاقاً واسعاً من المصادر.'
+          },
+          {
+            id: 15,
+            type: 'tf',
+            question: 'يقتصر مفهوم "الاستطلاعات" (Surveys) على استخدام الاستبيانات المكتوبة فقط ولا يمكن أن يشمل المقابلات أو الملاحظات.',
+            options: ['صواب ✓', 'خطأ ✗'],
+            correctIndex: 1,
+            explanation: 'الاستطلاع عملية أشمل لتقييم آراء وتجارب الأفراد، وقد يعتمد على الاستبيان أو يشمل أيضاً مقابلات وملاحظات.'
+          },
+          {
+            id: 16,
+            type: 'tf',
+            question: 'تركز "التقارير" على تقديم المعلومات والنتائج الحالية والموثقة للأطراف المعنية، بينما تركز "الدراسات السابقة" على توفير خلفية علمية للبحث.',
+            options: ['صواب ✓', 'خطأ ✗'],
+            correctIndex: 0,
+            explanation: 'هذا هو الفارق الدقيق بين التقارير (نتائج حالية موثقة) والدراسات السابقة (مراجعة أبحاث سابقة لتوفير خلفية علمية).'
+          },
+          {
+            id: 17,
+            type: 'tf',
+            question: 'يُعد "الإنترنت" جزءاً صغيراً يندرج تحت مظلة "وسائل التواصل الاجتماعي".',
+            options: ['صواب ✓', 'خطأ ✗'],
+            correctIndex: 1,
+            explanation: 'العكس هو الصحيح؛ الإنترنت هو البنية الأساسية الشاملة (مواقع، بريد، تجارة إلكترونية)، ووسائل التواصل الاجتماعي جزء منه.'
+          },
+          {
+            id: 18,
+            type: 'tf',
+            question: 'تتميز لغة (Python) بسهولة القراءة والكتابة والتوافق للعمل عبر مختلف أنظمة التشغيل دون تعديل كبير.',
+            options: ['صواب ✓', 'خطأ ✗'],
+            correctIndex: 0,
+            explanation: 'من أبرز مميزات بايثون بساطة بناء الجمل البرمجية وتوافقها عبر أنظمة التشغيل المختلفة وتعدد استخداماتها.'
+          },
+          {
+            id: 19,
+            type: 'tf',
+            question: 'من عيوب أسلوب "الملاحظة" في جمع البيانات أنه يتطلب وقتاً طويلاً وقد يكون مكلفاً رغم دقة بياناته.',
+            options: ['صواب ✓', 'خطأ ✗'],
+            correctIndex: 0,
+            explanation: 'توفر الملاحظة بيانات دقيقة وغير متحيزة عن السلوك الفعلي، لكنها تستهلك وقتاً وجهداً وتكلفة مرتفعة.'
+          },
+          {
+            id: 20,
+            type: 'tf',
+            question: 'تتيح جملة (UPDATE) في لغة SQL استرجاع البيانات من الجداول بناءً على شروط معينة، وليس تعديل البيانات الموجودة.',
+            options: ['صواب ✓', 'خطأ ✗'],
+            correctIndex: 1,
+            explanation: 'جملة UPDATE تُستخدم لتعديل البيانات الموجودة في قواعد البيانات، بينما تُستخدم جملة SELECT لاسترجاع البيانات.'
+          }
+        ]
+      },
+
+      3: {
+        id: 3,
+        shortTitle: 'الفصل الثالث',
+        fullTitle: 'الفصل الثالث: أداة تحليلات الأعمال الشائعة (Microsoft Excel)',
+        summaryHtml: `
+          <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-2xl p-4">
+            <h4 class="text-amber-300 font-extrabold text-base sm:text-lg mb-1.5">1️⃣ برنامج Microsoft Excel وأهميته</h4>
+            <p class="text-slate-200 mb-2">
+              أحد تطبيقات حزمة <strong class="text-white">Microsoft Office</strong>، ويُعد مدخلاً أساسياً لتعلم تحليلات الأعمال قبل الانتقال إلى الأدوات المتقدمة مثل <strong class="text-brand-cyan">Power BI</strong> أو برمجيات التنقيب المتخصصة.
+            </p>
+            <ul class="list-disc list-inside space-y-1 text-slate-200">
+              <li><strong class="text-brand-emerald">المزايا:</strong> سهولة الاستخدام، توافر وظائف تحليلية وإحصائية متنوعة، الانتشار الواسع، والتكامل مع تطبيقات مايكروسوفت.</li>
+              <li><strong class="text-rose-300">العيوب:</strong> محدودية الأداء عند التعامل مع البيانات الضخمة جداً والمعقدة، ومحدودية الوظائف المتقدمة مقارنة بالأدوات المتخصصة.</li>
+            </ul>
+          </div>
+
+          <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-2xl p-4">
+            <h4 class="text-brand-cyan font-extrabold text-base sm:text-lg mb-1.5">2️⃣ ورقة العمل (Sheet) والبحث والاستبدال</h4>
+            <ul class="list-disc list-inside space-y-1 text-slate-200">
+              <li><strong class="text-white">ورقة العمل:</strong> حيز مكون من أعمدة وصفوف تنتج عنها خلايا لإدخال البيانات ومعالجتها (إضافة/حذف صفوف وأعمدة، دمج وفصل الخلايا).</li>
+              <li><strong class="text-white">البحث والاستبدال:</strong> اختصار البحث <span dir="ltr" class="font-mono text-brand-cyan font-bold">Ctrl + F</span>، واختصار الاستبدال <span dir="ltr" class="font-mono text-brand-cyan font-bold">Ctrl + H</span> لتحديث القيم جماعياً وتصحيح الأخطاء المتكررة.</li>
+            </ul>
+          </div>
+
+          <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-2xl p-4">
+            <h4 class="text-brand-emerald font-extrabold text-base sm:text-lg mb-1.5">3️⃣ أهم الصيغ والدوال في Excel</h4>
+            <ul class="list-disc list-inside space-y-1 text-slate-200">
+              <li><strong class="text-white">دوال الحساب الأساسية:</strong> <span dir="ltr" class="font-mono text-amber-300">SUM</span> للجمع، <span dir="ltr" class="font-mono text-amber-300">AVERAGE</span> للمتوسط، <span dir="ltr" class="font-mono text-amber-300">MAX</span> لأكبر قيمة، و <span dir="ltr" class="font-mono text-amber-300">MIN</span> لأصغر قيمة.</li>
+              <li><strong class="text-white">دوال العد:</strong> <span dir="ltr" class="font-mono text-amber-300">COUNT</span> تحسب الخلايا الرقمية فقط، بينما <span dir="ltr" class="font-mono text-amber-300">COUNTA</span> تحسب جميع الخلايا غير الفارغة (رقمية أو نصية).</li>
+              <li><strong class="text-white">دالة IF الشرطية والمتداخلة:</strong> تختبر شرطاً منطقياً (<span dir="ltr" class="font-mono text-brand-cyan">True / False</span>)، ويمكن دمج أكثر من دالة IF لاختبار شروط متعددة.</li>
+            </ul>
+          </div>
+
+          <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-2xl p-4">
+            <h4 class="text-indigo-300 font-extrabold text-base sm:text-lg mb-1.5">4️⃣ الجداول المحورية (Pivot Tables) والأدوات المتقدمة</h4>
+            <ul class="list-disc list-inside space-y-1 text-slate-200">
+              <li><strong class="text-white">الجداول المحورية:</strong> تتطلب تنظيم البيانات في جدول برؤوس أعمدة واضحة، وتتكون من 4 مناطق: الصفوف (Rows)، الأعمدة (Columns)، القيم (Values) لتلخيص الأرقام، والفلاتر (Filters) للتصفية.</li>
+              <li><strong class="text-white">الأدوات المتقدمة:</strong> <span dir="ltr" class="font-mono text-brand-cyan">What-If Analysis</span> لتحليل السيناريوهات والتنبؤ، و <span dir="ltr" class="font-mono text-brand-cyan">Solver</span> لحل المشكلات المعقدة والتحسين الرياضي.</li>
+            </ul>
+          </div>
+        `,
+        questions: [
+          // MCQ (1-10)
+          {
+            id: 1,
+            type: 'mcq',
+            question: 'أيٌّ من الأدوات التحليلية المتقدمة في برنامج Excel يُستخدم لحل المشكلات المعقدة والوصول إلى التحسين الرياضي؟',
+            options: [
+              'الجداول المحورية (Pivot Tables)',
+              'أداة Solver',
+              'خاصية البحث والاستبدال',
+              'دالة العد COUNTA'
+            ],
+            correctIndex: 1,
+            explanation: 'تُستخدم أداة Solver لحل المشكلات المعقدة والتحسين الرياضي، بينما تُستخدم أدوات What-If Analysis لتحليل السيناريوهات والتنبؤ.'
+          },
+          {
+            id: 2,
+            type: 'mcq',
+            question: 'ما هو اختصار لوحة المفاتيح الذي يفتح نافذة "الاستبدال" (Replace) مباشرة لتحديث قيم محددة في ورقة العمل؟',
+            options: [
+              'Ctrl + F',
+              'Ctrl + H',
+              'Ctrl + P',
+              'Ctrl + S'
+            ],
+            correctIndex: 1,
+            explanation: 'يُستخدم Ctrl + H لفتح أداة الاستبدال مباشرة، بينما يُستخدم Ctrl + F لفتح أداة البحث (Find).'
+          },
+          {
+            id: 3,
+            type: 'mcq',
+            question: 'ما الفارق الأساسي بين دالتي COUNT و COUNTA عند تطبيقهما على نطاق محدد من الخلايا في Excel؟',
+            options: [
+              'الأولى للجمع والثانية للمتوسط',
+              'الأولى للخلايا الرقمية فقط والثانية لكل الخلايا غير الفارغة',
+              'الأولى لأكبر قيمة والثانية لأصغر قيمة',
+              'الأولى للنصوص فقط والثانية للتواريخ فقط'
+            ],
+            correctIndex: 1,
+            explanation: 'تحسب دالة COUNT عدد الخلايا التي تحتوي على قيم عددية فقط، بينما تحسب COUNTA عدد الخلايا التي تحتوي على أي بيانات (عددية أو حرفية/نصية).'
+          },
+          {
+            id: 4,
+            type: 'mcq',
+            question: 'عند كتابة الصيغة =IF(A2>=50, "راسب", "ناجح") وكانت قيمة الخلية A2 تساوي 50، فما النتيجة التي ستظهر؟',
+            options: [
+              'راسب',
+              'ناجح',
+              'خطأ في الصيغة',
+              'القيمة الرقمية 50'
+            ],
+            correctIndex: 1,
+            explanation: 'الشرط هو A2>=50 (أكبر من أو يساوي 50)؛ وبما أن 50 تحقق الشرط (True)، تنفذ الدالة النتيجة الإيجابية الأولى وهي "ناجح".'
+          },
+          {
+            id: 5,
+            type: 'mcq',
+            question: 'في مكونات تكوين الجداول المحورية (Pivot Tables)، أيٌّ من المناطق التالية تُوضع فيها البيانات الرقمية المراد تلخيصها كالمجموع أو المتوسط؟',
+            options: [
+              'الفلاتر (Filters)',
+              'القيم (Values)',
+              'الصفوف (Rows)',
+              'الأعمدة (Columns)'
+            ],
+            correctIndex: 1,
+            explanation: 'منطقة Values مخصصة للحقول الرقمية التي نرغب في إجراء عمليات تلخيص عليها مثل المجموع (Sum) أو المتوسط (Average) أو العد (Count).'
+          },
+          {
+            id: 6,
+            type: 'mcq',
+            question: 'أيٌّ من القيود التالية يُعد من عيوب برنامج Microsoft Excel عند مقارنته بأدوات التحليل المتخصصة؟',
+            options: [
+              'صعوبة إنشاء الرسوم البيانية التوضيحية',
+              'محدودية الأداء مع البيانات الضخمة جداً والمعقدة',
+              'عدم وجود دوال حسابية وإحصائية جاهزة',
+              'عدم توافقه مع تطبيقات مايكروسوفت الأخرى'
+            ],
+            correctIndex: 1,
+            explanation: 'يواجه Excel قيوداً في الأداء عند التعامل مع مجموعات البيانات الضخمة جداً والمعقدة، كما أن قدراته المتقدمة محدودة مقارنة بأدوات مثل Power BI أو برمجيات التنقيب.'
+          },
+          {
+            id: 7,
+            type: 'mcq',
+            question: 'ما هي الدالة المستخدمة لإظهار أصغر قيمة عددية داخل مدى محدد من الخلايا من الخلية A1 إلى الخلية A14؟',
+            options: [
+              '=MAX(A1:A14)',
+              '=MIN(A1:A14)',
+              '=SUM(A1:A14)',
+              '=AVERAGE(A1:A14)'
+            ],
+            correctIndex: 1,
+            explanation: 'تقوم دالة MIN باستخراج أصغر قيمة عددية في النطاق المحدد، على عكس MAX التي تستخرج أكبر قيمة.'
+          },
+          {
+            id: 8,
+            type: 'mcq',
+            question: 'أيٌّ من المزايا التالية تفسّر اعتماد معظم المؤسسات على برنامج Microsoft Excel كمدخل أساسي لتعلم تحليلات الأعمال؟',
+            options: [
+              'قدرته على استبدال قواعد البيانات الضخمة بالكامل',
+              'سهولة الاستخدام وتوافر وظائف تحليلية وإحصائية متنوعة',
+              'اقتصاره على التعامل مع البيانات غير الهيكلية فقط',
+              'عدم حاجته لأي صيغ رياضية لإجراء العمليات الحسابية'
+            ],
+            correctIndex: 1,
+            explanation: 'يتميز Excel بواجهة بديهية وسهلة التعلم للمبتدئين والمحترفين، مع توفير مجموعة واسعة من الأدوات والوظائف التحليلية والإحصائية المتنوعة.'
+          },
+          {
+            id: 9,
+            type: 'mcq',
+            question: 'في تصنيف أدوات تحليلات الأعمال، يُعد Microsoft Excel من الأدوات الأساسية، بينما يُصنف برنامج Power BI ضمن:',
+            options: [
+              'أدوات جمع البيانات الورقية',
+              'الأدوات المتقدمة والمتخصصة',
+              'برمجيات معالجة النصوص فقط',
+              'أدوات التنقيب في البيانات الخام'
+            ],
+            correctIndex: 1,
+            explanation: 'يُعد Excel مدخلاً أساسياً للتحليل، يليه التوسع نحو الأدوات المتقدمة والمتخصصة مثل Power BI، ثم برمجيات التنقيب في البيانات المتخصصة.'
+          },
+          {
+            id: 10,
+            type: 'mcq',
+            question: 'ما هو الشرط الأساسي الواجب توافره في البيانات قبل البدء في إنشاء جدول محوري (Pivot Table) منها؟',
+            options: [
+              'أن تكون جميع الخلايا نصية دون أرقام',
+              'أن تكون منظمة في جدول مع رؤوس للأعمدة',
+              'أن تحتوي على دالة IF متداخلة مسبقاً',
+              'أن لا يتجاوز عدد صفوفها مئة صف فقط'
+            ],
+            correctIndex: 1,
+            explanation: 'الخطوة الأولى لإنشاء جدول محوري سليم هي التأكد من تنظيم البيانات في شكل جدول واضح يمتلك رؤوساً (عناوين) لكل عمود.'
+          },
+
+          // True/False (11-20)
+          {
+            id: 11,
+            type: 'tf',
+            question: 'تتكون ورقة العمل (Sheet) في برنامج Excel من تقاطع الأعمدة والصفوف لتنتج عنها خلايا يتم إدخال البيانات ومعالجتها بداخلها.',
+            options: ['صواب ✓', 'خطأ ✗'],
+            correctIndex: 0,
+            explanation: 'ورقة العمل هي الحيز المكون من أعمدة وصفوف ينتج عن تقاطعهما الخلايا التي تُجرى بداخلها المعالجات والعمليات الحسابية.'
+          },
+          {
+            id: 12,
+            type: 'tf',
+            question: 'يمكن استخدام أداة البحث والاستبدال (Find & Replace) لتصحيح الأخطاء المتكررة وتحديث البيانات بشكل جماعي في ورقة العمل.',
+            options: ['صواب ✓', 'خطأ ✗'],
+            correctIndex: 0,
+            explanation: 'تتيح خاصية الاستبدال تحديث البيانات دفعة واحدة أو تصحيح الأخطاء المتكررة مهما كان حجم البيانات في الورقة.'
+          },
+          {
+            id: 13,
+            type: 'tf',
+            question: 'تقتصر دالة IF في برنامج Excel على اختبار شرط واحد فقط ولا يمكن دمج أكثر من دالة IF معاً لاختبار شروط متعددة.',
+            options: ['صواب ✓', 'خطأ ✗'],
+            correctIndex: 1,
+            explanation: 'يمكن استخدام دالة IF المتداخلة (Nested IF) لدمج أكثر من شرط والتحقق من عدة مستويات (مثل تقديرات الطلاب: ممتاز، جيد جداً، جيد).'
+          },
+          {
+            id: 14,
+            type: 'tf',
+            question: 'تُستخدم أدوات (What-If Analysis) في برنامج Excel لتحليل السيناريوهات والتنبؤ والتخطيط المستقبلي.',
+            options: ['صواب ✓', 'خطأ ✗'],
+            correctIndex: 0,
+            explanation: 'تُعد أدوات تحليل السيناريوهات (What-If Analysis) من الأدوات التحليلية المتقدمة في Excel المخصصة للتنبؤ والتخطيط.'
+          },
+          {
+            id: 15,
+            type: 'tf',
+            question: 'تقوم دالة AVERAGE بحساب مجموع القيم العددية في مدى محدد من الخلايا دون قسمتها على عددها.',
+            options: ['صواب ✓', 'خطأ ✗'],
+            correctIndex: 1,
+            explanation: 'دالة AVERAGE تحسب المتوسط الحسابي للقيم، بينما دالة SUM هي التي تقوم بالجمع فقط.'
+          },
+          {
+            id: 16,
+            type: 'tf',
+            question: 'تتيح الجداول المحورية (Pivot Tables) اكتشاف الأنماط مثل تحديد المنتجات الأكثر مبيعاً والعملاء الأكثر إنفاقاً.',
+            options: ['صواب ✓', 'خطأ ✗'],
+            correctIndex: 0,
+            explanation: 'من أبرز استخدامات الجداول المحورية تلخيص البيانات واكتشاف الأنماط والاتجاهات عبر الزمن أو حسب المنتجات والعملاء.'
+          },
+          {
+            id: 17,
+            type: 'tf',
+            question: 'لا يمكن دمج الخلايا أو فصلها في ورقة عمل Excel، بل يقتصر التعامل معها على إضافة خلية أو حذفها فقط.',
+            options: ['صواب ✓', 'خطأ ✗'],
+            correctIndex: 1,
+            explanation: 'يتيح Excel التعامل المرن مع الخلايا من حيث تحديد عنوان الخلية، الإضافة، الحذف، بالإضافة إلى دمج وفصل الخلايا.'
+          },
+          {
+            id: 18,
+            type: 'tf',
+            question: 'يُعد برنامج Excel من تطبيقات حزمة Microsoft Office ويُستخدم في التطبيقات العملية مثل مراقبة الأداء المالي وتحليل بيانات العملاء.',
+            options: ['صواب ✓', 'خطأ ✗'],
+            correctIndex: 0,
+            explanation: 'Excel أحد تطبيقات أوفيس الأساسية ويُستخدم عملياً في مراقبة الإيرادات والمصروفات، تحليل سلوك العملاء، وقياس مؤشرات الأعمال.'
+          },
+          {
+            id: 19,
+            type: 'tf',
+            question: 'يُستخدم برنامج Microsoft Excel في إنشاء قواعد بيانات تتميز بالعمليات الحسابية مثل كشوف المرتبات ونتائج الامتحانات.',
+            options: ['صواب ✓', 'خطأ ✗'],
+            correctIndex: 0,
+            explanation: 'من التعريف الأساسي لتطبيق Excel أنه يساعد في إنشاء قواعد بيانات مبسطة تتميز بإجراء العمليات الحسابية بدقة مثل كشوف المرتبات والعاملين ونتائج الامتحانات.'
+          },
+          {
+            id: 20,
+            type: 'tf',
+            question: 'في تكوين الجدول المحوري، تُستخدم منطقة "الفلاتر" (Filters) لتصفية البيانات وعرض أجزاء محددة منها حسب الحاجة.',
+            options: ['صواب ✓', 'خطأ ✗'],
+            correctIndex: 0,
+            explanation: 'تسمح الفلاتر بالتحكم في عرض أجزاء معينة من البيانات داخل الجدول المحوري دون حذف بقية البيانات.'
+          }
+        ]
+      }
+    };
+
+    // ==========================================
+    // حالة التطبيق (Application State)
+    // ==========================================
+    let activeChapterId = 1;
+    let studentName = '';
+    let currentQuestionIndex = 0;
+    let userAnswers = [];
+
+    // ==========================================
+    // دوال التنقل وفتح النوافذ
+    // ==========================================
+    function showScreen(screenName) {
+      const homeScreen = document.getElementById('home-screen');
+      const quizScreen = document.getElementById('quiz-screen');
+      const resultScreen = document.getElementById('result-screen');
+      const headerActions = document.getElementById('header-actions');
+      const headerSubtitle = document.getElementById('header-subtitle');
+
+      homeScreen.classList.add('hidden');
+      quizScreen.classList.add('hidden');
+      resultScreen.classList.add('hidden');
+
+      if (screenName === 'home') {
+        homeScreen.classList.remove('hidden');
+        headerActions.classList.add('hidden');
+        headerSubtitle.innerHTML = '<span dir="ltr" class="inline-block font-bold text-brand-cyan">Eng Rahma ayman</span> • المستوى الرابع - نظم معلومات الأعمال';
+      } else if (screenName === 'quiz') {
+        quizScreen.classList.remove('hidden');
+        headerActions.classList.remove('hidden');
+        headerSubtitle.textContent = chaptersData[activeChapterId].fullTitle;
+      } else if (screenName === 'result') {
+        resultScreen.classList.remove('hidden');
+        headerActions.classList.remove('hidden');
+        headerSubtitle.textContent = chaptersData[activeChapterId].fullTitle;
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // فتح نافذة الملخص البسيط
+    window.openChapterSummary = function(chapterId) {
+      activeChapterId = chapterId;
+      const chapter = chaptersData[chapterId];
+      document.getElementById('summary-modal-title').textContent = `ملخص ${chapter.fullTitle}`;
+      document.getElementById('summary-modal-body').innerHTML = chapter.summaryHtml;
+      document.getElementById('summary-modal').classList.remove('hidden');
+    };
+
+    // فتح نافذة إدخال الاسم قبل بدء الامتحان
+    window.openNameModal = function(chapterId) {
+      activeChapterId = chapterId;
+      const chapter = chaptersData[chapterId];
+      document.getElementById('name-modal-chapter-badge').textContent = chapter.fullTitle;
+      document.getElementById('name-error-msg').classList.add('hidden');
+      const nameInput = document.getElementById('student-name-input');
+      nameInput.classList.remove('border-rose-500');
+      if (studentName) {
+        nameInput.value = studentName;
+      }
+      document.getElementById('name-modal').classList.remove('hidden');
+      setTimeout(() => nameInput.focus(), 100);
+    };
+
+    // ==========================================
+    // تهيئة الأحداث عند تحميل الصفحة
+    // ==========================================
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        const nameModal = document.getElementById('name-modal');
+        const studentNameInput = document.getElementById('student-name-input');
+        const nameErrorMsg = document.getElementById('name-error-msg');
+        const confirmStartQuizBtn = document.getElementById('confirm-start-quiz-btn');
+        const cancelNameModalBtn = document.getElementById('cancel-name-modal-btn');
+
+        const summaryModal = document.getElementById('summary-modal');
+        const closeSummaryBtn = document.getElementById('close-summary-btn');
+        const closeSummaryFooterBtn = document.getElementById('close-summary-footer-btn');
+        const summaryGoExamBtn = document.getElementById('summary-go-exam-btn');
+
+        const headerBrandBtn = document.getElementById('header-brand-btn');
+        const headerSummaryBtn = document.getElementById('header-summary-btn');
+        const headerHomeBtn = document.getElementById('header-home-btn');
+
+        const displayStudentName = document.getElementById('display-student-name');
+        const quizChapterPill = document.getElementById('quiz-chapter-pill');
+        const answeredCountEl = document.getElementById('answered-count');
+        const progressBar = document.getElementById('progress-bar');
+        const questionNavGrid = document.getElementById('question-nav-grid');
+
+        const questionSectionBadge = document.getElementById('question-section-badge');
+        const currentQNumEl = document.getElementById('current-q-num');
+        const questionTextEl = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+
+        const unansweredWarning = document.getElementById('unanswered-warning');
+        const unansweredWarningText = document.getElementById('unanswered-warning-text');
+        const confirmSubmitAnywayBtn = document.getElementById('confirm-submit-anyway-btn');
+        const cancelSubmitWarningBtn = document.getElementById('cancel-submit-warning-btn');
+
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const submitQuizBtn = document.getElementById('submit-quiz-btn');
+
+        // إغلاق نافذة الملخص
+        const closeSummary = () => summaryModal.classList.add('hidden');
+        closeSummaryBtn.addEventListener('click', closeSummary);
+        closeSummaryFooterBtn.addEventListener('click', closeSummary);
+        summaryModal.addEventListener('click', (e) => {
+          if (e.target === summaryModal) closeSummary();
+        });
+
+        // الانتقال من الملخص مباشرة لبدء الامتحان
+        summaryGoExamBtn.addEventListener('click', () => {
+          closeSummary();
+          if (!document.getElementById('quiz-screen').classList.contains('hidden')) {
+            return;
+          }
+          openNameModal(activeChapterId);
+        });
+
+        // أحداث الهيدر للرجوع للرئيسية أو فتح الملخص
+        headerBrandBtn.addEventListener('click', () => showScreen('home'));
+        headerHomeBtn.addEventListener('click', () => showScreen('home'));
+        headerSummaryBtn.addEventListener('click', () => openChapterSummary(activeChapterId));
+
+        // إغلاق نافذة الاسم
+        cancelNameModalBtn.addEventListener('click', () => nameModal.classList.add('hidden'));
+        nameModal.addEventListener('click', (e) => {
+          if (e.target === nameModal) nameModal.classList.add('hidden');
+        });
+
+        studentNameInput.addEventListener('input', () => {
+          if (studentNameInput.value.trim().split(/\s+/).length >= 2) {
+            nameErrorMsg.classList.add('hidden');
+            studentNameInput.classList.remove('border-rose-500');
+          }
+        });
+
+        studentNameInput.addEventListener('keypress', (e) => {
+          if (e.key === 'Enter') {
+            confirmStartQuizBtn.click();
+          }
+        });
+
+        // التحقق من الاسم (اسمين على الأقل) وبدء الاختبار
+        confirmStartQuizBtn.addEventListener('click', () => {
+          const enteredName = studentNameInput.value.trim();
+          const nameParts = enteredName.split(/\s+/).filter(Boolean);
+          if (nameParts.length < 2) {
+            nameErrorMsg.classList.remove('hidden');
+            studentNameInput.classList.add('border-rose-500');
+            studentNameInput.focus();
+            return;
+          }
+
+          studentName = enteredName;
+          nameModal.classList.add('hidden');
+          startQuizForChapter(activeChapterId);
+        });
+
+        function startQuizForChapter(chapterId) {
+          activeChapterId = chapterId;
+          const chapter = chaptersData[chapterId];
+          currentQuestionIndex = 0;
+          userAnswers = new Array(chapter.questions.length).fill(null);
+
+          displayStudentName.textContent = studentName;
+          quizChapterPill.textContent = chapter.shortTitle;
+          unansweredWarning.classList.add('hidden');
+
+          showScreen('quiz');
+          renderQuestionNav();
+          renderCurrentQuestion();
+        }
+
+        // ==========================================
+        // عرض الأسئلة والتنقل
+        // ==========================================
+        function renderQuestionNav() {
+          const questions = chaptersData[activeChapterId].questions;
+          questionNavGrid.innerHTML = '';
+          const answeredTotal = userAnswers.filter((ans) => ans !== null).length;
+          answeredCountEl.textContent = answeredTotal;
+          progressBar.style.width = `${Math.max(5, (answeredTotal / questions.length) * 100)}%`;
+
+          questions.forEach((q, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.textContent = idx + 1;
+            const isAnswered = userAnswers[idx] !== null;
+            const isCurrent = idx === currentQuestionIndex;
+
+            let classes = 'h-8 sm:h-9 rounded-lg text-xs font-extrabold transition flex items-center justify-center ';
+            if (isCurrent) {
+              classes += 'ring-2 ring-white bg-brand-indigo text-white scale-105';
+            } else if (isAnswered) {
+              classes += 'bg-brand-emerald/20 text-emerald-300 border border-brand-emerald/50 hover:bg-brand-emerald/30';
+            } else {
+              classes += 'bg-slatebg-900 text-slate-400 border border-slatebg-700 hover:border-brand-cyan';
+            }
+
+            btn.className = classes;
+            btn.addEventListener('click', () => {
+              currentQuestionIndex = idx;
+              unansweredWarning.classList.add('hidden');
+              renderQuestionNav();
+              renderCurrentQuestion();
+            });
+            questionNavGrid.appendChild(btn);
+          });
+        }
+
+        function renderCurrentQuestion() {
+          const questions = chaptersData[activeChapterId].questions;
+          const q = questions[currentQuestionIndex];
+          currentQNumEl.textContent = currentQuestionIndex + 1;
+          questionTextEl.textContent = q.question;
+
+          if (q.type === 'mcq') {
+            questionSectionBadge.textContent = 'أولاً: الاختيار من متعدد (10 أسئلة)';
+            questionSectionBadge.className = 'px-3.5 py-1 rounded-full text-xs font-extrabold bg-brand-cyan/15 text-brand-cyan border border-brand-cyan/30';
+          } else {
+            questionSectionBadge.textContent = 'ثانياً: الصواب والخطأ (10 أسئلة)';
+            questionSectionBadge.className = 'px-3.5 py-1 rounded-full text-xs font-extrabold bg-purple-500/15 text-purple-300 border border-purple-400/30';
+          }
+
+          optionsContainer.innerHTML = '';
+          const arabicLetters = ['أ', 'ب', 'ج', 'د'];
+
+          q.options.forEach((optText, optIdx) => {
+            const isSelected = userAnswers[currentQuestionIndex] === optIdx;
+            const card = document.createElement('button');
+            card.type = 'button';
+            card.className = `option-card w-full text-right p-4 sm:p-5 rounded-2xl border-2 border-slatebg-700 bg-slatebg-900/80 flex items-center justify-between gap-3 ${
+              isSelected ? 'option-selected' : ''
+            }`;
+
+            const labelPrefix = q.type === 'mcq' ? `${arabicLetters[optIdx]}) ` : '';
+
+            card.innerHTML = `
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-xl flex items-center justify-center font-black text-sm shrink-0 ${
+                  isSelected ? 'bg-brand-emerald text-slatebg-950' : 'bg-slatebg-800 text-slate-300 border border-slatebg-700'
+                }">
+                  ${q.type === 'mcq' ? arabicLetters[optIdx] : optIdx === 0 ? '✓' : '✕'}
+                </span>
+                <span class="text-sm sm:text-base font-bold ${isSelected ? 'text-white' : 'text-slate-200'}">
+                  ${labelPrefix}${optText}
+                </span>
+              </div>
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg shrink-0 ${
+                isSelected ? 'bg-brand-emerald/20 text-emerald-300 border border-brand-emerald/40' : 'hidden'
+              }">
+                تم الاختيار ✓
+              </span>
+            `;
+
+            card.addEventListener('click', () => {
+              userAnswers[currentQuestionIndex] = optIdx;
+              unansweredWarning.classList.add('hidden');
+              renderQuestionNav();
+              renderCurrentQuestion();
+            });
+
+            optionsContainer.appendChild(card);
+          });
+
+          prevBtn.disabled = currentQuestionIndex === 0;
+
+          if (currentQuestionIndex === questions.length - 1) {
+            nextBtn.classList.add('hidden');
+            submitQuizBtn.classList.remove('hidden');
+          } else {
+            nextBtn.classList.remove('hidden');
+            submitQuizBtn.classList.add('hidden');
+          }
+        }
+
+        prevBtn.addEventListener('click', () => {
+          if (currentQuestionIndex > 0) {
+            currentQuestionIndex--;
+            unansweredWarning.classList.add('hidden');
+            renderQuestionNav();
+            renderCurrentQuestion();
+          }
+        });
+
+        nextBtn.addEventListener('click', () => {
+          const questions = chaptersData[activeChapterId].questions;
+          if (currentQuestionIndex < questions.length - 1) {
+            currentQuestionIndex++;
+            unansweredWarning.classList.add('hidden');
+            renderQuestionNav();
+            renderCurrentQuestion();
+          }
+        });
+
+        // ==========================================
+        // تسليم الاختبار وحساب النتيجة
+        // ==========================================
+        submitQuizBtn.addEventListener('click', () => {
+          const unansweredIndices = userAnswers
+            .map((ans, idx) => (ans === null ? idx + 1 : null))
+            .filter((val) => val !== null);
+
+          if (unansweredIndices.length > 0) {
+            unansweredWarningText.textContent = `تنبيه: لم تقم بالإجابة على ${unansweredIndices.length} سؤال/أسئلة (أرقام: ${unansweredIndices.join('، ')}). هل تريد التسليم الآن أم العودة لإكمالها؟`;
+            unansweredWarning.classList.remove('hidden');
+            return;
+          }
+
+          finalizeAndShowResults();
+        });
+
+        confirmSubmitAnywayBtn.addEventListener('click', () => {
+          unansweredWarning.classList.add('hidden');
+          finalizeAndShowResults();
+        });
+
+        cancelSubmitWarningBtn.addEventListener('click', () => {
+          unansweredWarning.classList.add('hidden');
+          const firstUnanswered = userAnswers.findIndex((ans) => ans === null);
+          if (firstUnanswered !== -1) {
+            currentQuestionIndex = firstUnanswered;
+            renderQuestionNav();
+            renderCurrentQuestion();
+          }
+        });
+
+        function finalizeAndShowResults() {
+          const chapter = chaptersData[activeChapterId];
+          const questions = chapter.questions;
+          let score = 0;
+
+          questions.forEach((q, idx) => {
+            if (userAnswers[idx] === q.correctIndex) {
+              score++;
+            }
+          });
+
+          const total = questions.length;
+          const percentage = Math.round((score / total) * 100);
+
+          let gradeText = '';
+          let badgeIcon = '🎉';
+          if (score >= 18) {
+            gradeText = 'ممتاز مع مرتبة الشرف';
+            badgeIcon = '🏆';
+          } else if (score >= 15) {
+            gradeText = 'جيد جداً';
+            badgeIcon = '🌟';
+          } else if (score >= 12) {
+            gradeText = 'جيد';
+            badgeIcon = '👍';
+          } else {
+            gradeText = 'يحتاج إلى مراجعة';
+            badgeIcon = '📚';
+          }
+
+          document.getElementById('result-badge-icon').textContent = badgeIcon;
+          document.getElementById('result-chapter-badge').textContent = chapter.fullTitle;
+          document.getElementById('result-student-greeting').textContent = `الطالب / الطالبة: ${studentName}`;
+          document.getElementById('final-score').textContent = score;
+          document.getElementById('final-percentage').textContent = `${percentage}%`;
+          document.getElementById('final-grade').textContent = gradeText;
+
+          showScreen('result');
+
+          const certificateSection = document.getElementById('certificate-section');
+          const noCertificateSection = document.getElementById('no-certificate-section');
+
+          if (score >= 18) {
+            certificateSection.classList.remove('hidden');
+            noCertificateSection.classList.add('hidden');
+            drawCertificateCanvas(studentName, chapter.fullTitle, score, total);
+          } else {
+            certificateSection.classList.add('hidden');
+            noCertificateSection.classList.remove('hidden');
+          }
+
+          // إعادة تعيين أزرار الفلتر للكل
+          document.querySelectorAll('.filter-btn').forEach((b) => {
+            b.classList.remove('bg-brand-indigo', 'text-white');
+            b.classList.add('bg-slatebg-900');
+          });
+          const allBtn = document.querySelector('.filter-btn[data-filter="all"]');
+          allBtn.classList.remove('bg-slatebg-900');
+          allBtn.classList.add('bg-brand-indigo', 'text-white');
+
+          renderReviewList('all');
+        }
+
+        // ==========================================
+        // رسم شهادة التقدير الكلاسيكية على Canvas (1600x1131)
+        // ==========================================
+        function drawCertificateCanvas(name, chapterFullTitle, score, total) {
+          const canvas = document.getElementById('certificate-canvas');
+          const ctx = canvas.getContext('2d');
+          const W = 1600;
+          const H = 1131;
+
+          // خلفية بيضاء نقية
+          ctx.clearRect(0, 0, W, H);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, W, H);
+
+          // تموجات خلفية هادئة
+          ctx.save();
+          ctx.fillStyle = 'rgba(79, 70, 229, 0.04)';
+          ctx.beginPath();
+          ctx.moveTo(0, 250);
+          ctx.bezierCurveTo(450, 140, 1100, 360, W, 210);
+          ctx.lineTo(W, H);
+          ctx.lineTo(0, H);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = 'rgba(16, 185, 129, 0.04)';
+          ctx.beginPath();
+          ctx.moveTo(0, 790);
+          ctx.bezierCurveTo(500, 920, 1150, 680, W, 840);
+          ctx.lineTo(W, H);
+          ctx.lineTo(0, H);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+
+          // الإطار المزدوج الفاخر
+          ctx.strokeStyle = '#1e3a8a';
+          ctx.lineWidth = 14;
+          ctx.strokeRect(36, 36, W - 72, H - 72);
+
+          ctx.strokeStyle = '#d97706';
+          ctx.lineWidth = 4;
+          ctx.strokeRect(58, 58, W - 116, H - 116);
+
+          // زخارف هندسية ركنية
+          const drawCornerOrnament = (cx, cy, scaleX, scaleY) => {
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.scale(scaleX, scaleY);
+            ctx.fillStyle = '#1e3a8a';
+
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(130, 0);
+            ctx.lineTo(130, 18);
+            ctx.lineTo(18, 18);
+            ctx.lineTo(18, 130);
+            ctx.lineTo(0, 130);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(42, 42, 12, 0, Math.PI * 2);
+            ctx.fillStyle = '#d97706';
+            ctx.fill();
+            ctx.restore();
+          };
+
+          drawCornerOrnament(58, 58, 1, 1);
+          drawCornerOrnament(W - 58, 58, -1, 1);
+          drawCornerOrnament(58, H - 58, 1, -1);
+          drawCornerOrnament(W - 58, H - 58, -1, -1);
+
+          // ترويسة المستوى والتخصص
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#475569';
+          ctx.font = '800 26px Cairo, sans-serif';
+          ctx.fillText('المستوى الرابع • نظم معلومات الأعمال', W / 2, 125);
+
+          // العنوان العلوي للشهادة
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '900 66px Cairo, sans-serif';
+          ctx.fillText('شـهـادة تـقـديـر وتـفـوق', W / 2, 205);
+
+          // خط فاصل ذهبي
+          const gradLine = ctx.createLinearGradient(W / 2 - 280, 0, W / 2 + 280, 0);
+          gradLine.addColorStop(0, 'rgba(217, 119, 6, 0)');
+          gradLine.addColorStop(0.5, '#d97706');
+          gradLine.addColorStop(1, 'rgba(217, 119, 6, 0)');
+          ctx.fillStyle = gradLine;
+          ctx.fillRect(W / 2 - 280, 232, 560, 5);
+
+          // النص التمهيدي
+          ctx.fillStyle = '#334155';
+          ctx.font = '700 30px Cairo, sans-serif';
+          ctx.fillText('تُمنح هذه الشهادة بكل فخر واعتزاز إلى الطالب / الطالبة:', W / 2, 305);
+
+          // اسم الطالب
+          ctx.fillStyle = '#1d4ed8';
+          ctx.font = '900 60px Cairo, sans-serif';
+          ctx.fillText(name, W / 2, 392);
+
+          // خط سفلي تحت الاسم
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(W / 2 - 360, 418);
+          ctx.lineTo(W / 2 + 360, 418);
+          ctx.stroke();
+
+          // متن الشهادة وتفاصيل المقرر والفصل
+          ctx.fillStyle = '#1e293b';
+          ctx.font = '700 28px Cairo, sans-serif';
+          ctx.fillText('وذلك لاجتيازه بنجاح وتفوق الاختبار التقييمي الشامل في مقرر:', W / 2, 482);
+
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '900 38px Cairo, sans-serif';
+          ctx.fillText('« تحليلات الأعمال والتنقيب في البيانات »', W / 2, 542);
+
+          ctx.fillStyle = '#0369a1';
+          ctx.font = '800 30px Cairo, sans-serif';
+          ctx.fillText(chapterFullTitle, W / 2, 598);
+
+          // شارة الدرجة المحققة
+          ctx.fillStyle = '#fef3c7';
+          ctx.strokeStyle = '#f59e0b';
+          ctx.lineWidth = 3;
+          const badgeW = 470;
+          const badgeH = 62;
+          ctx.beginPath();
+          ctx.roundRect(W / 2 - badgeW / 2, 632, badgeW, badgeH, 31);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#b45309';
+          ctx.font = '900 29px Cairo, sans-serif';
+          ctx.fillText(`الدرجة المحققة: ${score} من ${total} (${Math.round((score / total) * 100)}%)`, W / 2, 673);
+
+          // الختم الذهبي في المنتصف بالأسفل
+          const sealX = W / 2;
+          const sealY = 885;
+
+          ctx.fillStyle = '#1e3a8a';
+          ctx.beginPath();
+          ctx.moveTo(sealX - 35, sealY + 45);
+          ctx.lineTo(sealX - 60, sealY + 135);
+          ctx.lineTo(sealX - 28, sealY + 115);
+          ctx.lineTo(sealX - 5, sealY + 135);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.moveTo(sealX + 35, sealY + 45);
+          ctx.lineTo(sealX + 60, sealY + 135);
+          ctx.lineTo(sealX + 28, sealY + 115);
+          ctx.lineTo(sealX + 5, sealY + 135);
+          ctx.closePath();
+          ctx.fill();
+
+          const spikes = 24;
+          const outerR = 76;
+          const innerR = 66;
+          ctx.beginPath();
+          for (let i = 0; i < spikes * 2; i++) {
+            const r = i % 2 === 0 ? outerR : innerR;
+            const angle = (i * Math.PI) / spikes;
+            const x = sealX + Math.cos(angle) * r;
+            const y = sealY + Math.sin(angle) * r;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.closePath();
+          const goldGrad = ctx.createRadialGradient(sealX, sealY, 10, sealX, sealY, outerR);
+          goldGrad.addColorStop(0, '#fde68a');
+          goldGrad.addColorStop(0.6, '#f59e0b');
+          goldGrad.addColorStop(1, '#b45309');
+          ctx.fillStyle = goldGrad;
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(sealX, sealY, 54, 0, Math.PI * 2);
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 3;
+          ctx.stroke();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '900 20px Cairo, sans-serif';
+          ctx.fillText('معتمد', sealX, sealY - 4);
+          ctx.font = '800 17px Cairo, sans-serif';
+          ctx.fillText('امتياز وتفوق', sealX, sealY + 22);
+
+          // التاريخ الفعلي على اليمين والتوقيع المعتمد على اليسار
+          const today = new Date();
+          const formattedDate = today.toLocaleDateString('ar-EG', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+          });
+
+          // التاريخ (يمين)
+          ctx.fillStyle = '#475569';
+          ctx.font = '700 24px Cairo, sans-serif';
+          ctx.fillText('تاريخ الإصدار', W - 310, 855);
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '800 26px Cairo, sans-serif';
+          ctx.fillText(formattedDate, W - 310, 900);
+
+          ctx.strokeStyle = '#94a3b8';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(W - 440, 922);
+          ctx.lineTo(W - 180, 922);
+          ctx.stroke();
+
+          // التوقيع المعتمد (يسار)
+          ctx.fillStyle = '#475569';
+          ctx.font = '700 22px Cairo, sans-serif';
+          ctx.fillText('التوقيع المعتمد', 320, 845);
+
+          ctx.save();
+          ctx.direction = 'ltr';
+          ctx.fillStyle = '#1e3a8a';
+          ctx.font = 'italic 800 30px Georgia, serif';
+          ctx.fillText('Eng Rahma ayman', 320, 892);
+          ctx.restore();
+
+          ctx.strokeStyle = '#94a3b8';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(150, 922);
+          ctx.lineTo(490, 922);
+          ctx.stroke();
+        }
+
+        // تحميل الشهادة كصورة PNG
+        document.getElementById('download-cert-btn').addEventListener('click', () => {
+          try {
+            const canvas = document.getElementById('certificate-canvas');
+            const link = document.createElement('a');
+            const safeName = studentName.replace(/\s+/g, '_');
+            link.download = `شهادة_تحليلات_الأعمال_الفصل_${activeChapterId}_${safeName}.png`;
+            link.href = canvas.toDataURL('image/png', 1.0);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+          } catch (err) {
+            console.error('خطأ أثناء تحميل الشهادة:', err);
+          }
+        });
+
+        // طباعة الشهادة
+        document.getElementById('print-cert-btn').addEventListener('click', () => {
+          window.print();
+        });
+
+        // ==========================================
+        // مراجعة الإجابات والفلترة
+        // ==========================================
+        function renderReviewList(filterType) {
+          const reviewList = document.getElementById('review-list');
+          const questions = chaptersData[activeChapterId].questions;
+          reviewList.innerHTML = '';
+          const arabicLetters = ['أ', 'ب', 'ج', 'د'];
+
+          questions.forEach((q, idx) => {
+            const userAns = userAnswers[idx];
+            const isCorrect = userAns === q.correctIndex;
+
+            if (filterType === 'correct' && !isCorrect) return;
+            if (filterType === 'wrong' && isCorrect) return;
+
+            const card = document.createElement('div');
+            card.className = `p-5 rounded-2xl border ${
+              isCorrect
+                ? 'bg-slatebg-900/90 border-emerald-500/40'
+                : 'bg-slatebg-900/90 border-rose-500/40'
+            }`;
+
+            const userAnsText =
+              userAns === null
+                ? 'لم يتم الإجابة على هذا السؤال'
+                : q.type === 'mcq'
+                ? `${arabicLetters[userAns]}) ${q.options[userAns]}`
+                : q.options[userAns];
+
+            const correctAnsText =
+              q.type === 'mcq'
+                ? `${arabicLetters[q.correctIndex]}) ${q.options[q.correctIndex]}`
+                : q.options[q.correctIndex];
+
+            card.innerHTML = `
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-extrabold px-3 py-1 rounded-lg bg-slatebg-800 text-brand-cyan border border-slatebg-700">
+                  السؤال ${idx + 1} (${q.type === 'mcq' ? 'اختيار من متعدد' : 'صواب وخطأ'})
+                </span>
+                <span class="text-xs font-extrabold px-3 py-1 rounded-full ${
+                  isCorrect
+                    ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+                    : 'bg-rose-500/15 text-rose-400 border border-rose-500/30'
+                }">
+                  ${isCorrect ? 'إجابة صحيحة ✔' : 'إجابة خاطئة ✖'}
+                </span>
+              </div>
+
+              <h4 class="text-base sm:text-lg font-extrabold text-white mb-4 leading-relaxed">
+                ${q.question}
+              </h4>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4 text-xs sm:text-sm">
+                <div class="p-3 rounded-xl ${
+                  isCorrect ? 'bg-emerald-500/10 border border-emerald-500/30' : 'bg-rose-500/10 border border-rose-500/30'
+                }">
+                  <span class="block text-slate-400 mb-1">إجابتك:</span>
+                  <strong class="${isCorrect ? 'text-emerald-300' : 'text-rose-300'}">${userAnsText}</strong>
+                </div>
+
+                <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
+                  <span class="block text-slate-400 mb-1">الإجابة الصحيحة:</span>
+                  <strong class="text-emerald-300">${correctAnsText}</strong>
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-slatebg-800 border border-brand-indigo/30 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                <strong class="text-brand-cyan">💡 التعليل العلمي:</strong> ${q.explanation}
+              </div>
+            `;
+
+            reviewList.appendChild(card);
+          });
+
+          if (reviewList.children.length === 0) {
+            reviewList.innerHTML = `
+              <div class="text-center py-8 text-slate-400 font-bold">
+                لا توجد أسئلة مطابقة لهذا التصنيف.
+              </div>
+            `;
+          }
+        }
+
+        document.querySelectorAll('.filter-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.filter-btn').forEach((b) => {
+              b.classList.remove('bg-brand-indigo', 'text-white');
+              b.classList.add('bg-slatebg-900');
+            });
+            btn.classList.remove('bg-slatebg-900');
+            btn.classList.add('bg-brand-indigo', 'text-white');
+            renderReviewList(btn.dataset.filter);
+          });
+        });
+
+        // ==========================================
+        // أزرار شاشة النتيجة
+        // ==========================================
+        document.getElementById('retake-quiz-btn').addEventListener('click', () => startQuizForChapter(activeChapterId));
+        document.getElementById('retry-for-cert-btn').addEventListener('click', () => startQuizForChapter(activeChapterId));
+        document.getElementById('back-home-from-result-btn').addEventListener('click', () => showScreen('home'));
+        document.getElementById('review-summary-from-result-btn').addEventListener('click', () => openChapterSummary(activeChapterId));
+
+      } catch (error) {
+        console.error('حدث خطأ في تهيئة المنصة:', error);
+      }
+    });
+  </script>
+</body>
+</html>
