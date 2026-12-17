@@ -383,6 +383,71 @@
           </div>
         </div>
 
+        <!-- بطاقة الفصل الرابع -->
+        <div class="chapter-card bg-slatebg-800 border-2 border-slatebg-700 hover:border-brand-cyan/70 rounded-3xl p-6 sm:p-7 shadow-2xl flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-28 h-28 bg-brand-cyan/10 rounded-br-full pointer-events-none"></div>
+
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="px-3.5 py-1 rounded-full bg-brand-cyan/20 text-brand-cyan border border-brand-cyan/40 text-xs font-extrabold">
+                الفصل الرابع
+              </span>
+              <span class="text-xs font-bold text-slate-300 bg-slatebg-900 px-3 py-1 rounded-lg border border-slatebg-700">
+                20 سؤالاً
+              </span>
+            </div>
+
+            <div class="flex items-start gap-3.5 mb-4">
+              <div class="w-13 h-13 p-3 rounded-2xl bg-slatebg-900 border border-brand-cyan/40 flex items-center justify-center text-2xl shrink-0">
+                ⛏️
+              </div>
+              <div>
+                <h3 class="text-xl font-black text-white mb-1.5 leading-snug">
+                  التنقيب في البيانات (Data Mining)
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  مفهوم التنقيب والفرق بينه وبين تحليل البيانات، تقنيات التصنيف والتجميع والارتباط وكشف الشذوذ، ومنهجية CRISP-DM والأدوات.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 my-5 text-center">
+              <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-xl p-2">
+                <div class="text-white font-extrabold text-xs sm:text-sm">20 سؤالاً</div>
+                <div class="text-[11px] text-slate-400">اختياري</div>
+              </div>
+              <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-xl p-2">
+                <div class="text-white font-extrabold text-xs sm:text-sm">متوازية</div>
+                <div class="text-[11px] text-slate-400">تركيز عالٍ</div>
+              </div>
+              <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-xl p-2">
+                <div class="text-amber-300 font-extrabold text-xs sm:text-sm">18 / 20</div>
+                <div class="text-[11px] text-slate-400">للشهادة</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 pt-2">
+            <button
+              type="button"
+              onclick="openChapterSummary(4)"
+              class="w-full py-3 px-4 rounded-2xl bg-slatebg-900 hover:bg-slatebg-700 text-brand-cyan hover:text-white border border-brand-cyan/40 font-extrabold text-sm transition flex items-center justify-center gap-2"
+            >
+              <span>📖</span>
+              <span>قراءة الملخص البسيط</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="openNameModal(4)"
+              class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-l from-brand-cyan to-sky-400 hover:opacity-95 text-slatebg-950 font-black text-sm sm:text-base shadow-lg shadow-brand-cyan/25 transition transform active:scale-[0.99] flex items-center justify-center gap-2"
+            >
+              <span>🚀</span>
+              <span>ابدأ الامتحان الآن</span>
+            </button>
+          </div>
+        </div>
+
       </div>
     </section>
 
@@ -1530,7 +1595,314 @@
             explanation: 'تسمح الفلاتر بالتحكم في عرض أجزاء معينة من البيانات داخل الجدول المحوري دون حذف بقية البيانات.'
           }
         ]
+      },
+
+      4: {
+        id: 4,
+        shortTitle: 'الفصل الرابع',
+        fullTitle: 'الفصل الرابع: التنقيب في البيانات (Data Mining)',
+        summaryHtml: `
+          <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-2xl p-4">
+            <h4 class="text-brand-cyan font-extrabold text-base sm:text-lg mb-1.5">1️⃣ مفهوم التنقيب في البيانات وأهميته</h4>
+            <p class="text-slate-200">
+              عملية ذكية لاستخراج الأنماط والعلاقات المخفية («حبات الذهب») من كميات ضخمة من البيانات الخام، بهدف اتخاذ قرارات مضمونة مبنية على الحقائق بدلاً من التخمين والحدس الشخصي.
+            </p>
+          </div>
+
+          <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-2xl p-4">
+            <h4 class="text-indigo-300 font-extrabold text-base sm:text-lg mb-1.5">2️⃣ الفرق بين تحليل البيانات والتنقيب في البيانات</h4>
+            <ul class="list-disc list-inside space-y-1.5 text-slate-200">
+              <li><strong class="text-white">تحليل البيانات:</strong> يفسر الماضي والوضع الحالي، ويستخدم الإحصاء الوصفي والجداول المحورية، ويتعامل مع بيانات <strong class="text-brand-emerald">مهيكلة ونظيفة</strong>.</li>
+              <li><strong class="text-white">التنقيب في البيانات:</strong> يكتشف أنماطاً مخفية ويتنبأ بالمستقبل، ويستخدم التعلم الآلي والشبكات العصبية وأشجار القرار، ويتعامل مع بيانات <strong class="text-brand-cyan">ضخمة ومعقدة (مهيكلة وغير مهيكلة كالنصوص والصور)</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-2xl p-4">
+            <h4 class="text-brand-emerald font-extrabold text-base sm:text-lg mb-1.5">3️⃣ تقنيات التنقيب في البيانات (5 أساليب)</h4>
+            <ul class="list-disc list-inside space-y-1 text-slate-200">
+              <li><strong class="text-white">التصنيف (Classification):</strong> خانات وفئات جاهزة مسبقاً (مثال: بريد هام أو غير هام).</li>
+              <li><strong class="text-white">التجميع (Clustering):</strong> بدون خانات جاهزة؛ يفرز المتشابه في مجموعات (مثال: شرائح العملاء).</li>
+              <li><strong class="text-white">تحليل الارتباط (Association Rules):</strong> المنتجات التي تُباع معاً في نفس السلة (مثال: الحليب والخبز).</li>
+              <li><strong class="text-white">الكشف عن الشذوذ (Anomaly Detection):</strong> رصد المعاملات الغريبة عن المعتاد (مثال: الاحتيال البنكي).</li>
+              <li><strong class="text-white">التنبؤ (Prediction):</strong> استخدام سجلات الماضي لتوقع المستقبل (مثال: مبيعات الشهر القادم).</li>
+            </ul>
+          </div>
+
+          <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-2xl p-4">
+            <h4 class="text-amber-300 font-extrabold text-base sm:text-lg mb-1.5">4️⃣ دورة حياة CRISP-DM والأدوات</h4>
+            <p class="text-slate-200 mb-1.5">
+              <strong class="text-white">الترتيب:</strong> (1) فهم الأعمال ← (2) فهم البيانات ← (3) تحضير البيانات ← (4) النمذجة ← (5) التقييم ← (6) النشر والتطبيق.
+            </p>
+            <ul class="list-disc list-inside space-y-1 text-slate-200">
+              <li><strong class="text-white">أدوات تحليل البيانات والتصور:</strong> Excel، Tableau، Power BI، SPSS، ولغة SQL.</li>
+              <li><strong class="text-white">أدوات التنقيب والبيانات الضخمة:</strong> WEKA، KNIME، RapidMiner، SAS Enterprise Miner، Apache Mahout، ولغتي Python و R.</li>
+            </ul>
+          </div>
+        `,
+        questions: [
+          {
+            id: 1,
+            type: 'mcq',
+            question: 'يُوصف التنقيب في البيانات بأنه العملية الذكية التي تحول البيانات الخام إلى قيمة؛ الغرض الأساسي من ذلك هو:',
+            options: [
+              'الاعتماد على التخمين والحدس الشخصي في التخطيط',
+              'استخراج الأنماط والعلاقات المخفية لاتخاذ قرار مضمون',
+              'رصف الأرقام والمعاملات الكثيرة في تقارير ورقية',
+              'التخلص من قواعد البيانات الضخمة لتقليل التكاليف'
+            ],
+            correctIndex: 1,
+            explanation: 'التنقيب في البيانات يستخرج «حبات الذهب» (الأنماط والعلاقات المستخبية) من جبل البيانات الخام لمساعدة المدير على اتخاذ قرار صح ومضمون بدل التخمين والحدس.'
+          },
+          {
+            id: 2,
+            type: 'mcq',
+            question: 'جميع ما يلي يُعد من خصائص "تحليل البيانات" وفقاً للجدول في الملخص، باستثناء:',
+            options: [
+              'فهم البيانات وتفسيرها لعمل تقارير عن الماضي',
+              'استخدام الإحصاء الوصفي والجداول المحورية',
+              'التعامل مع بيانات مهيكلة منظمة ونظيفة',
+              'استخراج نماذج تنبؤية من صور ونصوص معقدة'
+            ],
+            correctIndex: 3,
+            explanation: 'التعامل مع البيانات غير المهيكلة (كالنصوص والصور) واستخراج نماذج تنبؤية ذكية يُعد من خصائص التنقيب في البيانات وليس تحليل البيانات.'
+          },
+          {
+            id: 3,
+            type: 'mcq',
+            question: 'إذا أرادت شركة استخدام تقنيات "الشبكات العصبية والتعلم العميق" لاكتشاف أنماط جديدة، فإنها تطبق:',
+            options: [
+              'الإحصاء الوصفي',
+              'تحليل البيانات',
+              'التنقيب في البيانات',
+              'الجداول المحورية'
+            ],
+            correctIndex: 2,
+            explanation: 'الشبكات العصبية والتعلم العميق والتعلم الآلي وأشجار القرار تُصنف ضمن تقنيات التنقيب في البيانات.'
+          },
+          {
+            id: 4,
+            type: 'mcq',
+            question: 'ما هو الفرق الصحيح بين "طبيعة البيانات" في تحليل البيانات مقارنة بالتنقيب في البيانات؟',
+            options: [
+              'التحليل يعالج نصوصاً وصوراً، والتنقيب يعالج جداول منظمة',
+              'التحليل يعالج بيانات منظمة، والتنقيب يعالج بيانات معقدة',
+              'كلاهما يقتصر فقط على معالجة البيانات المهيكلة النظيفة',
+              'كلاهما يرفض التعامل مع قواعد البيانات كبيرة الحجم'
+            ],
+            correctIndex: 1,
+            explanation: 'تحليل البيانات يتعامل مع بيانات منظمة ونظيفة (Structured)، أما التنقيب في البيانات فيتعامل مع كميات ضخمة ومعقدة (مهيكلة وغير مهيكلة كالنصوص والصور).'
+          },
+          {
+            id: 5,
+            type: 'mcq',
+            question: 'أي من العبارات التالية غير صحيحة عند مقارنة مخرجات تحليل البيانات بالتنقيب في البيانات؟',
+            options: [
+              'تحليل البيانات ينتج تقارير وشاشات رسم بياني للوضع الحالي',
+              'التنقيب في البيانات ينتج أنماطاً جديدة ونماذج تنبؤية ذكية',
+              'تحليل البيانات يهدف لتفسير ما حدث فعلاً في الماضي',
+              'التنقيب في البيانات يقتصر دوره على عرض الوضع الحالي فقط'
+            ],
+            correctIndex: 3,
+            explanation: 'عرض الوضع الحالي وتفسير الماضي هو دور تحليل البيانات، بينما التنقيب في البيانات يستكشف المستقبل ويبني نماذج تنبؤية ذكية.'
+          },
+          {
+            id: 6,
+            type: 'mcq',
+            question: 'ما هو الترتيب الصحيح لمراحل التنقيب في البيانات العامة (الخمس مراحل)؟',
+            options: [
+              'جمع، تحضير، تنقيب، تفسير النتائج، تنفيذ وتطبيق',
+              'جمع، تنقيب، تحضير، تنفيذ وتطبيق، تفسير النتائج',
+              'تحضير، جمع، تفسير النتائج، تنقيب، تنفيذ وتطبيق',
+              'جمع، تفسير النتائج، تحضير، تنقيب، تنفيذ وتطبيق'
+            ],
+            correctIndex: 0,
+            explanation: 'المراحل الخمس بالترتيب هي: جمع البيانات، تحضير البيانات، التنقيب في البيانات، تفسير النتائج، التنفيذ والتطبيق.'
+          },
+          {
+            id: 7,
+            type: 'mcq',
+            question: 'أي من التقنيات التالية لا توجد فيها خانات أو فئات جاهزة ومحددة مسبقاً قبل البدء؟',
+            options: [
+              'التصنيف',
+              'التجميع',
+              'تحليل الارتباط',
+              'التنبؤ'
+            ],
+            correctIndex: 1,
+            explanation: 'في التجميع (Clustering) لا توجد خانات جاهزة من الأول، والكمبيوتر هو الذي يفرز البيانات ويجمع المتشابهة في مجموعة واحدة، بعكس التصنيف.'
+          },
+          {
+            id: 8,
+            type: 'mcq',
+            question: 'قيام برنامج البريد الإلكتروني بتوزيع الرسائل تلقائياً إلى "هام" أو "غير هام" يُعد مثالاً على:',
+            options: [
+              'التجميع',
+              'التصنيف',
+              'تحليل الارتباط',
+              'الكشف عن الشذوذ'
+            ],
+            correctIndex: 1,
+            explanation: 'لأن الخانات والفئات محددة مسبقاً (هام / غير هام)، والبرنامج يُسكن كل رسالة في خانتها المظبوطة.'
+          },
+          {
+            id: 9,
+            type: 'mcq',
+            question: 'عندما يضع السوبر ماركت الحليب والخبز بجانب بعضهما لزيادة المبيعات بناءً على الفواتير، فإنه يطبق:',
+            options: [
+              'الكشف عن الشذوذ',
+              'التصنيف المسبق',
+              'تحليل الارتباط',
+              'التنبؤ المستقبلي'
+            ],
+            correctIndex: 2,
+            explanation: 'تحليل الارتباط (تحليل سلة السوق) يعرف المنتجات التي تُباع معاً في نفس السلة لرصها بجانب بعضها وزيادة البيع.'
+          },
+          {
+            id: 10,
+            type: 'mcq',
+            question: 'تقسيم عملاء السوبر ماركت إلى مجموعات متشابهة بناءً على سلوكهم في الشراء دون تحديد فئات مسبقة يُسمى:',
+            options: [
+              'التصنيف',
+              'التجميع',
+              'التنبؤ',
+              'الارتباط'
+            ],
+            correctIndex: 1,
+            explanation: 'التجميع (Clustering) يمسك البيانات ويفرزها تلقائياً في مجموعات متشابهة دون وجود خانات جاهزة من البداية.'
+          },
+          {
+            id: 11,
+            type: 'mcq',
+            question: 'اكتشاف البنك لعملية سحب مريبة وغير معتادة من بطاقة ائتمان أحد العملاء يُعد تطبيقاً لـ:',
+            options: [
+              'تحليل الارتباط',
+              'الكشف عن الشذوذ',
+              'التنبؤ بالمبيعات',
+              'التجميع الهرمي'
+            ],
+            correctIndex: 1,
+            explanation: 'الكشف عن الشذوذ (Anomaly Detection) يختص بصيد ورصد البيانات أو المعاملات الغريبة التي تخرج عن النمط الطبيعي المعتاد.'
+          },
+          {
+            id: 12,
+            type: 'mcq',
+            question: 'أي من الخيارات التالية يمثل مثالاً عملياً صحيحاً لتقنية "التنبؤ" في التنقيب؟',
+            options: [
+              'تصنيف العملاء إلى عميل مربح وغير مربح',
+              'توقع حجم مبيعات الشركة خلال الشهر القادم',
+              'اكتشاف المنتجات التي تُباع معاً في الفاتورة',
+              'رصد عمليات الاحتيال على البطاقات البنكية'
+            ],
+            correctIndex: 1,
+            explanation: 'التنبؤ يستخدم سجلات الماضي وبيانات السنين السابقة لتوقع ما سيحدث مستقبلاً (مثل حجم مبيعات الشهر القادم).'
+          },
+          {
+            id: 13,
+            type: 'mcq',
+            question: 'في منهجية (CRISP-DM)، تُعد المرحلة التي تهدف إلى فحص البيانات كشفاً أولياً والتأكد من موثوقيتها هي:',
+            options: [
+              'المرحلة الأولى: فهم الأعمال',
+              'المرحلة الثانية: فهم البيانات',
+              'المرحلة الثالثة: تحضير البيانات',
+              'المرحلة الرابعة: النمذجة'
+            ],
+            correctIndex: 1,
+            explanation: 'في مرحلة فهم البيانات يتم جمع البيانات المتاحة وفحصها كشفاً أولياً للتأكد من موثوقيتها ونظافتها.'
+          },
+          {
+            id: 14,
+            type: 'mcq',
+            question: 'ما هي المرحلة التي تأتي مباشرةً بعد مرحلة "النمذجة" وقبل "النشر والتطبيق" في منهجية (CRISP-DM)؟',
+            options: [
+              'فهم البيانات',
+              'تحضير البيانات',
+              'فهم الأعمال',
+              'التقييم'
+            ],
+            correctIndex: 3,
+            explanation: 'ترتيب المراحل الست في CRISP-DM هو: فهم الأعمال، فهم البيانات، تحضير البيانات، النمذجة، التقييم، النشر والتطبيق.'
+          },
+          {
+            id: 15,
+            type: 'mcq',
+            question: 'جميع المهام التالية تنتمي لمرحلة "تحضير البيانات" في (CRISP-DM)، ما عدا:',
+            options: [
+              'تنظيف البيانات من الشوائب والأخطاء',
+              'تجهيز البيانات بالشكل المناسب للخوارزمية',
+              'اختبار دقة النموذج لمعرفة مدى حل المشكلة',
+              'إزالة المشكلات الموجودة في السجلات'
+            ],
+            correctIndex: 2,
+            explanation: 'اختبار دقة النموذج ومعرفة ما إذا كان قد حل مشكلة الشركة أم لا يتم في مرحلة التقييم (Evaluation).'
+          },
+          {
+            id: 16,
+            type: 'mcq',
+            question: 'في المرحلة الأولى من منهجية (CRISP-DM) المسماة "فهم الأعمال"، ينصب التركيز الرئيسي على:',
+            options: [
+              'اختيار وتدريب خوارزميات الذكاء الاصطناعي',
+              'فهم الهدف التجاري والمشكلة من منظور الشركة',
+              'تطبيق النموذج المكتشف في النظام الفعلي',
+              'تنظيف البيانات الخام من الأخطاء المتكررة'
+            ],
+            correctIndex: 1,
+            explanation: 'فهم الأعمال يعني تحديد الهدف التجاري والمشكلة التي نريد حلها أو المكسب الذي نسعى إليه قبل لمس البيانات.'
+          },
+          {
+            id: 17,
+            type: 'mcq',
+            question: 'أخبرك أحد الموظفين أنه طبّق منهجية (CRISP-DM) وبدأ بـ "النشر والتطبيق" ثم "التقييم"؛ الخطأ هنا أن النشر والتطبيق هو:',
+            options: [
+              'المرحلة الأولى قبل فهم الأعمال',
+              'المرحلة الثالثة بعد فهم البيانات',
+              'المرحلة السادسة والأخيرة في الدورة',
+              'المرحلة الرابعة قبل بناء النموذج'
+            ],
+            correctIndex: 2,
+            explanation: 'النشر والتطبيق (Deployment) هو المرحلة السادسة والأخيرة حيث يُطبَّق النموذج في سوق العمل والسيستم الفعلي بعد تقييمه.'
+          },
+          {
+            id: 18,
+            type: 'mcq',
+            question: 'أي من البرامج والأدوات التالية لا تُصنف ضمن "أدوات التنقيب والبيانات الضخمة" وفقاً للملخص؟',
+            options: [
+              'برنامج RapidMiner',
+              'برنامج Tableau',
+              'برنامج WEKA',
+              'برنامج KNIME'
+            ],
+            correctIndex: 1,
+            explanation: 'برنامج Tableau يُصنف ضمن أدوات تحليل البيانات والتصور (مع Excel وPower BI وSPSS وSQL)، وليس أدوات التنقيب والبيانات الضخمة.'
+          },
+          {
+            id: 19,
+            type: 'mcq',
+            question: 'جميع البرامج واللغات التالية تُستخدم في التنقيب عن البيانات والبيانات الضخمة، باستثناء:',
+            options: [
+              'لغة Python ولغة R',
+              'أداة Apache Mahout',
+              'برنامج Excel التقليدي',
+              'برنامج SAS Enterprise Miner'
+            ],
+            correctIndex: 2,
+            explanation: 'Excel يُصنف في الملخص ضمن أدوات تحليل البيانات والتصور، بينما البقية من أدوات التنقيب والبيانات الضخمة.'
+          },
+          {
+            id: 20,
+            type: 'mcq',
+            question: 'أي من اللغات التالية أشار إليها الملخص بأنها تُستخدم ضمن أدوات تحليل البيانات لاستعلام قواعد البيانات؟',
+            options: [
+              'لغة Python',
+              'لغة R',
+              'لغة SQL',
+              'أداة KNIME'
+            ],
+            correctIndex: 2,
+            explanation: 'وفقاً للملخص، تشمل أدوات تحليل البيانات والتصور لغة SQL لاستعلام قواعد البيانات.'
+          }
+        ]
       }
+
     };
 
     // ==========================================
