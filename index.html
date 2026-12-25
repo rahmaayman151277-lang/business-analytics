@@ -448,6 +448,71 @@
           </div>
         </div>
 
+        <!-- بطاقة الفصل الخامس -->
+        <div class="chapter-card bg-slatebg-800 border-2 border-slatebg-700 hover:border-purple-400/70 rounded-3xl p-6 sm:p-7 shadow-2xl flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-28 h-28 bg-purple-500/10 rounded-br-full pointer-events-none"></div>
+
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="px-3.5 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-400/40 text-xs font-extrabold">
+                الفصل الخامس
+              </span>
+              <span class="text-xs font-bold text-slate-300 bg-slatebg-900 px-3 py-1 rounded-lg border border-slatebg-700">
+                20 سؤالاً
+              </span>
+            </div>
+
+            <div class="flex items-start gap-3.5 mb-4">
+              <div class="w-13 h-13 p-3 rounded-2xl bg-slatebg-900 border border-purple-400/40 flex items-center justify-center text-2xl shrink-0">
+                🛠️
+              </div>
+              <div>
+                <h3 class="text-xl font-black text-white mb-1.5 leading-snug">
+                  أدوات وتقنيات التنقيب في البيانات
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  أدوات WEKA وKNIME وOrange ولغتي R وPython، مفهوم الخوارزميات، وتقنيات التصنيف والتجميع والارتباط والشذوذ والانحدار اللوجستي.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 my-5 text-center">
+              <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-xl p-2">
+                <div class="text-white font-extrabold text-xs sm:text-sm">20 سؤالاً</div>
+                <div class="text-[11px] text-slate-400">اختياري</div>
+              </div>
+              <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-xl p-2">
+                <div class="text-white font-extrabold text-xs sm:text-sm">متوازية</div>
+                <div class="text-[11px] text-slate-400">تركيز عالٍ</div>
+              </div>
+              <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-xl p-2">
+                <div class="text-amber-300 font-extrabold text-xs sm:text-sm">18 / 20</div>
+                <div class="text-[11px] text-slate-400">للشهادة</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 pt-2">
+            <button
+              type="button"
+              onclick="openChapterSummary(5)"
+              class="w-full py-3 px-4 rounded-2xl bg-slatebg-900 hover:bg-slatebg-700 text-purple-300 hover:text-white border border-purple-400/40 font-extrabold text-sm transition flex items-center justify-center gap-2"
+            >
+              <span>📖</span>
+              <span>قراءة الملخص البسيط</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="openNameModal(5)"
+              class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-l from-purple-500 to-indigo-500 hover:opacity-95 text-white font-black text-sm sm:text-base shadow-lg shadow-purple-500/25 transition transform active:scale-[0.99] flex items-center justify-center gap-2"
+            >
+              <span>🚀</span>
+              <span>ابدأ الامتحان الآن</span>
+            </button>
+          </div>
+        </div>
+        
       </div>
     </section>
 
@@ -1899,6 +1964,307 @@
             ],
             correctIndex: 2,
             explanation: 'وفقاً للملخص، تشمل أدوات تحليل البيانات والتصور لغة SQL لاستعلام قواعد البيانات.'
+          }
+        ]
+      }, 
+
+      5: {
+        id: 5,
+        shortTitle: 'الفصل الخامس',
+        fullTitle: 'الفصل الخامس: أدوات وتقنيات التنقيب في البيانات',
+        summaryHtml: `
+          <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-2xl p-4">
+            <h4 class="text-purple-300 font-extrabold text-base sm:text-lg mb-1.5">1️⃣ البرامج والأدوات الشائعة في التنقيب</h4>
+            <ul class="list-disc list-inside space-y-1 text-slate-200">
+              <li><strong class="text-white">WEKA:</strong> أداة مجانية بواجهة رسومية (GUI) بدون كود، تدعم CSV وExcel، الأنسب <strong class="text-brand-cyan">للتحليل السريع والمشاريع الصغيرة وتجربة الخوارزميات</strong>.</li>
+              <li><strong class="text-white">KNIME:</strong> منصة مجانية تعتمد على مسارات العمل (Workflows)، الأنسب <strong class="text-brand-cyan">للمشاريع الكبيرة والمتسلسلة وربط مصادر متعددة</strong>.</li>
+              <li><strong class="text-white">Orange:</strong> أداة تدفق رسومي بصري (Visual Workflow) وتصور تفاعلي، وتتكامل بشكل ممتاز مع Python.</li>
+              <li><strong class="text-white">لغة R:</strong> لغة برمجة إحصائية مجانية مخصصة للتحليل الإحصائي وتنظيف البيانات ورسم المخططات.</li>
+              <li><strong class="text-white">لغة Python:</strong> لغة متعددة الأغراض لعلم البيانات والذكاء الاصطناعي وتعلم الآلة، تتميز ببساطة أوامرها ومكتباتها الضخمة.</li>
+            </ul>
+          </div>
+
+          <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-2xl p-4">
+            <h4 class="text-brand-cyan font-extrabold text-base sm:text-lg mb-1.5">2️⃣ مفهوم الخوارزميات وأنواعها الأساسية</h4>
+            <p class="text-slate-200 mb-1.5">
+              سلسلة من الخطوات والتعليمات المنظمة لحل مشكلة معينة، وتمر بـ 4 عناصر: <strong class="text-white">التعريف ← المدخلات (Input) ← المعالجة ← المخرجات (Output)</strong>.
+            </p>
+            <p class="text-slate-200">
+              أنواعها الأساسية: خوارزميات البحث (البحث الثنائي <span dir="ltr" class="font-mono text-amber-300">Binary Search</span>)، الفرز (الفرز السريع <span dir="ltr" class="font-mono text-amber-300">Quick Sort</span>)، والتجميع (<span dir="ltr" class="font-mono text-amber-300">K-Means</span>).
+            </p>
+          </div>
+
+          <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-2xl p-4">
+            <h4 class="text-brand-emerald font-extrabold text-base sm:text-lg mb-1.5">3️⃣ تقنيات وخوارزميات التنقيب الرئيسية</h4>
+            <ul class="list-disc list-inside space-y-1 text-slate-200">
+              <li><strong class="text-white">التصنيف (Classification):</strong> تعيين البيانات في فئات محددة مسبقاً (شجرة القرار J48، الغابات العشوائية، الشبكات العصبية).</li>
+              <li><strong class="text-white">التجميع (Clustering):</strong> تقسيم البيانات لمجموعات متشابهة بدون فئات مسبقة (التجميع الهرمي، K-Means، وDBSCAN المعتمدة على الكثافة).</li>
+              <li><strong class="text-white">تحليل الارتباط (Association):</strong> اكتشاف العلاقات المتكررة؛ خوارزمية <strong class="text-amber-300">Apriori (تحليل أفقي)</strong> و<strong class="text-amber-300">Eclat (تحليل عمودي)</strong>.</li>
+              <li><strong class="text-white">الكشف عن الشذوذ (Anomaly Detection):</strong> رصد البيانات الغريبة عبر تحليل القيم الشاذة والشبكات العصبية غير المتماثلة (Autoencoders).</li>
+              <li><strong class="text-white">الانحدار اللوجستي (Logistic Regression):</strong> نموذج إحصائي للتنبؤ بنتيجة <strong class="text-brand-cyan">ثنائية فقط</strong> (نعم/لا، 1/0).</li>
+            </ul>
+          </div>
+        `,
+        questions: [
+          {
+            id: 1,
+            type: 'mcq',
+            question: 'أيٌّ من الأدوات التالية تُعد الأنسب لإجراء تحليل سريع أو مشروع صغير وتجربة خوارزمية دون الحاجة لكتابة كود؟',
+            options: [
+              'منصة KNIME',
+              'برنامج WEKA',
+              'لغة Python',
+              'لغة R الإحصائية'
+            ],
+            correctIndex: 1,
+            explanation: 'يتميز برنامج WEKA بواجهة رسومية سهلة بدون كود، وهو الأنسب للتحليل السريع والمشاريع الصغيرة، بينما KNIME للمشاريع الكبيرة ذات مسارات العمل المتسلسلة.'
+          },
+          {
+            id: 2,
+            type: 'mcq',
+            question: 'عندما يحتاج مشروع تحليل البيانات إلى بناء مسار عمل متكامل (Workflows) وربط بيانات من مصادر متعددة ومراحل متسلسلة، فإن الأداة الأنسب هي:',
+            options: [
+              'برنامج WEKA',
+              'منصة KNIME',
+              'البحث الثنائي',
+              'الفرز السريع'
+            ],
+            correctIndex: 1,
+            explanation: 'منصة KNIME مخصصة لبناء مشاريع البيانات الضخمة والمعقدة التي تتطلب مسارات عمل متكاملة وربط مصادر متعددة.'
+          },
+          {
+            id: 3,
+            type: 'mcq',
+            question: 'جميع ما يلي يُعد من مميزات أداة (Orange) في تحليل البيانات، باستثناء:',
+            options: [
+              'تعتمد على واجهة التدفق الرسومي البصري',
+              'تدعم التصور البياني التفاعلي للبيانات',
+              'تتطلب كتابة أكواد برمجية معقدة للبدء',
+              'تتكامل بشكل ممتاز مع لغة Python'
+            ],
+            correctIndex: 2,
+            explanation: 'أداة Orange تعتمد على واجهة تدفق رسومي بسيطة وتصور بصري دون إجبار المستخدم على كتابة أكواد معقدة، كما تتكامل مع Python.'
+          },
+          {
+            id: 4,
+            type: 'mcq',
+            question: 'ما هو الاختلاف الرئيسي بين لغة (R) ولغة (Python) من حيث الاستخدام الأساسي في التنقيب؟',
+            options: [
+              'لغة R متخصصة إحصائياً، ولغة Python عامة ومتعددة الأغراض',
+              'لغة R تتطلب دفع رسوم، ولغة Python مجانية ومفتوحة المصدر',
+              'لغة R تعمل على نظام واحد، ولغة Python تعمل على جميع الأنظمة',
+              'لغة R لا تدعم الرسوم البيانية، ولغة Python تدعمها بالكامل'
+            ],
+            correctIndex: 0,
+            explanation: 'كلتاهما مجانية ومفتوحة المصدر وتعمل على الأنظمة المختلفة، لكن R متخصصة أساساً في التحليل الإحصائي والرسوم البيانية، بينما Python متعددة الأغراض لعلم البيانات والذكاء الاصطناعي وتعلم الآلة.'
+          },
+          {
+            id: 5,
+            type: 'mcq',
+            question: 'ما هو الترتيب الصحيح للعناصر الأربعة المكونة لأي خوارزمية؟',
+            options: [
+              'المدخلات، التعريف، المخرجات، المعالجة',
+              'التعريف، المدخلات، المعالجة، المخرجات',
+              'التعريف، المعالجة، المدخلات، المخرجات',
+              'المعالجة، المدخلات، التعريف، المخرجات'
+            ],
+            correctIndex: 1,
+            explanation: 'تبدأ عناصر الخوارزمية بتعريف المهمة المطلوب حلها، ثم المدخلات الأولية، ثم المعالجة المنطقية، وتنتهي بالمخرجات والنتائج النهائية.'
+          },
+          {
+            id: 6,
+            type: 'mcq',
+            question: 'تُصنف خوارزمية "البحث الثنائي" (Binary Search) وخوارزمية "الفرز السريع" (Quick Sort) ضمن:',
+            options: [
+              'خوارزميات تحليل الارتباط',
+              'خوارزميات الكشف عن الشذوذ',
+              'الخوارزميات الأساسية في الحاسوب',
+              'خوارزميات الانحدار اللوجستي'
+            ],
+            correctIndex: 2,
+            explanation: 'تُعد خوارزميات البحث والفرز (مثل البحث الثنائي والفرز السريع) مع K-Means من الخوارزميات الأساسية البسيطة في الحاسوب.'
+          },
+          {
+            id: 7,
+            type: 'mcq',
+            question: 'أي من الخوارزميات التالية تعتمد على تشغيل مجموعة من أشجار القرار معاً لتحقيق دقة أعلى وتقليل التحيز؟',
+            options: [
+              'شجرة القرار الواحدة (J48)',
+              'الغابات العشوائية (Random Forests)',
+              'خوارزمية التجميع (K-Means)',
+              'خوارزمية الارتباط (Apriori)'
+            ],
+            correctIndex: 1,
+            explanation: 'الغابات العشوائية هي مجموعة من أشجار القرار تعمل معاً لرفع دقة التنبؤ وتقليل التحيز.'
+          },
+          {
+            id: 8,
+            type: 'mcq',
+            question: 'جميع التطبيقات التالية تُعد أمثلة عملية على تقنية "التصنيف" (Classification)، ما عدا:',
+            options: [
+              'فرز الإيميل إلى رسائل هامة أو غير هامة',
+              'التنبؤ بالأمراض بناءً على الأعراض الطبية',
+              'تصنيف العملاء لفئات ديموغرافية وسلوكية',
+              'تجميع البيانات دون تحديد أي فئات مسبقة'
+            ],
+            correctIndex: 3,
+            explanation: 'تقسيم البيانات دون فئات مسبقة هو مفهوم تقنية التجميع (Clustering)، بينما التصنيف يتطلب فئات محددة ومعروفة مسبقاً.'
+          },
+          {
+            id: 9,
+            type: 'mcq',
+            question: 'في تقنية التجميع (Clustering)، أي من الخوارزميات التالية تعتمد على كثافة النقاط لاكتشاف المجموعات ورصد الضوضاء والنقاط الشاذة؟',
+            options: [
+              'خوارزمية التجميع الهرمي',
+              'خوارزمية K-Means',
+              'خوارزمية DBSCAN',
+              'خوارزمية Eclat'
+            ],
+            correctIndex: 2,
+            explanation: 'تعتمد خوارزمية DBSCAN تحديداً على كثافة النقاط لتكوين المجموعات واكتشاف النقاط الشاذة والضوضاء.'
+          },
+          {
+            id: 10,
+            type: 'mcq',
+            question: 'الخوارزمية التي تقوم بتقسيم البيانات إلى عدد (k) من المجموعات عن طريق تقليل المسافات بين النقاط ومركز المجموعة هي:',
+            options: [
+              'خوارزمية التجميع الهرمي',
+              'خوارزمية K-Means',
+              'خوارزمية DBSCAN',
+              'خوارزمية Apriori'
+            ],
+            correctIndex: 1,
+            explanation: 'تعتمد K-Means على تقسيم البيانات إلى k من المجموعات عبر تقليل المسافة بين كل نقطة ومركز مجموعتها.'
+          },
+          {
+            id: 11,
+            type: 'mcq',
+            question: 'في تقنية التجميع الهرمي (Hierarchical Clustering)، كيف يتم تنظيم المجموعات؟',
+            options: [
+              'عن طريق تقليل المسافة للمركز فقط',
+              'عن طريق شجرة توافقية تندمج فيها المجموعات تدريجياً',
+              'عن طريق التحليل العمودي للعناصر المتكررة',
+              'عن طريق التنبؤ بنتيجة ثنائية (نعم أو لا)'
+            ],
+            correctIndex: 1,
+            explanation: 'التجميع الهرمي يُنشئ شجرة توافقية تندمج فيها المجموعات بالتدريج.'
+          },
+          {
+            id: 12,
+            type: 'mcq',
+            question: 'أي من العبارات التالية صحيحة عند مقارنة خوارزميتي (Apriori) و(Eclat) في تحليل الارتباط؟',
+            options: [
+              'Apriori تستخدم تحليلاً عمودياً، وEclat تستخدم تحليلاً أفقياً',
+              'Apriori تستخدم تحليلاً أفقياً، وEclat تستخدم تحليلاً عمودياً',
+              'كلاهما يعتمد على التحليل الأفقي لبناء أشجار القرار',
+              'كلاهما يُستخدم فقط لاكتشاف النقاط الشاذة في البنوك'
+            ],
+            correctIndex: 1,
+            explanation: 'تعتمد خوارزمية Apriori على التحليل الأفقي، بينما تعتمد خوارزمية Eclat على التحليل التوافقي العمودي.'
+          },
+          {
+            id: 13,
+            type: 'mcq',
+            question: 'أي من الخوارزميات التالية لا تنتمي إلى تقنية "تحليل الارتباط" (Association Analysis)؟',
+            options: [
+              'خوارزمية Apriori',
+              'خوارزمية Eclat',
+              'خوارزمية DBSCAN',
+              'تحليل سلة التسوق'
+            ],
+            correctIndex: 2,
+            explanation: 'خوارزمية DBSCAN تنتمي لتقنية التجميع (Clustering)، بينما Apriori وEclat من خوارزميات تحليل الارتباط.'
+          },
+          {
+            id: 14,
+            type: 'mcq',
+            question: 'ما هي التقنية التي تُستخدم في مواقع التسوق أونلاين لتقديم توصيات بالمنتجات التي تُشترى معاً، واكتشاف أنماط الأمراض الطبية؟',
+            options: [
+              'تحليل الارتباط',
+              'الكشف عن الشذوذ',
+              'التجميع الهرمي',
+              'الانحدار اللوجستي'
+            ],
+            correctIndex: 0,
+            explanation: 'التطبيقات العملية لتحليل الارتباط تشمل تحليل سلة التسوق، والتوصية بالمنتجات أونلاين، واكتشاف أنماط الأمراض الطبية.'
+          },
+          {
+            id: 15,
+            type: 'mcq',
+            question: 'تُستخدم "الشبكات العصبية غير المتماثلة" (Autoencoders) بشكل أساسي في تقنية:',
+            options: [
+              'التصنيف الثنائي للإيميلات',
+              'الكشف عن الشذوذ والانحرافات',
+              'تحليل الارتباط العمودي',
+              'التجميع الهرمي التوافقي'
+            ],
+            correctIndex: 1,
+            explanation: 'تقنيات الكشف عن الشذوذ تشمل تحليل القيم الشاذة والشبكات العصبية غير المتماثلة (Autoencoders).'
+          },
+          {
+            id: 16,
+            type: 'mcq',
+            question: 'جميع التطبيقات الحيوية التالية تنتمي لتقنية "الكشف عن الشذوذ" (Anomaly Detection)، باستثناء:',
+            options: [
+              'اكتشاف الاحتيال في البطاقات البنكية',
+              'مراقبة صحة الآلات والأعطال المبكرة',
+              'التشخيص الطبي المبكر للحالات الغريبة',
+              'فرز البيانات داخل فئات جاهزة مسبقاً'
+            ],
+            correctIndex: 3,
+            explanation: 'فرز البيانات داخل فئات جاهزة مسبقاً هو تعريف تقنية التصنيف (Classification)، وليس الكشف عن الشذوذ.'
+          },
+          {
+            id: 17,
+            type: 'mcq',
+            question: 'أخبرك زميلك أنه استخدم "الانحدار اللوجستي" (Logistic Regression) لتصنيف العملاء إلى خمس فئات عمرية مختلفة؛ خطأ زميلك يكمن في أن هذا النموذج يتنبأ بـ:',
+            options: [
+              'قيم رقمية مستمرة بلا نهاية',
+              'نتيجة ثنائية من خيارين فقط',
+              'مجموعات عنقودية غير معروفة',
+              'قواعد ارتباط بين المنتجات'
+            ],
+            correctIndex: 1,
+            explanation: 'نموذج الانحدار اللوجستي يُستخدم للتنبؤ بنتيجة ثنائية فقط (إجابة من اثنين مثل: نعم/لا، أو 1/0) بناءً على متغيرات مستقلة.'
+          },
+          {
+            id: 18,
+            type: 'mcq',
+            question: 'أي من الأدوات التالية تدعم استيراد البيانات بصيغ (CSV) و(Excel) وتُستخدم في التصنيف والتجميع والارتباط بدون برمجة؟',
+            options: [
+              'لغة Python',
+              'لغة R',
+              'برنامج WEKA',
+              'منصة KNIME فقط'
+            ],
+            correctIndex: 2,
+            explanation: 'برنامج WEKA يتميز بواجهة رسومية سهلة بدون كود، ويدعم استيراد البيانات بصيغ CSV وExcel.'
+          },
+          {
+            id: 19,
+            type: 'mcq',
+            question: 'عند اختيار أداة تعتمد على "التعلم الآلي والذكاء الاصطناعي والتطبيقات المتقدمة" بواجهة برمجية كاملة ومتعددة الأغراض، فإن الخيار الأول هو:',
+            options: [
+              'برنامج WEKA',
+              'أداة Orange',
+              'لغة Python',
+              'لغة R الإحصائية'
+            ],
+            correctIndex: 2,
+            explanation: 'تُعد Python بيئة برمجية كاملة ومتعددة الأغراض تُستخدم في علم البيانات وتعلم الآلة والذكاء الاصطناعي.'
+          },
+          {
+            id: 20,
+            type: 'mcq',
+            question: 'أي من العبارات التالية غير صحيحة عن خوارزمية (J48) في التنقيب في البيانات؟',
+            options: [
+              'تُعد تطبيقاً لخوارزمية شجرة القرار',
+              'تُصنف ضمن تقنية التصنيف',
+              'تقسم البيانات بناءً على أسئلة وشروط',
+              'تُستخدم لاكتشاف النقاط الشاذة بالكثافة'
+            ],
+            correctIndex: 3,
+            explanation: 'اكتشاف النقاط الشاذة بالكثافة هو دور خوارزمية DBSCAN في التجميع، أما J48 فهي شجرة قرار للتصنيف.'
           }
         ]
       }
