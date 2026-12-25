@@ -512,6 +512,71 @@
             </button>
           </div>
         </div>
+
+        <!-- بطاقة الفصل السادس -->
+        <div class="chapter-card bg-slatebg-800 border-2 border-slatebg-700 hover:border-teal-400/70 rounded-3xl p-6 sm:p-7 shadow-2xl flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-28 h-28 bg-teal-500/10 rounded-br-full pointer-events-none"></div>
+
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="px-3.5 py-1 rounded-full bg-teal-500/20 text-teal-300 border border-teal-400/40 text-xs font-extrabold">
+                الفصل السادس
+              </span>
+              <span class="text-xs font-bold text-slate-300 bg-slatebg-900 px-3 py-1 rounded-lg border border-slatebg-700">
+                20 سؤالاً
+              </span>
+            </div>
+
+            <div class="flex items-start gap-3.5 mb-4">
+              <div class="w-13 h-13 p-3 rounded-2xl bg-slatebg-900 border border-teal-400/40 flex items-center justify-center text-2xl shrink-0">
+                🧩
+              </div>
+              <div>
+                <h3 class="text-xl font-black text-white mb-1.5 leading-snug">
+                  خوارزميات التجميع (Clustering)
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  تحليل العناقيد، التجميع الهرمي، خطوات ومزايا وعيوب خوارزمية K-Means، وخوارزمية DBSCAN القائمة على الكثافة والمقارنة بينهما.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 my-5 text-center">
+              <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-xl p-2">
+                <div class="text-white font-extrabold text-xs sm:text-sm">20 سؤالاً</div>
+                <div class="text-[11px] text-slate-400">اختياري</div>
+              </div>
+              <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-xl p-2">
+                <div class="text-white font-extrabold text-xs sm:text-sm">متوازية</div>
+                <div class="text-[11px] text-slate-400">تركيز عالٍ</div>
+              </div>
+              <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-xl p-2">
+                <div class="text-amber-300 font-extrabold text-xs sm:text-sm">18 / 20</div>
+                <div class="text-[11px] text-slate-400">للشهادة</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 pt-2">
+            <button
+              type="button"
+              onclick="openChapterSummary(6)"
+              class="w-full py-3 px-4 rounded-2xl bg-slatebg-900 hover:bg-slatebg-700 text-teal-300 hover:text-white border border-teal-400/40 font-extrabold text-sm transition flex items-center justify-center gap-2"
+            >
+              <span>📖</span>
+              <span>قراءة الملخص البسيط</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="openNameModal(6)"
+              class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-l from-teal-500 to-emerald-500 hover:opacity-95 text-slatebg-950 font-black text-sm sm:text-base shadow-lg shadow-teal-500/25 transition transform active:scale-[0.99] flex items-center justify-center gap-2"
+            >
+              <span>🚀</span>
+              <span>ابدأ الامتحان الآن</span>
+            </button>
+          </div>
+        </div>
         
       </div>
     </section>
@@ -2267,7 +2332,306 @@
             explanation: 'اكتشاف النقاط الشاذة بالكثافة هو دور خوارزمية DBSCAN في التجميع، أما J48 فهي شجرة قرار للتصنيف.'
           }
         ]
-      }
+      }, 
+
+      6: {
+        id: 6,
+        shortTitle: 'الفصل السادس',
+        fullTitle: 'الفصل السادس: خوارزميات التجميع (Clustering Algorithms)',
+        summaryHtml: `
+          <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-2xl p-4">
+            <h4 class="text-teal-300 font-extrabold text-base sm:text-lg mb-1.5">1️⃣ مفهوم وأهمية تحليل العناقيد (Cluster Analysis)</h4>
+            <ul class="list-disc list-inside space-y-1 text-slate-200">
+              <li><strong class="text-white">المفهوم:</strong> تقسيم البيانات الضخمة إلى مجموعات مستقلة (عناقيد - Clusters) بحيث تكون العناصر داخل العنقود الواحد <strong class="text-brand-emerald">شديدة التشابه</strong>، ومختلفة عن العناصر في العناقيد الأخرى.</li>
+              <li><strong class="text-white">الأهمية:</strong> اكتشاف الأنماط الخفية بدون معرفة مسبقة بالتصنيفات، تبسيط البيانات المعقدة، ودعم اتخاذ القرارات الاستراتيجية.</li>
+              <li><strong class="text-white">الأنواع:</strong> <strong class="text-brand-cyan">التجميع الهرمي</strong> (يبدأ بكل نقطة كعنقود مستقل ثم يدمجها تدريجياً حتى عنقود واحد كبير)، و<strong class="text-brand-cyan">التجميع بتقسيم المراكز (K-Means)</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-2xl p-4">
+            <h4 class="text-brand-cyan font-extrabold text-base sm:text-lg mb-1.5">2️⃣ خوارزمية K-Means</h4>
+            <p class="text-slate-200 mb-1.5">
+              <strong class="text-white">خطواتها الخمس:</strong> (1) اختيار عدد العناقيد <span dir="ltr" class="font-mono text-amber-300">k</span> ← (2) تعيين مراكز بداية عشوائية (Initial Centroids) ← (3) حساب المسافات وتسكين كل نقطة في أقرب عنقود ← (4) تحديث مراكز العناقيد كمتوسط حسابي (Mean) ← (5) تكرار الخطوتين 3 و4 حتى الاستقرار.
+            </p>
+            <ul class="list-disc list-inside space-y-1 text-slate-200">
+              <li><strong class="text-brand-emerald">المزايا:</strong> بسيطة وسهلة التنفيذ، وسريعة وفعالة جداً مع البيانات الضخمة.</li>
+              <li><strong class="text-rose-300">العيوب:</strong> تفرض تحديد عدد العناقيد (<span dir="ltr" class="font-mono">k</span>) مسبقاً، حساسة لمراكز البداية العشوائية، وضعيفة مع الأشكال غير المنتظمة والضوضاء.</li>
+            </ul>
+          </div>
+
+          <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-2xl p-4">
+            <h4 class="text-amber-300 font-extrabold text-base sm:text-lg mb-1.5">3️⃣ خوارزمية DBSCAN (التجميع القائم على الكثافة)</h4>
+            <ul class="list-disc list-inside space-y-1 text-slate-200">
+              <li><strong class="text-white">الميزة الجوهرية:</strong> لا تحتاج لتحديد عدد العناقيد (<span dir="ltr" class="font-mono">k</span>) مسبقاً، وتكتشف عناقيد بأشكال غير منتظمة وتعزل الضوضاء والشواذ.</li>
+              <li><strong class="text-white">المفاهيم الأساسية:</strong> معيار الكثافة (Density)، نصف قطر الجوار (<span dir="ltr" class="font-mono text-brand-cyan">Eps</span>)، والحد الأدنى للنقاط (<span dir="ltr" class="font-mono text-brand-cyan">MinPts</span>).</li>
+              <li><strong class="text-white">تصنيف النقاط:</strong> النقطة المركزية (Core Point)، النقطة الحدودية (Border Point)، ونقطة الضوضاء/الشذوذ (Noise Point).</li>
+              <li><strong class="text-rose-300">العيوب:</strong> حساسة لإعدادات <span dir="ltr" class="font-mono">Eps</span> و<span dir="ltr" class="font-mono">MinPts</span>، وضعيفة إذا تباينت كثافة البيانات بشكل كبير.</li>
+            </ul>
+          </div>
+        `,
+        questions: [
+          {
+            id: 1,
+            type: 'mcq',
+            question: 'ما هو الشرط الأساسي الذي يحكم تقسيم البيانات في تقنية "تحليل العناقيد" (Cluster Analysis)؟',
+            options: [
+              'تشابه العناصر داخل العنقود الواحد واختلافها عن العناقيد الأخرى',
+              'اختلاف العناصر داخل العنقود الواحد وتشابهها مع العناقيد الأخرى',
+              'تعيين فئات وتصنيفات مسبقة لكل عنصر قبل بدء التحليل',
+              'دمج كافة البيانات في مجموعة واحدة دون النظر للخصائص'
+            ],
+            correctIndex: 0,
+            explanation: 'الفكرة الأساسية لتحليل العناقيد هي أن تكون عناصر العنقود الواحد متشابهة جداً مع بعضها، وأقل تشابهاً مع عناصر العناقيد الأخرى.'
+          },
+          {
+            id: 2,
+            type: 'mcq',
+            question: 'جميع الفوائد التالية تُعد من أهمية خوارزميات التجميع في تحليلات الأعمال، باستثناء:',
+            options: [
+              'اكتشاف الأنماط والعلاقات الخفية دون معرفة مسبقة بالفئات',
+              'تبسيط البيانات الضخمة والمعقدة إلى مجموعات سهلة الفهم',
+              'دعم اتخاذ القرارات الاستراتيجية المبنية على الحقائق',
+              'تصنيف البيانات داخل خانات جاهزة ومحددة من البداية'
+            ],
+            correctIndex: 3,
+            explanation: 'تصنيف البيانات داخل خانات جاهزة مسبقاً هو دور تقنية التصنيف (Classification)، وليس خوارزميات التجميع.'
+          },
+          {
+            id: 3,
+            type: 'mcq',
+            question: 'في "التجميع الهرمي" (Hierarchical Clustering)، كيف تبدأ الخوارزمية عملية تكوين العناقيد؟',
+            options: [
+              'باختيار عدد محدد مسبقاً من المراكز العشوائية في البيانات',
+              'باعتبار كل نقطة بيانات عنقوداً مستقلاً ثم دمجها تدريجياً',
+              'بتحديد نصف قطر الجوار والحد الأدنى للنقاط لكل عنقود',
+              'بحذف النقاط الشاذة والمنفردة من البيانات قبل بدء الفرز'
+            ],
+            correctIndex: 1,
+            explanation: 'يبدأ التجميع الهرمي باعتبار كل نقطة بيانات عنقوداً مستقلاً لوحده، ثم يدمج العناقيد القريبة تدريجياً حتى يصل إلى عنقود واحد كبير يشمل البيانات.'
+          },
+          {
+            id: 4,
+            type: 'mcq',
+            question: 'أيٌّ من العيوب التالية يُعد من أبرز التحديات التي تواجه "تحليل العناقيد" بشكل عام؟',
+            options: [
+              'عدم إمكانية تطبيقه في مجالات التسويق أو الطب',
+              'التحدي في اختيار عدد العناقيد المناسب وصعوبة التفسير',
+              'اشتراطه وجود تصنيفات مسبقة لجميع سجلات البيانات',
+              'عجزه التام عن تقسيم البيانات إلى مجموعات منفصلة'
+            ],
+            correctIndex: 1,
+            explanation: 'من أبرز عيوب تحليل العناقيد صعوبة اختيار العدد المناسب من العناقيد (k)، وصعوبة التفسير عندما تكون العناقيد متداخلة أو ذات أشكال غير منتظمة.'
+          },
+          {
+            id: 5,
+            type: 'mcq',
+            question: 'ما هو الهدف الرئيسي الذي تسعى خوارزمية (K-Means) إلى تحقيقه عند تقسيم البيانات؟',
+            options: [
+              'تقليل المسافة داخل العنقود الواحد وزيادتها بين العناقيد المختلفة',
+              'زيادة المسافة داخل العنقود الواحد وتقليلها بين العناقيد المختلفة',
+              'اكتشاف العناقيد غير المنتظمة وعزل النقاط الشاذة تلقائياً',
+              'دمج كافة البيانات في شجرة هرمية تبدأ من نقاط منفردة'
+            ],
+            correctIndex: 0,
+            explanation: 'تهدف K-Means إلى تقليل التباين والمسافة بين النقاط داخل العنقود الواحد، وزيادة المسافة بين العناقيد المختلفة.'
+          },
+          {
+            id: 6,
+            type: 'mcq',
+            question: 'ما هو الترتيب الصحيح للخطوات الثلاث الأولى في آلية عمل خوارزمية (K-Means)؟',
+            options: [
+              'حساب المسافات، اختيار عدد العناقيد، تعيين مراكز البداية',
+              'اختيار عدد العناقيد، تعيين مراكز البداية، حساب المسافات',
+              'تحديث المراكز، اختيار عدد العناقيد، تكرار العملية',
+              'تعيين مراكز البداية، تحديث المراكز، اختيار عدد العناقيد'
+            ],
+            correctIndex: 1,
+            explanation: 'تبدأ K-Means باختيار عدد العناقيد (k)، ثم تعيين نقاط بداية عشوائية (Initial Centroids)، ثم حساب المسافات وتسكين كل نقطة في أقرب عنقود.'
+          },
+          {
+            id: 7,
+            type: 'mcq',
+            question: 'في الخطوة الرابعة من خوارزمية (K-Means)، كيف يتم تحديث مركز كل عنقود (Centroid) بعد توزيع النقاط؟',
+            options: [
+              'عن طريق اختيار أبعد نقطة في العنقود لتكون المركز الجديد',
+              'عن طريق إعادة حساب المتوسط الحسابي لجميع نقاط العنقود',
+              'عن طريق استبعاد النقاط القريبة من حدود العنقود المجاور',
+              'عن طريق تعيين نقطة عشوائية جديدة داخل نطاق البيانات'
+            ],
+            correctIndex: 1,
+            explanation: 'بعد توزيع النقاط في الخطوة الثالثة، يُعاد حساب مركز كل عنقود كمتوسط حسابي (Mean) لجميع النقاط التي انضمت إليه.'
+          },
+          {
+            id: 8,
+            type: 'mcq',
+            question: 'متى تتوقف الخطوة الخامسة (التكرار - Iteration) في خوارزمية (K-Means)؟',
+            options: [
+              'فور الانتهاء من حساب المسافة لأول نقطة في البيانات',
+              'عند الوصول لمرحلة الاستقرار وعدم تغير مراكز العناقيد',
+              'عندما تتساوى جميع النقاط في قيمها الرقمية داخل الجدول',
+              'بعد إجبار جميع النقاط الشاذة على تكوين عنقود مستقل'
+            ],
+            correctIndex: 1,
+            explanation: 'تتكرر خطوتا حساب المسافات وتحديث المراكز حتى تصل الخوارزمية إلى مرحلة الاستقرار (عدم تغير المراكز) أو الوصول لمعيار الوقف المحدد.'
+          },
+          {
+            id: 9,
+            type: 'mcq',
+            question: 'جميع الخصائص التالية تُعد من عيوب خوارزمية (K-Means)، باستثناء:',
+            options: [
+              'تفرض تحديد عدد العناقيد (K) مسبقاً قبل بدء التحليل',
+              'شديدة الحساسية لاختيار مراكز البداية العشوائية',
+              'بطيئة وغير فعالة عند التعامل مع البيانات الضخمة',
+              'ضعيفة مع الأشكال غير المنتظمة والضوضاء الكثيرة'
+            ],
+            correctIndex: 2,
+            explanation: 'على العكس تماماً، تُعد السرعة والفعالية العالية مع مجموعات البيانات الضخمة من أبرز مزايا خوارزمية K-Means.'
+          },
+          {
+            id: 10,
+            type: 'mcq',
+            question: 'ما هي الميزة الجوهرية التي تتفوق بها خوارزمية (DBSCAN) على خوارزمية (K-Means)؟',
+            options: [
+              'عدم الحاجة لتحديد عدد العناقيد (K) مسبقاً قبل التشغيل',
+              'سرعتها الفائقة مقارنة بجميع الخوارزميات مع البيانات الضخمة',
+              'اشتراط أن تكون جميع العناقيد ذات شكل كروي ومنتظم',
+              'عدم تأثر نتائجها نهائياً بتغيير إعدادات المعلمات'
+            ],
+            correctIndex: 0,
+            explanation: 'الميزة الجوهرية لـ DBSCAN هي أنها لا تحتاج لتحديد عدد المجموعات مسبقاً، بل تكتشف المناطق الكثيفة وتكون العناقيد تلقائياً.'
+          },
+          {
+            id: 11,
+            type: 'mcq',
+            question: 'في خوارزمية (DBSCAN)، يشير مصطلح (Eps) إلى:',
+            options: [
+              'أقل عدد نقاط مطلوب وجوده داخل الجوار لتكوين عنقود',
+              'نصف قطر الجوار المسموح به حول كل نقطة للبحث',
+              'العدد الكلي للعناقيد المطلوب إنشاؤها في النهاية',
+              'المتوسط الحسابي لجميع النقاط داخل العنقود الواحد'
+            ],
+            correctIndex: 1,
+            explanation: 'يُمثل Eps معيار المسافة أو نصف قطر الجوار المسموح به حول كل نقطة للبحث عن النقاط المجاورة لها، بينما MinPts هو الحد الأدنى للنقاط.'
+          },
+          {
+            id: 12,
+            type: 'mcq',
+            question: 'أيٌّ من المفاهيم التالية في خوارزمية (DBSCAN) يعبر عن "أقل عدد نقاط مطلوب وجوده داخل نصف القطر (Eps) لتكون النقطة مركزية"؟',
+            options: [
+              'معيار الكثافة (Density)',
+              'نصف قطر الجوار (Eps)',
+              'الحد الأدنى للنقاط (MinPts)',
+              'نقطة الضوضاء (Noise Point)'
+            ],
+            correctIndex: 2,
+            explanation: 'يُعرّف MinPts بأنه الحد الأدنى من النقاط المطلوب وجوده داخل المسافة (Eps) حول نقطة معينة لكي تُصنف كنقطة مركزية (Core Point).'
+          },
+          {
+            id: 13,
+            type: 'mcq',
+            question: 'النقطة التي تقع ضمن جوار نقطة مركزية في (DBSCAN)، ولكنها لا تحتوي في جوارها على العدد الكافي من النقاط لتكون مركزية بنفسها، تُسمى:',
+            options: [
+              'نقطة مركزية (Core Point)',
+              'نقطة حدودية (Border Point)',
+              'نقطة ضوضاء (Noise Point)',
+              'مركز عنقود (Centroid)'
+            ],
+            correctIndex: 1,
+            explanation: 'النقطة الحدودية تقع ضمن جوار نقطة مركزية (لذا تنتمي للعنقود)، لكنها لا تملك عدداً كافياً من الجيران لتكون نقطة مركزية بنفسها.'
+          },
+          {
+            id: 14,
+            type: 'mcq',
+            question: 'كيف تتعامل خوارزمية (DBSCAN) مع "نقطة الضوضاء / الشذوذ" (Noise Point) المعزولة؟',
+            options: [
+              'تجبرها على الانضمام إلى أقرب عنقود كروي موجود',
+              'تعيد حساب متوسطها الحسابي لتغيير موقع المركز',
+              'تستبعدها من العناقيد لأنها لا تتبع أي نقطة مركزية',
+              'تحولها فوراً إلى نقطة مركزية وتبني حولها عنقوداً'
+            ],
+            correctIndex: 2,
+            explanation: 'نقطة الضوضاء معزولة ولا تعتبر مركزية ولا تقع في جوار أي نقطة مركزية، لذا تتعرف عليها DBSCAN وتستبعدها من العناقيد.'
+          },
+          {
+            id: 15,
+            type: 'mcq',
+            question: 'جميع المزايا التالية تنطبق على خوارزمية (DBSCAN)، ما عدا:',
+            options: [
+              'القدرة على اكتشاف عناقيد غير منتظمة ومنحنية الشكل',
+              'التعامل الممتاز مع الضوضاء واستبعاد النقاط الشاذة',
+              'عدم الحاجة لتحديد عدد العناقيد (K) مسبقاً',
+              'الأداء الفعال جداً مع البيانات ذات الكثافات المتباينة'
+            ],
+            correctIndex: 3,
+            explanation: 'أداء DBSCAN يكون غير فعال وتتأثر نتائجه بشكل كبير في البيانات ذات الكثافات المتغيرة والمتباينة بشكل كبير.'
+          },
+          {
+            id: 16,
+            type: 'mcq',
+            question: 'أخبرك أحد المحللين أنه يمتلك بيانات فضائية مزدحمة مليئة بالضوضاء وعناقيدها ذات أشكال منحنية، فاقترح استخدام (K-Means)؛ الخطأ في اقتراحه هو أن (K-Means):',
+            options: [
+              'تكتشف الأشكال غير المنتظمة وتعزل الضوضاء تلقائياً',
+              'تفضل العناقيد الكروية المنتظمة وتضعف أمام الضوضاء',
+              'لا تحتاج لتحديد عدد العناقيد مسبقاً قبل بدء العمل',
+              'تتأثر سلباً إذا كان حجم البيانات ضحماً جداً'
+            ],
+            correctIndex: 1,
+            explanation: 'خوارزمية K-Means أنسب للعناقيد الكروية والبيانات النظيفة، وتضعف أمام الضوضاء، بينما البيانات الفضائية المزدحمة ذات الضوضاء يناسبها DBSCAN.'
+          },
+          {
+            id: 17,
+            type: 'mcq',
+            question: 'أيٌّ من العبارات التالية غير صحيحة عند مقارنة خوارزميتي (K-Means) و(DBSCAN)؟',
+            options: [
+              'K-Means تشترط تحديد عدد العناقيد مسبقاً بينما DBSCAN تكتشفه تلقائياً',
+              'K-Means تشكل عناقيد كروية بينما DBSCAN تكتشف أشكالاً غير منتظمة',
+              'K-Means تتأثر بشدة بالضوضاء بينما DBSCAN تتعرف عليها وتستبعدها',
+              'K-Means ضعيفة مع البيانات الضخمة بينما DBSCAN أسرع منها بكثير'
+            ],
+            correctIndex: 3,
+            explanation: 'K-Means معروفة بأنها سريعة وفعالة جداً مع البيانات الضخمة، وليس ضعيفة معها.'
+          },
+          {
+            id: 18,
+            type: 'mcq',
+            question: 'من العيوب المشتركة التي تتعلق بإعدادات خوارزمية (DBSCAN) وتؤثر بشكل مباشر على نتائجها:',
+            options: [
+              'حساسيتها العالية لتغيير قيمتي (Eps) و(MinPts)',
+              'حساسيتها العالية لمراكز البداية العشوائية للمتوسط',
+              'إجبارها المستخدم على إدخال عدد العناقيد (K) أولاً',
+              'افتقارها التام لأي معيار لقياس المسافة أو الكثافة'
+            ],
+            correctIndex: 0,
+            explanation: 'من أبرز عيوب DBSCAN حساسيتها لإعدادات المعلمات، حيث يؤثر تحديد قيم Eps و MinPts بشكل مباشر على النتائج النهائية.'
+          },
+          {
+            id: 19,
+            type: 'mcq',
+            question: 'إذا أردنا اختيار الخوارزمية الأنسب للتعامل مع "بيانات نظيفة ومحددة المجموعات مسبقاً"، فإن الخيار الأفضل هو:',
+            options: [
+              'خوارزمية DBSCAN',
+              'خوارزمية K-Means',
+              'نقاط الضوضاء المعزولة',
+              'التجميع الهرمي المتداخل'
+            ],
+            correctIndex: 1,
+            explanation: 'الاستخدام الأنسب لخوارزمية K-Means هو البيانات النظيفة التي يُعرف عدد مجموعاتها مسبقاً.'
+          },
+          {
+            id: 20,
+            type: 'mcq',
+            question: 'أيٌّ من نقاط البيانات التالية في خوارزمية (DBSCAN) تحقق الشرط: (عدد النقاط ضمن مسافة Eps يساوي أو يزيد عن MinPts)؟',
+            options: [
+              'النقطة الحدودية (Border Point)',
+              'نقطة الضوضاء (Noise Point)',
+              'النقطة المركزية (Core Point)',
+              'نقطة البداية العشوائية (Initial)'
+            ],
+            correctIndex: 2,
+            explanation: 'النقطة المركزية (Core Point) هي النقطة التي تحتوي في جوارها ضمن مسافة Eps على عدد نقاط يساوي أو يزيد عن الحد الأدنى MinPts.'
+          }
+        ]
+          }
 
     };
 
