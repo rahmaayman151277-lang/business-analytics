@@ -123,6 +123,19 @@
   <!-- الشريط العلوي الثابت                                          -->
   <!-- ============================================================ -->
   <header class="sticky top-0 z-40 bg-slatebg-900/95 backdrop-blur-md border-b border-slatebg-700/80 shadow-lg">
+    <!-- ============================================================ -->
+  <!-- شريط إعلان التحديثات الجديد                                  -->
+  <!-- ============================================================ -->
+  <div class="bg-gradient-to-l from-indigo-600 via-brand-indigo to-cyan-600 text-white text-xs sm:text-sm font-bold py-2.5 px-4 shadow-md relative z-50">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2 text-center">
+      <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slatebg-950 font-black text-[11px]">
+        تحديث جديد 🚀
+      </span>
+      <span>
+        تم تحديث المنصة وإضافة: <strong class="text-amber-200">الامتحان الشامل (35 سؤالاً)</strong> + <strong class="text-amber-200">ملخص بسيط للمنهج بالكامل</strong> + <strong class="text-amber-200">قاموس المصطلحات والاختصارات الإنجليزية</strong>!
+      </span>
+    </div>
+  </div>
     <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div id="header-brand-btn" class="flex items-center gap-3 cursor-pointer group">
         <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-indigo via-brand-cyan to-brand-emerald flex items-center justify-center text-slatebg-950 font-black text-xl shadow-md group-hover:scale-105 transition">
@@ -642,7 +655,256 @@
             </button>
           </div>
         </div>
+
+        <!-- بطاقة امتحان كتاب المرشد الشامل (رقم 11) -->
+        <div class="chapter-card bg-slatebg-800 border-2 border-slatebg-700 hover:border-brand-cyan/70 rounded-3xl p-6 sm:p-7 shadow-2xl flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-28 h-28 bg-brand-cyan/10 rounded-br-full pointer-events-none"></div>
+
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="px-3.5 py-1 rounded-full bg-brand-cyan/20 text-brand-cyan border border-brand-cyan/40 text-xs font-extrabold">
+                كتاب المرشد
+              </span>
+              <span class="text-xs font-bold text-slate-300 bg-slatebg-900 px-3 py-1 rounded-lg border border-slatebg-700">
+                123 سؤالاً
+              </span>
+            </div>
+
+            <div class="flex items-start gap-3.5 mb-4">
+              <div class="w-13 h-13 p-3 rounded-2xl bg-slatebg-900 border border-brand-cyan/40 flex items-center justify-center text-2xl shrink-0">
+                📚
+              </div>
+              <div>
+                <h3 class="text-xl font-black text-white mb-1.5 leading-snug">
+                  امتحان كتاب المرشد الشامل
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  امتحان واحد يجمع جميع أسئلة كتاب المرشد (الفصول من الأول إلى السابع) بنفس ترتيب الـ PDF تماماً.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 my-5 text-center">
+              <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-xl p-2">
+                <div class="text-white font-extrabold text-xs sm:text-sm">7 فصول</div>
+                <div class="text-[11px] text-slate-400">بالترتيب</div>
+              </div>
+              <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-xl p-2">
+                <div class="text-white font-extrabold text-xs sm:text-sm">118 سؤالاً</div>
+                <div class="text-[11px] text-slate-400">محلول وسكشن</div>
+              </div>
+              <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-xl p-2">
+                <div class="text-amber-300 font-extrabold text-xs sm:text-sm">90%</div>
+                <div class="text-[11px] text-slate-400">للشهادة</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 pt-2">
+            <button
+              type="button"
+              onclick="openNameModal(11)"
+              class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-l from-brand-cyan to-sky-400 hover:opacity-95 text-slatebg-950 font-black text-sm sm:text-base shadow-lg shadow-brand-cyan/25 transition transform active:scale-[0.99] flex items-center justify-center gap-2"
+            >
+              <span>🚀</span>
+              <span>ابدأ الامتحان الآن</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- بطاقة اختبار الكويز والميدتيرم معاً (رقم 10) -->
+        <div class="chapter-card bg-slatebg-800 border-2 border-slatebg-700 hover:border-brand-cyan/70 rounded-3xl p-6 sm:p-7 shadow-2xl flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-28 h-28 bg-brand-cyan/10 rounded-br-full pointer-events-none"></div>
+
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="px-3.5 py-1 rounded-full bg-brand-cyan/20 text-brand-cyan border border-brand-cyan/40 text-xs font-extrabold">
+                مراجعة شاملة
+              </span>
+              <span class="text-xs font-bold text-slate-300 bg-slatebg-900 px-3 py-1 rounded-lg border border-slatebg-700">
+                40 سؤالاً
+              </span>
+            </div>
+
+            <div class="flex items-start gap-3.5 mb-4">
+              <div class="w-13 h-13 p-3 rounded-2xl bg-slatebg-900 border border-brand-cyan/40 flex items-center justify-center text-2xl shrink-0">
+                📝
+              </div>
+              <div>
+                <h3 class="text-xl font-black text-white mb-1.5 leading-snug">
+                  اختبار الكويز والميدتيرم
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  امتحان شامل يجمع أسئلة الكويز (20 سؤالاً) والميدتيرم (20 سؤالاً) في تحليلات الأعمال والتنقيب في البيانات.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 my-5 text-center">
+              <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-xl p-2">
+                <div class="text-white font-extrabold text-xs sm:text-sm">20 سؤالاً</div>
+                <div class="text-[11px] text-slate-400">كويز</div>
+              </div>
+              <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-xl p-2">
+                <div class="text-white font-extrabold text-xs sm:text-sm">20 سؤالاً</div>
+                <div class="text-[11px] text-slate-400">ميدتيرم</div>
+              </div>
+              <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-xl p-2">
+                <div class="text-amber-300 font-extrabold text-xs sm:text-sm">36 / 40</div>
+                <div class="text-[11px] text-slate-400">للشهادة</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 pt-2">
+            <button
+              type="button"
+              onclick="openNameModal(10)"
+              class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-l from-brand-cyan to-sky-400 hover:opacity-95 text-slatebg-950 font-black text-sm sm:text-base shadow-lg shadow-brand-cyan/25 transition transform active:scale-[0.99] flex items-center justify-center gap-2"
+            >
+              <span>🚀</span>
+              <span>ابدأ الامتحان الآن</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- بطاقة بوصلة الأسئلة (بنك الأسئلة الإضافي) -->
+        <div class="chapter-card bg-slatebg-800 border-2 border-slatebg-700 hover:border-amber-400/70 rounded-3xl p-6 sm:p-7 shadow-2xl flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-28 h-28 bg-amber-400/10 rounded-br-full pointer-events-none"></div>
+
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="px-3.5 py-1 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/40 text-xs font-extrabold">
+                بنك أسئلة إضافي | OnFire Ziad
+              </span>
+              <span class="text-xs font-bold text-slate-300 bg-slatebg-900 px-3 py-1 rounded-lg border border-slatebg-700">
+                109 سؤالاً مجاباً
+              </span>
+            </div>
+
+            <div class="flex items-start gap-3.5 mb-4">
+              <div class="w-13 h-13 p-3 rounded-2xl bg-slatebg-900 border border-amber-400/40 flex items-center justify-center text-2xl shrink-0">
+                🧭
+              </div>
+              <div>
+                <h3 class="text-xl font-black text-white mb-1.5 leading-snug">
+                  بوصلة الأسئلة (OnFire Ziad)
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  مراجعة شاملة تضم 54 سؤال اختيار من متعدد و55 سؤال صح أو خطأ بإجاباتها النموذجية للمذاكرة السريعة قبل الامتحان.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 pt-2">
+            <button
+              type="button"
+              onclick="openNameModal(9)"
+              class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-l from-amber-400 to-orange-400 hover:opacity-95 text-slatebg-950 font-black text-sm sm:text-base shadow-lg shadow-amber-400/20 transition transform active:scale-[0.99] flex items-center justify-center gap-2"
+            >
+              <span>📝</span>
+              <span>ابدأ الامتحان الآن</span>
+            </button>
+          </div>
+        </div>
         
+        <!-- بطاقة قاموس المصطلحات والاختصارات الإنجليزية (بنفس مقاس الفصول) -->
+        <div class="chapter-card bg-slatebg-800 border-2 border-slatebg-700 hover:border-brand-cyan/70 rounded-3xl p-6 sm:p-7 shadow-2xl flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-28 h-28 bg-brand-cyan/10 rounded-br-full pointer-events-none"></div>
+
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="px-3.5 py-1 rounded-full bg-brand-cyan/20 text-brand-cyan border border-brand-cyan/40 text-xs font-extrabold">
+                مرجع إضافي
+              </span>
+              <span class="text-xs font-bold text-slate-300 bg-slatebg-900 px-3 py-1 rounded-lg border border-slatebg-700">
+                شامل المنهج
+              </span>
+            </div>
+
+            <div class="flex items-start gap-3.5 mb-4">
+              <div class="w-13 h-13 p-3 rounded-2xl bg-slatebg-900 border border-brand-cyan/40 flex items-center justify-center text-2xl shrink-0">
+                🔤
+              </div>
+              <div>
+                <h3 class="text-xl font-black text-white mb-1.5 leading-snug">
+                  قاموس المصطلحات الإنجليزية
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  جدول منظم يجمع كل المصطلحات الإنجليزية والاختصارات ومعناها بالعربية لكل فصل من الفصول السبعة.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 pt-2">
+            <button
+              type="button"
+              onclick="openGlossaryModal()"
+              class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-l from-brand-cyan to-sky-400 hover:opacity-95 text-slatebg-950 font-black text-sm sm:text-base shadow-lg shadow-brand-cyan/25 transition transform active:scale-[0.99] flex items-center justify-center gap-2"
+            >
+              <span>📖</span>
+              <span>افتح قاموس المصطلحات</span>
+            </button>
+          </div>
+        </div>
+        
+        <!-- بطاقة الامتحان الشامل -->
+        <div class="chapter-card md:col-span-2 lg:col-span-3 bg-gradient-to-l from-slatebg-800 via-slatebg-800 to-indigo-950/60 border-2 border-amber-400/50 hover:border-amber-400 rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-40 h-40 bg-amber-500/10 rounded-br-full pointer-events-none"></div>
+
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="space-y-3 max-w-3xl">
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <span class="px-4 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40 text-xs font-extrabold">
+                  ⭐ مراجعة ليلة الامتحان
+                </span>
+                <span class="text-xs font-bold text-slate-300 bg-slatebg-900 px-3 py-1 rounded-lg border border-slatebg-700">
+                  35 سؤالاً (شامل الـ 7 فصول)
+                </span>
+                <span class="text-xs font-bold text-amber-300 bg-slatebg-900 px-3 py-1 rounded-lg border border-amber-400/40">
+                  للشهادة: 32 / 35
+                </span>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <div class="w-14 h-14 p-3 rounded-2xl bg-slatebg-900 border border-amber-400/40 flex items-center justify-center text-3xl shrink-0">
+                  🏆
+                </div>
+                <div>
+                  <h3 class="text-2xl font-black text-white mb-1.5 leading-snug">
+                    الامتحان الشامل على المنهج بالكامل
+                  </h3>
+                  <p class="text-sm text-slate-300 leading-relaxed">
+                    اختبار نهائي متكامل يغطي الفصول السبعة (الأساسيات، جمع البيانات، Excel، التنقيب، الأدوات والتقنيات، التجميع، والتحديات والأخلاقيات) بأسئلة تركيز متوازية وتعليل علمي فوري.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row md:flex-col gap-3 min-w-[240px]">
+              <button
+                type="button"
+                onclick="openChapterSummary(8)"
+                class="w-full py-3 px-4 rounded-2xl bg-slatebg-900 hover:bg-slatebg-700 text-amber-300 hover:text-white border border-amber-400/40 font-extrabold text-sm transition flex items-center justify-center gap-2"
+              >
+                <span>📋</span>
+                <span>ملخص بسيط للمنهج</span>
+              </button>
+
+              <button
+                type="button"
+                onclick="openNameModal(8)"
+                class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-l from-amber-500 to-orange-500 hover:opacity-95 text-slatebg-950 font-black text-base shadow-lg shadow-amber-500/25 transition transform active:scale-[0.99] flex items-center justify-center gap-2"
+              >
+                <span>🚀</span>
+                <span>ابدأ الامتحان الشامل الآن</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
 
@@ -664,7 +926,7 @@
           </div>
           <div class="text-xs sm:text-sm font-bold">
             <span class="px-3 py-1 rounded-lg bg-slatebg-900 text-brand-cyan border border-slatebg-700">
-              المُجاب: <span id="answered-count" class="text-brand-emerald">0</span> / 20
+              المُجاب: <span id="answered-count" class="text-brand-emerald">0</span> / <span id="total-q-top">20</span>
             </span>
           </div>
         </div>
@@ -696,7 +958,7 @@
             القسم الأول: اختيار من متعدد
           </span>
           <span class="text-sm font-extrabold text-slate-300">
-            السؤال <span id="current-q-num" class="text-brand-cyan text-lg">1</span> من 20
+            السؤال <span id="current-q-num" class="text-brand-cyan text-lg">1</span> من <span id="total-q-badge">20</span>
           </span>
         </div>
 
@@ -780,7 +1042,7 @@
           <div class="bg-slatebg-900 border border-slatebg-700 rounded-2xl p-4">
             <div class="text-xs text-slate-400 mb-1">الدرجة المستحقة</div>
             <div class="text-3xl font-black text-brand-emerald">
-              <span id="final-score">0</span> <span class="text-base text-slate-400">/ 20</span>
+              <span id="final-score">0</span> <span class="text-base text-slate-400">/ <span id="final-total">20</span></span>
             </div>
           </div>
           <div class="bg-slatebg-900 border border-slatebg-700 rounded-2xl p-4">
@@ -3000,7 +3262,891 @@
             explanation: 'من تحديات نقص الموارد والتكلفة أن البدائل والأدوات المجانية تكون إمكانياتها محدودة أحياناً أو تحتاج مهارات برمجة ثقيلة.'
           }
         ]
-              }
+      },
+
+      8: {
+        id: 8,
+        shortTitle: 'الامتحان الشامل',
+        fullTitle: 'الامتحان الشامل: جميع الفصول السبعة (تحليلات الأعمال والتنقيب)',
+        summaryHtml: `
+          <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-2xl p-4">
+            <h4 class="text-brand-cyan font-extrabold text-base sm:text-lg mb-1.5">1️⃣ الفصل الأول: أساسيات تحليلات الأعمال</h4>
+            <p class="text-slate-200 text-sm leading-relaxed">
+              عملية منهجية لجمع البيانات وتنقيتها وتحليلها (<strong class="text-brand-emerald">وصفي، تشخيصي، تنبؤي، توجيهي</strong>) وعرض نتائجها لاتخاذ قرارات مبنية على الحقائق بدلاً من التخمين، مع التعامل مع البيانات الضخمة والذكاء الاصطناعي.
+            </p>
+          </div>
+
+          <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-2xl p-4">
+            <h4 class="text-brand-emerald font-extrabold text-base sm:text-lg mb-1.5">2️⃣ الفصل الثاني: جمع البيانات وتحليلها</h4>
+            <ul class="list-disc list-inside space-y-1 text-slate-200 text-sm">
+              <li><strong class="text-white">أنواع البيانات:</strong> هيكلية (جداول SQL) وغير هيكلية (نصوص وصور وفيديو تُحلل بـ Text Mining والرؤية الحاسوبية).</li>
+              <li><strong class="text-white">المصادر:</strong> أولية (استبيانات، مقابلات، ملاحظات، تجارب) وثانوية (تقارير حكومية وأكاديمية).</li>
+              <li><strong class="text-white">التخزين والأدوات:</strong> قواعد البيانات (لليومي) مقابل المستودعات (للاستراتيجي التاريخي)، وإنترنت الأشياء (IoT).</li>
+            </ul>
+          </div>
+
+          <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-2xl p-4">
+            <h4 class="text-amber-300 font-extrabold text-base sm:text-lg mb-1.5">3️⃣ الفصل الثالث: أداة تحليلات الأعمال (Excel)</h4>
+            <p class="text-slate-200 text-sm leading-relaxed">
+              أهم الدوال: <span dir="ltr" class="font-mono text-amber-300">SUM, AVERAGE, MAX, MIN</span>، والفرق بين <span dir="ltr" class="font-mono text-amber-300">COUNT</span> (للأرقام) و<span dir="ltr" class="font-mono text-amber-300">COUNTA</span> (لكل الخلايا غير الفارغة)، ودالة <span dir="ltr" class="font-mono text-brand-cyan">IF</span> الشرطية. ومن أدواته القوية: <strong class="text-white">الجداول المحورية (Pivot Tables)</strong>، و<span dir="ltr" class="font-mono text-brand-cyan">What-If Analysis</span>، و<span dir="ltr" class="font-mono text-brand-cyan">Solver</span>.
+            </p>
+          </div>
+
+          <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-2xl p-4">
+            <h4 class="text-indigo-300 font-extrabold text-base sm:text-lg mb-1.5">4️⃣ الفصل الرابع: التنقيب في البيانات (Data Mining)</h4>
+            <p class="text-slate-200 text-sm leading-relaxed">
+              استخراج أنماط مخفية والتنبؤ بالمستقبل من بيانات ضخمة ومعقدة. أبرز تقنياته: <strong class="text-white">التصنيف، التجميع، تحليل الارتباط، الكشف عن الشذوذ، والتنبؤ</strong>، ويُنفذ وفق دورة <strong class="text-brand-cyan">CRISP-DM</strong> (فهم الأعمال ← فهم البيانات ← تحضير البيانات ← النمذجة ← التقييم ← النشر).
+            </p>
+          </div>
+
+          <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-2xl p-4">
+            <h4 class="text-purple-300 font-extrabold text-base sm:text-lg mb-1.5">5️⃣ الفصل الخامس: أدوات وتقنيات التنقيب</h4>
+            <ul class="list-disc list-inside space-y-1 text-slate-200 text-sm">
+              <li><strong class="text-white">الأدوات:</strong> WEKA (سريع وصغير بدون كود)، KNIME (مشاريع كبيرة ومسارات عمل Workflows)، Orange (تدفق رسومي)، R (إحصائية)، وPython (متعددة الأغراض).</li>
+              <li><strong class="text-white">خوارزميات مهمة:</strong> الارتباط <strong class="text-amber-300">Apriori (أفقي)</strong> و<strong class="text-amber-300">Eclat (عمودي)</strong>، الشذوذ (Autoencoders)، والانحدار اللوجستي (نتيجة <strong class="text-brand-cyan">ثنائية فقط</strong>).</li>
+            </ul>
+          </div>
+
+          <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-2xl p-4">
+            <h4 class="text-teal-300 font-extrabold text-base sm:text-lg mb-1.5">6️⃣ الفصل السادس: خوارزميات التجميع (Clustering)</h4>
+            <ul class="list-disc list-inside space-y-1 text-slate-200 text-sm">
+              <li><strong class="text-white">K-Means:</strong> سريعة مع البيانات الضخمة والنظيفة، لكنها تشترط تحديد عدد العناقيد (<span dir="ltr" class="font-mono">k</span>) مسبقاً، وحساسة للبدايات العشوائية والضوضاء.</li>
+              <li><strong class="text-white">DBSCAN:</strong> تعتمد على الكثافة (<span dir="ltr" class="font-mono text-brand-cyan">Eps, MinPts</span>)، لا تحتاج تحديد <span dir="ltr" class="font-mono">k</span> مسبقاً، وتكتشف أشكالاً غير منتظمة وتعزل الضوضاء.</li>
+            </ul>
+          </div>
+
+          <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-2xl p-4">
+            <h4 class="text-rose-300 font-extrabold text-base sm:text-lg mb-1.5">7️⃣ الفصل السابع: التحديات والأخلاقيات والمستقبل</h4>
+            <p class="text-slate-200 text-sm leading-relaxed">
+              مواجهة مشكلة <strong class="text-amber-300">الصندوق الأسود (Black Box)</strong> بـ <strong class="text-brand-cyan">الذكاء الاصطناعي القابل للشرح (XAI)</strong>، وحماية البيانات بالتشفير والتجهيل (Anonymization) والوصول المحدود، ومعالجة البيانات الضخمة بـ <span dir="ltr" class="font-mono">Hadoop / Spark</span> والتحليل السحابي، والالتزام بالأخلاقيات ولائحة <strong class="text-brand-cyan">GDPR</strong>.
+            </p>
+          </div>
+        `,
+        questions: [
+          {
+            id: 1,
+            type: 'mcq',
+            question: 'أيٌّ من أنواع تحليلات الأعمال التالية يجيب عن السؤال: "ما الذي سيحدث في المستقبل بناءً على الأنماط التاريخية"؟',
+            options: [
+              'التحليلات الوصفية (Descriptive)',
+              'التحليلات التشخيصية (Diagnostic)',
+              'التحليلات التنبؤية (Predictive)',
+              'التحليلات التوجيهية (Prescriptive)'
+            ],
+            correctIndex: 2,
+            explanation: 'التحليلات التنبؤية تستخدم البيانات التاريخية والنماذج الإحصائية لتوقع النتائج والاتجاهات المستقبلية.'
+          },
+          {
+            id: 2,
+            type: 'mcq',
+            question: 'عندما تسأل الشركة: "لماذا انخفضت المبيعات في الربع الأخير؟" فإنها تطبق بذلك:',
+            options: [
+              'التحليلات الوصفية',
+              'التحليلات التشخيصية',
+              'التحليلات التنبؤية',
+              'التحليلات التوجيهية'
+            ],
+            correctIndex: 1,
+            explanation: 'التحليلات التشخيصية تبحث عن الأسباب الجذرية وراء وقوع حدث معين في الماضي (لماذا حدث؟).'
+          },
+          {
+            id: 3,
+            type: 'mcq',
+            question: 'جميع ما يلي يُعد من خطوات عملية تحليلات الأعمال الأساسية، باستثناء:',
+            options: [
+              'تحديد المشكلة وأهداف العمل',
+              'جمع البيانات وتنظيفها وتجهيزها',
+              'اتخاذ القرار دون تحليل النتائج',
+              'بناء النماذج وتفسير المخرجات'
+            ],
+            correctIndex: 2,
+            explanation: 'اتخاذ القرار في تحليلات الأعمال يجب أن يكون مبنياً على نتائج التحليل والنماذج، وليس بمعزل عنها.'
+          },
+          {
+            id: 4,
+            type: 'mcq',
+            question: 'ما هي التحليلات التي تقدم توصيات عملية وتجيب عن السؤال: "ما الإجراء الأفضل الذي يجب اتخاذه؟"',
+            options: [
+              'التحليلات الوصفية',
+              'التحليلات التشخيصية',
+              'التحليلات التنبؤية',
+              'التحليلات التوجيهية'
+            ],
+            correctIndex: 3,
+            explanation: 'التحليلات التوجيهية (Prescriptive) تقترح أفضل الخيارات والإجراءات العملية لتحقيق أفضل نتيجة ممكنة.'
+          },
+          {
+            id: 5,
+            type: 'mcq',
+            question: 'أيٌّ من العبارات التالية صحيحة عند مقارنة "البيانات" (Data) بـ "المعلومات" (Information)؟',
+            options: [
+              'البيانات هي نتائج معالجة ومنظمة جاهزة لاتخاذ القرار',
+              'المعلومات هي حقائق وأرقام خام غير معالجة أو مفهومة',
+              'البيانات هي المادة الخام وتتحول لمعلومات بعد المعالجة',
+              'كلاهما يمثل نفس المفهوم ولا يوجد أي فرق بينهما'
+            ],
+            correctIndex: 2,
+            explanation: 'البيانات هي الحقائق والأرقام الخام الأولية، وعند معالجتها وتنظيمها في سياق مفهوم تتحول إلى معلومات ذات قيمة.'
+          },
+          {
+            id: 6,
+            type: 'mcq',
+            question: 'أيٌّ من مصادر البيانات التالية يُعد مثالاً على "البيانات الثانوية" (Secondary Data)؟',
+            options: [
+              'الاستبيانات التي تصممها الشركة وتجمعها بنفسها لأول مرة',
+              'المقابلات الشخصية المباشرة مع عملاء المتجر الحاليين',
+              'التقارير الإحصائية المنشورة من الجهاز المركزي للتعبئة والإحصاء',
+              'الملاحظات الميدانية المسجلة داخل صالة العرض يومياً'
+            ],
+            correctIndex: 2,
+            explanation: 'البيانات الثانوية هي بيانات سبق جمعها ونشرها من قِبل جهات أخرى، بينما الاستبيانات والمقابلات والملاحظات بيانات أولية.'
+          },
+          {
+            id: 7,
+            type: 'mcq',
+            question: 'جميع المعايير التالية تُستخدم للحكم على جودة البيانات، ما عدا:',
+            options: [
+              'الدقة (Accuracy) وخلو البيانات من الأخطاء',
+              'الاكتمال (Completeness) وعدم وجود قيم مفقودة',
+              'الاتساق (Consistency) وتوحيد التنسيقات',
+              'الغموض (Ambiguity) وتعدد معاني الحقول'
+            ],
+            correctIndex: 3,
+            explanation: 'جودة البيانات تتطلب الدقة والاكتمال والاتساق والحداثة، أما الغموض فهو من أسباب ضعف جودة البيانات.'
+          },
+          {
+            id: 8,
+            type: 'mcq',
+            question: 'قيام المحلل بحذف السجلات المكررة ومعالجة القيم المفقودة وتصحيح الأخطاء الإملائية يُعرف بمرحلة:',
+            options: [
+              'تصور البيانات (Visualization)',
+              'تنظيف البيانات (Data Cleaning)',
+              'نمذجة البيانات (Data Modeling)',
+              'نشر النتائج (Deployment)'
+            ],
+            correctIndex: 1,
+            explanation: 'تنظيف البيانات هو عملية إزالة الضوضاء والتكرار ومعالجة القيم الناقصة أو الشاذة لضمان جودة التحليل.'
+          },
+          {
+            id: 9,
+            type: 'mcq',
+            question: 'إذا كانت بيانات عملاء الشركة مسجلة بتواريخ مختلفة التنسيق (يوم/شهر في نظام وشهر/يوم في نظام آخر)، فإن هذا يمثل مشكلة في:',
+            options: [
+              'اتساق البيانات (Consistency)',
+              'حجم البيانات (Volume)',
+              'سرية البيانات (Privacy)',
+              'اكتمال البيانات (Completeness)'
+            ],
+            correctIndex: 0,
+            explanation: 'اختلاف تنسيق نفس النوع من البيانات عبر الأنظمة يُخل بمعيار الاتساق (Consistency).'
+          },
+          {
+            id: 10,
+            type: 'mcq',
+            question: 'أيٌّ من البيانات التالية تُصنف ضمن "البيانات غير المهيكلة" (Unstructured Data)؟',
+            options: [
+              'جداول رواتب الموظفين في برنامج Excel',
+              'قواعد البيانات العلائقية المنظمة في صفوف وأعمدة',
+              'مقاطع الفيديو والصور ومنشورات وسائل التواصل الاجتماعي',
+              'فواتير المبيعات المخزنة بصيغة حقول رقمية ثابتة'
+            ],
+            correctIndex: 2,
+            explanation: 'الصور والفيديوهات والنصوص الحرة ومنشورات السوشيال ميديا ليس لها هيكل جدولي ثابت، لذا تُعد بيانات غير مهيكلة.'
+          },
+          {
+            id: 11,
+            type: 'mcq',
+            question: 'في برنامج Excel، ما هي الدالة المستخدمة لحساب "المتوسط الحسابي" لمجموعة من الخلايا الرقمية؟',
+            options: [
+              'دالة SUM',
+              'دالة AVERAGE',
+              'دالة COUNT',
+              'دالة MAX'
+            ],
+            correctIndex: 1,
+            explanation: 'دالة AVERAGE تحسب المتوسط الحسابي (مجموع القيم مقسوماً على عددها)، بينما SUM للجمع وCOUNT للعد وMAX لأكبر قيمة.'
+          },
+          {
+            id: 12,
+            type: 'mcq',
+            question: 'أيٌّ من أدوات Excel التالية تُعد الأنسب لتلخيص وتحليل آلاف الصفوف من البيانات بسرعة عبر السحب والإفلات دون كتابة معادلات؟',
+            options: [
+              'التنسيق الشرطي (Conditional Formatting)',
+              'الجداول المحورية (Pivot Tables)',
+              'التحقق من صحة البيانات (Data Validation)',
+              'البحث والاستبدال (Find and Replace)'
+            ],
+            correctIndex: 1,
+            explanation: 'الجداول المحورية (Pivot Tables) هي أقوى أداة في Excel لتلخيص وتجميع وتحليل البيانات الضخمة ديناميكياً بالسحب والإفلات.'
+          },
+          {
+            id: 13,
+            type: 'mcq',
+            question: 'لحساب عدد الخلايا التي تحقق شرطاً معيناً (مثل عدد الموظفين الذين تزيد مبيعاتهم عن 10000)، نستخدم دالة:',
+            options: [
+              'دالة COUNT',
+              'دالة COUNTA',
+              'دالة COUNTIF',
+              'دالة SUM'
+            ],
+            correctIndex: 2,
+            explanation: 'دالة COUNTIF تقوم بعدّ الخلايا التي تستوفي شرطاً محدداً يضعه المحلل.'
+          },
+          {
+            id: 14,
+            type: 'mcq',
+            question: 'جميع الرسوم البيانية التالية مناسبة في برنامج Excel، ولكن أيّاً منها يُعد الأفضل لإظهار "الاتجاه عبر الزمن" (مثل تطور المبيعات شهرياً)؟',
+            options: [
+              'المخطط الخطي (Line Chart)',
+              'المخطط الدائري (Pie Chart)',
+              'مخطط الانتشار (Scatter Plot)',
+              'المخطط المبعثر المتداخل'
+            ],
+            correctIndex: 0,
+            explanation: 'المخطط الخطي (Line Chart) هو الأنسب لتتبع التغيرات والاتجاهات عبر الفترات الزمنية المتتالية.'
+          },
+          {
+            id: 15,
+            type: 'mcq',
+            question: 'ما هي وظيفة ميزة "التنسيق الشرطي" (Conditional Formatting) في Excel؟',
+            options: [
+              'منع المستخدم من إدخال نصوص داخل خلايا الأرقام',
+              'تغيير مظهر الخلايا تلقائياً بناءً على قيمتها أو شرط محدد',
+              'حساب إجمالي المبيعات في نهاية كل ربع سنة مالي',
+              'دمج عدة أوراق عمل مختلفة في ملف واحد تلقائياً'
+            ],
+            correctIndex: 1,
+            explanation: 'التنسيق الشرطي يلوّن أو يميّز الخلايا تلقائياً وفق قواعد محددة لتسهيل القراءة البصرية واكتشاف الأنماط.'
+          },
+          {
+            id: 16,
+            type: 'mcq',
+            question: 'ما هو المفهوم الدقيق لـ "التنقيب في البيانات" (Data Mining)؟',
+            options: [
+              'مجرد تخزين البيانات الضخمة داخل سيرفرات سحابية مؤمنة',
+              'استخراج أنماط وعلاقات خفية ومفيدة من كميات بيانات ضخمة',
+              'حذف السجلات القديمة لتوفير مساحة تخزينية على الحاسب',
+              'طباعة التقارير المالية اليومية وتوزيعها على الموظفين'
+            ],
+            correctIndex: 1,
+            explanation: 'التنقيب في البيانات يهدف لاكتشاف الأنماط والمعرفة الخفية والروابط غير الواضحة داخل مجموعات البيانات الكبيرة.'
+          },
+          {
+            id: 17,
+            type: 'mcq',
+            question: 'جميع المراحل التالية تُعد جزءاً من دورة حياة مشروع التنقيب في البيانات (CRISP-DM)، باستثناء:',
+            options: [
+              'فهم الأعمال وفهم البيانات',
+              'إعداد البيانات وبناء النماذج',
+              'تقييم النماذج ونشرها للعمل',
+              'إخفاء النتائج عن متخذي القرار'
+            ],
+            correctIndex: 3,
+            explanation: 'الهدف النهائي من دورة حياة التنقيب هو نشر النتائج وتوصيلها لمتخذي القرار، وليس إخفاءها.'
+          },
+          {
+            id: 18,
+            type: 'mcq',
+            question: 'أيٌّ من تقنيات التنقيب التالية تنتمي إلى "التعلم غير الموجه" (Unsupervised Learning) حيث لا توجد فئات مسبقة؟',
+            options: [
+              'التصنيف (Classification)',
+              'التجميع (Clustering)',
+              'الانحدار اللوجستي (Logistic Regression)',
+              'شجرة القرار (Decision Tree)'
+            ],
+            correctIndex: 1,
+            explanation: 'التجميع (Clustering) يقسم البيانات إلى مجموعات متشابهة دون وجود فئات أو تصنيفات معروفة مسبقاً.'
+          },
+          {
+            id: 19,
+            type: 'mcq',
+            question: 'عند بناء نموذج تنقيب، تُستخدم "مجموعة بيانات التدريب" (Training Set) من أجل:',
+            options: [
+              'تعليم النموذج واستخلاص الأنماط والعلاقات من البيانات',
+              'قياس الأداء النهائي للنموذج بعد الانتهاء من تطويره',
+              'حذف الأعمدة غير المهمة من قاعدة البيانات الأصلية',
+              'تشفير البيانات الشخصية للعملاء قبل التحليل'
+            ],
+            correctIndex: 0,
+            explanation: 'تُستخدم بيانات التدريب لبناء النموذج وتعليمه الأنماط، بينما تُستخدم بيانات الاختبار (Testing Set) لتقييم دقته.'
+          },
+          {
+            id: 20,
+            type: 'mcq',
+            question: 'أيٌّ من العبارات التالية غير صحيحة عن "التصنيف" (Classification) في التنقيب في البيانات؟',
+            options: [
+              'يتطلب وجود فئات محددة ومعروفة مسبقاً في البيانات',
+              'يُستخدم في فرز الرسائل إلى هامة أو مزعجة (Spam)',
+              'يُعد مثالاً على التعلم الموجه (Supervised Learning)',
+              'يعمل فقط على بيانات بدون أي تصنيفات أو أهداف سابقة'
+            ],
+            correctIndex: 3,
+            explanation: 'العمل على بيانات بدون فئات مسبقة هو خصيصة التجميع (Clustering) وليس التصنيف (Classification).'
+          },
+          {
+            id: 21,
+            type: 'mcq',
+            question: 'عندما يحتاج مشروع تحليل البيانات إلى بناء مسار عمل متكامل (Workflows) وربط بيانات من مصادر متعددة ومراحل متسلسلة، فإن الأداة الأنسب هي:',
+            options: [
+              'برنامج WEKA',
+              'منصة KNIME',
+              'البحث الثنائي',
+              'الفرز السريع'
+            ],
+            correctIndex: 1,
+            explanation: 'منصة KNIME مخصصة للمشاريع الكبيرة والمتسلسلة التي تحتاج مسارات عمل متكاملة وربط مصادر متعددة، بينما WEKA أنسب للتحليل السريع والمشاريع الصغيرة.'
+          },
+          {
+            id: 22,
+            type: 'mcq',
+            question: 'أيٌّ من العبارات التالية صحيحة عند مقارنة خوارزميتي (Apriori) و(Eclat) في تحليل الارتباط؟',
+            options: [
+              'Apriori تستخدم تحليلاً عمودياً، وEclat تستخدم تحليلاً أفقياً',
+              'Apriori تستخدم تحليلاً أفقياً، وEclat تستخدم تحليلاً عمودياً',
+              'كلاهما يعتمد على التحليل الأفقي لبناء أشجار القرار',
+              'كلاهما يُستخدم فقط لاكتشاف النقاط الشاذة في البنوك'
+            ],
+            correctIndex: 1,
+            explanation: 'تعتمد خوارزمية Apriori على التحليل الأفقي، بينما تعتمد خوارزمية Eclat على التحليل التوافقي العمودي.'
+          },
+          {
+            id: 23,
+            type: 'mcq',
+            question: 'ما هو الترتيب الصحيح للعناصر الأربعة المكونة لأي خوارزمية؟',
+            options: [
+              'المدخلات، التعريف، المخرجات، المعالجة',
+              'التعريف، المدخلات، المعالجة، المخرجات',
+              'التعريف، المعالجة، المدخلات، المخرجات',
+              'المعالجة، المدخلات، التعريف، المخرجات'
+            ],
+            correctIndex: 1,
+            explanation: 'تبدأ الخوارزمية بتعريف المهمة المطلوب حلها، ثم المدخلات الأولية، ثم المعالجة المنطقية، وتنتهي بالمخرجات والنتائج النهائية.'
+          },
+          {
+            id: 24,
+            type: 'mcq',
+            question: 'أخبرك زميلك أنه استخدم "الانحدار اللوجستي" (Logistic Regression) لتصنيف العملاء إلى خمس فئات عمرية مختلفة؛ خطأ زميلك يكمن في أن هذا النموذج يتنبأ بـ:',
+            options: [
+              'قيم رقمية مستمرة بلا نهاية',
+              'نتيجة ثنائية من خيارين فقط',
+              'مجموعات عنقودية غير معروفة',
+              'قواعد ارتباط بين المنتجات'
+            ],
+            correctIndex: 1,
+            explanation: 'نموذج الانحدار اللوجستي يُستخدم للتنبؤ بنتيجة ثنائية فقط (إجابة من اثنين مثل: نعم/لا، أو 1/0) بناءً على متغيرات مستقلة.'
+          },
+          {
+            id: 25,
+            type: 'mcq',
+            question: 'تُستخدم "الشبكات العصبية غير المتماثلة" (Autoencoders) بشكل أساسي في تقنية:',
+            options: [
+              'التصنيف الثنائي للإيميلات',
+              'الكشف عن الشذوذ والانحرافات',
+              'تحليل الارتباط العمودي',
+              'التجميع الهرمي التوافقي'
+            ],
+            correctIndex: 1,
+            explanation: 'تقنيات الكشف عن الشذوذ تشمل تحليل القيم الشاذة والشبكات العصبية غير المتماثلة (Autoencoders).'
+          },
+          {
+            id: 26,
+            type: 'mcq',
+            question: 'ما هي الميزة الجوهرية التي تتفوق بها خوارزمية (DBSCAN) على خوارزمية (K-Means)؟',
+            options: [
+              'عدم الحاجة لتحديد عدد العناقيد (K) مسبقاً قبل التشغيل',
+              'سرعتها الفائقة مقارنة بجميع الخوارزميات مع البيانات الضخمة',
+              'اشتراط أن تكون جميع العناقيد ذات شكل كروي ومنتظم',
+              'عدم تأثر نتائجها نهائياً بتغيير إعدادات المعلمات'
+            ],
+            correctIndex: 0,
+            explanation: 'الميزة الجوهرية لـ DBSCAN هي أنها لا تحتاج لتحديد عدد المجموعات مسبقاً، بل تكتشف المناطق الكثيفة وتكون العناقيد تلقائياً.'
+          },
+          {
+            id: 27,
+            type: 'mcq',
+            question: 'في خوارزمية (K-Means)، كيف يتم تحديث مركز كل عنقود (Centroid) في الخطوة الرابعة بعد توزيع النقاط؟',
+            options: [
+              'عن طريق اختيار أبعد نقطة في العنقود لتكون المركز الجديد',
+              'عن طريق إعادة حساب المتوسط الحسابي لجميع نقاط العنقود',
+              'عن طريق استبعاد النقاط القريبة من حدود العنقود المجاور',
+              'عن طريق تعيين نقطة عشوائية جديدة داخل نطاق البيانات'
+            ],
+            correctIndex: 1,
+            explanation: 'بعد توزيع النقاط في الخطوة الثالثة، يُعاد حساب مركز كل عنقود كمتوسط حسابي (Mean) لجميع النقاط التي انضمت إليه.'
+          },
+          {
+            id: 28,
+            type: 'mcq',
+            question: 'النقطة التي تقع ضمن جوار نقطة مركزية في (DBSCAN)، ولكنها لا تحتوي في جوارها على العدد الكافي من النقاط لتكون مركزية بنفسها، تُسمى:',
+            options: [
+              'نقطة مركزية (Core Point)',
+              'نقطة حدودية (Border Point)',
+              'نقطة ضوضاء (Noise Point)',
+              'مركز عنقود (Centroid)'
+            ],
+            correctIndex: 1,
+            explanation: 'النقطة الحدودية تقع ضمن جوار نقطة مركزية، لكنها لا تملك عدداً كافياً من الجيران لتكون نقطة مركزية بنفسها.'
+          },
+          {
+            id: 29,
+            type: 'mcq',
+            question: 'جميع الخصائص التالية تُعد من عيوب خوارزمية (K-Means)، باستثناء:',
+            options: [
+              'تفرض تحديد عدد العناقيد (K) مسبقاً قبل بدء التحليل',
+              'شديدة الحساسية لاختيار مراكز البداية العشوائية',
+              'بطيئة وغير فعالة عند التعامل مع البيانات الضخمة',
+              'ضعيفة مع الأشكال غير المنتظمة والضوضاء الكثيرة'
+            ],
+            correctIndex: 2,
+            explanation: 'تُعد السرعة والفعالية العالية مع مجموعات البيانات الضخمة من أبرز مزايا خوارزمية K-Means، وليس من عيوبها.'
+          },
+          {
+            id: 30,
+            type: 'mcq',
+            question: 'أيٌّ من المفاهيم التالية في خوارزمية (DBSCAN) يعبر عن "نصف قطر الجوار المسموح به حول كل نقطة للبحث عن النقاط المجاورة"؟',
+            options: [
+              'معيار الكثافة (Density)',
+              'نصف قطر الجوار (Eps)',
+              'الحد الأدنى للنقاط (MinPts)',
+              'نقطة الضوضاء (Noise Point)'
+            ],
+            correctIndex: 1,
+            explanation: 'يُمثل Eps معيار المسافة أو نصف قطر الجوار، بينما MinPts هو الحد الأدنى للنقاط المطلوب وجوده داخله.'
+          },
+          {
+            id: 31,
+            type: 'mcq',
+            question: 'ما هو الحل التكنولوجي الأبرز لمواجهة مشكلة "الصندوق الأسود" (Black Box) وعدم وضوح قرارات النماذج المعقدة؟',
+            options: [
+              'إخفاء الهوية والتجهيل (Anonymization)',
+              'الذكاء الاصطناعي القابل للشرح (XAI)',
+              'المعالجة المتوازية (Parallel Processing)',
+              'الوصول المحدود (Restricted Access)'
+            ],
+            correctIndex: 1,
+            explanation: 'الذكاء الاصطناعي القابل للشرح (XAI) والشفافية هما الحل لمشكلة الصندوق الأسود وتفسير قرارات النماذج المعقدة.'
+          },
+          {
+            id: 32,
+            type: 'mcq',
+            question: 'قيام الشركة بمسح أو تغيير المعلومات التي تحدد هوية الشخص مباشرةً (مثل الاسم أو الرقم القومي) قبل التحليل يُعرف باسم:',
+            options: [
+              'التشفير القوي (Strong Encryption)',
+              'إخفاء الهوية والتجهيل (Anonymization)',
+              'الوصول المحدود (Restricted Access)',
+              'المعالجة المتوازية (Parallel Processing)'
+            ],
+            correctIndex: 1,
+            explanation: 'التجهيل وإخفاء الهوية (Anonymization) هو عملية إزالة أو تعديل المعرفات الشخصية المباشرة لحماية خصوصية الأفراد.'
+          },
+          {
+            id: 33,
+            type: 'mcq',
+            question: 'أيٌّ من الاستراتيجيات التالية تقوم على تقسيم وتوزيع العمليات الحسابية على عدة معالجات وسيرفرات في نفس الوقت لتسريع التحليل؟',
+            options: [
+              'التحليل السحابي (Cloud Analytics)',
+              'المعالجة المتوازية (Parallel Processing)',
+              'التنقيب التنبؤي المتقدم',
+              'إخفاء الهوية والتجهيل'
+            ],
+            correctIndex: 1,
+            explanation: 'المعالجة المتوازية تعني توزيع المهام على عدة معالجات وسيرفرات في آنٍ واحد للتعامل السريع مع البيانات الضخمة.'
+          },
+          {
+            id: 34,
+            type: 'mcq',
+            question: 'أخبرك أحد المطورين أن خوارزمية التوظيف التي بناها ترفض فئة معينة من المتقدمين بسبب بيانات تاريخية غير عادلة؛ هذا يمثل خرقاً للركن الأخلاقي المسمى:',
+            options: [
+              'المسؤولية الاجتماعية',
+              'العدالة الاجتماعية ومنع التحيز',
+              'الخصوصية والسرية',
+              'الموافقة والشفافية'
+            ],
+            correctIndex: 1,
+            explanation: 'العدالة الاجتماعية (منع التحيز) تعني تجنب الظلم والتمييز الناتج عن خوارزميات متحيزة بسبب بيانات قديمة غير عادلة.'
+          },
+          {
+            id: 35,
+            type: 'mcq',
+            question: 'ما هو الدور الرئيسي للائحة العامة لحماية البيانات (GDPR) في مجال التنقيب في البيانات؟',
+            options: [
+              'تسريع خوارزميات المعالجة المتوازية للبيانات الضخمة',
+              'توحيد تنسيقات الجداول والصور في قاعدة موحدة',
+              'فرض قوانين حماية الخصوصية وغرامات على المخالفين',
+              'تقليل تكلفة تراخيص برامج التحليل للشركات الناشئة'
+            ],
+            correctIndex: 2,
+            explanation: 'GDPR هي إطار قانوني دولي لحماية البيانات والخصوصية، وتفرض عقوبات وغرامات مالية ضخمة على أي شركة تخترق الخصوصية.'
+          }
+        ]
+      },
+
+      9: {
+        id: 9,
+        shortTitle: 'بوصلة الأسئلة',
+        fullTitle: 'بوصلة الأسئلة الشاملة (OnFire Ziad) — 109 سؤال',
+        summaryHtml: `
+          <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-2xl p-4">
+            <h4 class="text-amber-300 font-extrabold text-base sm:text-lg mb-1.5">🧭 عن اختبار بوصلة الأسئلة</h4>
+            <p class="text-slate-200 text-sm leading-relaxed">
+              يضم هذا الاختبار جميع أسئلة ملف «بوصلة الأسئلة - تحليلات الأعمال (OnFire Ziad)»، بواقع <strong class="text-white">54 سؤال اختيار من متعدد</strong> و<strong class="text-white">55 سؤال صح أو خطأ</strong> (الإجمالي: 109 سؤالاً). تُمنح شهادة التقدير عند تحقيق <strong class="text-amber-300">90% فأكثر (98 من 109)</strong>.
+            </p>
+          </div>
+        `,
+        questions: [
+          // أولاً: 54 سؤال اختيار من متعدد
+          { id: 1, type: 'mcq', question: 'من بين الفوائد التالية أيها تمثل أهمية مباشرة لتحليلات الأعمال؟', options: ['زيادة الإنفاق المالي', 'تحسين القرارات وتقليل المخاطر', 'تقليل التواصل بين الإدارات', 'تقليل جودة البيانات'], correctIndex: 1, explanation: 'تحليلات الأعمال تساعد المؤسسات على اتخاذ قرارات مستنيرة وتقليل المخاطر التشغيلية والمالية.' },
+          { id: 2, type: 'mcq', question: 'في أي مرحلة من مراحل تحليلات الأعمال يتم التخلص من الأخطاء والتكرار في البيانات؟', options: ['جمع البيانات', 'تحليل البيانات', 'تنقية البيانات', 'تصور البيانات'], correctIndex: 2, explanation: 'مرحلة تنقية البيانات (Data Cleaning) مخصصة لإزالة الأخطاء والتكرار والقيم الناقصة.' },
+          { id: 3, type: 'mcq', question: 'أي من الأدوات التالية تستخدم لتصور البيانات في تحليلات الأعمال؟', options: ['Tableau', 'Excel', 'Python', 'SQL'], correctIndex: 0, explanation: 'Tableau من أشهر الأدوات المتخصصة في تصور البيانات الاحترافي وبناء لوحات المعلومات التفاعلية.' },
+          { id: 4, type: 'mcq', question: 'الهدف الأساسي من تحليلات الأعمال هو:', options: ['جمع البيانات فقط', 'تقديم رؤى ذات قيمة تساعد في اتخاذ القرارات', 'زيادة حجم البيانات المتاحة', 'استبدال الأنظمة التقليدية'], correctIndex: 1, explanation: 'الهدف الجوهري هو تحويل البيانات الخام إلى رؤى تدعم اتخاذ القرار.' },
+          { id: 5, type: 'mcq', question: 'أي من المفاهيم التالية تشير إلى عملية اكتشاف الأنماط والعلاقات داخل كميات كبيرة من البيانات؟', options: ['الذكاء الاصطناعي', 'التحليل الإحصائي', 'التعلم الآلي', 'التنقيب في البيانات'], correctIndex: 3, explanation: 'التنقيب في البيانات (Data Mining) يركز على اكتشاف الأنماط والعلاقات الخفية في البيانات الضخمة.' },
+          { id: 6, type: 'mcq', question: 'عند جمع البيانات من استطلاع رأي عبر الإنترنت، تعتبر:', options: ['بيانات ثانوية', 'بيانات مكررة', 'بيانات أولية', 'بيانات غير مهمة'], correctIndex: 2, explanation: 'الاستطلاعات والاستبيانات المباشرة من المصادر الأولية لجمع البيانات.' },
+          { id: 7, type: 'mcq', question: 'أي من الأدوات التالية تستخدم لإجراء عمليات تحليل "What-If" على البيانات؟', options: ['Power BI', 'SPSS', 'Tableau', 'Excel'], correctIndex: 3, explanation: 'يوفر Excel أداة What-If Analysis لتحليل السيناريوهات والتنبؤ.' },
+          { id: 8, type: 'mcq', question: 'أي من التالي يعد طريقة لجمع البيانات الأولية؟', options: ['الإنترنت', 'الاستبيانات', 'المؤسسات التجارية', 'المكتبات العامة'], correctIndex: 1, explanation: 'الاستبيانات من أشهر أدوات جمع البيانات الأولية مباشرة من المستهدفين.' },
+          { id: 9, type: 'mcq', question: 'ما الهدف الأساسي من استخدام الجداول المحورية (Pivot Table) في Excel؟', options: ['حذف البيانات تلقائياً', 'تلخيص وتحليل البيانات وعرضها بطرق متعددة', 'إرسال البيانات عبر الإيميل', 'إدخال بيانات جديدة'], correctIndex: 1, explanation: 'تسمح الجداول المحورية بتلخيص البيانات وتجميعها وعرضها ديناميكياً.' },
+          { id: 10, type: 'mcq', question: 'ما الفرق الأساسي بين قاعدة البيانات التقليدية ومستودع البيانات؟', options: ['مستودع البيانات يحفظ التاريخي فقط', 'قاعدة البيانات تحديثها لحظي ومستودع البيانات تحديثه دوري', 'مستودع البيانات المصدر فيه واحد فقط', 'قاعدة البيانات تحتوي تقارير فقط'], correctIndex: 1, explanation: 'قواعد البيانات مخصصة للعمليات اليومية اللحظية، بينما مستودعات البيانات تُحدث دورياً للتحليل الاستراتيجي.' },
+          { id: 11, type: 'mcq', question: 'ما هو البرنامج المشهور لتحليل البيانات؟', options: ['Word', 'Excel', 'PowerPoint', 'Photoshop'], correctIndex: 1, explanation: 'Excel هو البرنامج الأشهر والأساسي لتحليل البيانات وجداول الأعمال.' },
+          { id: 12, type: 'mcq', question: 'قاعدة بيانات SQL تصنف على أنها:', options: ['بيانات هيكلية', 'بيانات غير هيكلية', 'بيانات صوتية', 'بيانات مختلطة'], correctIndex: 0, explanation: 'قواعد البيانات العلائقية (SQL) تنظم البيانات في صفوف وأعمدة، لذا فهي هيكلية.' },
+          { id: 13, type: 'mcq', question: 'ما وظيفة التنسيق الشرطي (Conditional Formatting) في برنامج Excel؟', options: ['ترتيب القيم', 'تلوين الخلايا حسب شروط', 'رسم بياني', 'جمع الأرقام'], correctIndex: 1, explanation: 'التنسيق الشرطي يغير مظهر ولون الخلايا تلقائياً بناءً على شروط محددة.' },
+          { id: 14, type: 'mcq', question: 'هي قاعدة البيانات التي تحتوي على بيانات غير منسقة بسهولة:', options: ['قواعد البيانات غير الهيكلية', 'قواعد البيانات الهيكلية', 'قواعد بيانات السحابة', 'قواعد البيانات المؤقتة'], correctIndex: 0, explanation: 'البيانات غير الهيكلية كالنصوص والصور والفيديو لا تتبع تنسيقاً جدولياً محدداً.' },
+          { id: 15, type: 'mcq', question: 'من أدوات التحقق من صحة البيانات في Excel:', options: ['SUM', 'IF', 'Data Validation', 'COUNT'], correctIndex: 2, explanation: 'أداة Data Validation تُستخدم لتقييد نوع القيم المدخلة في الخلايا والتحقق من صحتها.' },
+          { id: 16, type: 'mcq', question: 'ماذا نقصد بـ "Anomaly Detection" في التنقيب عن البيانات؟', options: ['اكتشاف القيم المتكررة', 'اكتشاف النمط الطبيعي فقط', 'اكتشاف جميع البيانات الصحيحة', 'اكتشاف القيم أو الحالات الشاذة'], correctIndex: 3, explanation: 'Anomaly Detection يختص برصد القيم الغريبة والشاذة التي تخرج عن النمط المعتاد.' },
+          { id: 17, type: 'mcq', question: 'أي من الأدوات التالية ليست من أدوات التنقيب عن البيانات؟', options: ['WEKA', 'Photoshop', 'SAS', 'KNIME'], correctIndex: 1, explanation: 'Photoshop برنامج لتحرير الصور وليس أداة للتنقيب في البيانات.' },
+          { id: 18, type: 'mcq', question: 'آخر مرحلة في عملية CRISP-DM هي:', options: ['التقييم', 'النمذجة', 'النشر والاستخدام الفعلي للنظام', 'تجهيز البيانات'], correctIndex: 2, explanation: 'تنتهي دورة CRISP-DM بمرحلة النشر والتطبيق الفعلي (Deployment).' },
+          { id: 19, type: 'mcq', question: 'في أي مرحلة من مراحل CRISP-DM يتم دراسة وفحص طبيعة وتركيبة البيانات المتاحة؟', options: ['فهم البيانات', 'فهم الأعمال', 'النشر والاستخدام', 'تجهيز البيانات'], correctIndex: 0, explanation: 'في مرحلة فهم البيانات (Data Understanding) يتم فحص البيانات المتاحة والتأكد من جودتها.' },
+          { id: 20, type: 'mcq', question: 'عملية Clustering تعني:', options: ['تصنيف البيانات', 'ربط البيانات', 'تجميع البيانات في مجموعات متشابهة', 'حذف البيانات'], correctIndex: 2, explanation: 'التجميع (Clustering) يقسم البيانات إلى مجموعات متجانسة بناءً على التشابه.' },
+          { id: 21, type: 'mcq', question: 'ما هي إحدى العناصر الأساسية لتحليلات الأعمال؟', options: ['جمع البيانات من مصادر متنوعة', 'تجاهل الأخطاء في البيانات', 'تجنب تصور البيانات', 'عدم تقديم توصيات'], correctIndex: 0, explanation: 'جمع البيانات من مصادرها المختلفة هو نقطة الانطلاق الأساسية في تحليلات الأعمال.' },
+          { id: 22, type: 'mcq', question: 'ما أهمية تحليلات الأعمال في تعزيز رضا العملاء؟', options: ['تجاهل احتياجات العملاء', 'فهم احتياجاتهم وتحسين المنتجات', 'زيادة الهدر', 'تقليل الكفاءة'], correctIndex: 1, explanation: 'تحليل بيانات العملاء يساعد على فهم سلوكهم وتفضيلاتهم وتحسين جودة المنتجات.' },
+          { id: 23, type: 'mcq', question: 'أي أداة تستخدم لتصور البيانات الاحترافي؟', options: ['Excel', 'Tableau', 'SQL', 'WEKA'], correctIndex: 1, explanation: 'Tableau من أبرز أدوات التصور البياني الاحترافي.' },
+          { id: 24, type: 'mcq', question: 'ما هو تعريف البيانات الضخمة؟', options: ['مجموعات بيانات صغيرة سهلة التحليل', 'مجموعات ضخمة تتجاوز الأدوات التقليدية', 'بيانات غير هيكلية فقط', 'بيانات يدوية'], correctIndex: 1, explanation: 'البيانات الضخمة (Big Data) تفوق قدرات أدوات الإدارة التقليدية في الحجم والتعقيد.' },
+          { id: 25, type: 'mcq', question: 'ما هي إحدى خصائص البيانات الهيكلية؟', options: ['غير منظمة وتحتاج تقنيات متقدمة', 'قابلة للبحث بسهولة باستخدام SQL', 'حجم كبير وغير قابلة للتخزين الفعال', 'تشمل النصوص والصور فقط'], correctIndex: 1, explanation: 'تتميز البيانات الهيكلية بسهولة تخزينها والبحث فيها باستخدام لغة SQL.' },
+          { id: 26, type: 'mcq', question: 'أي طريقة من طرق جمع البيانات الأولية توفر بيانات نوعية عميقة؟', options: ['الاستبيانات', 'المقابلات', 'الملاحظات البسيطة', 'التجارب المعملية'], correctIndex: 1, explanation: 'المقابلات تتيح حواراً مباشراً وتعمقاً في الآراء والبيانات النوعية.' },
+          { id: 27, type: 'mcq', question: 'ما هي إحدى مميزات جمع البيانات الثانوية؟', options: ['تكلفة عالية', 'توفير الوقت والتكلفة المنخفضة', 'عدم إمكانية الوصول إلى بيانات واسعة', 'عدم دعم التحليل التاريخي'], correctIndex: 1, explanation: 'لأنها جاهزة ومجمّعة مسبقاً، فإنها توفر الوقت وتقلل التكلفة.' },
+          { id: 28, type: 'mcq', question: 'أي أداة تستخدم لتصور البيانات التفاعلية ولوحات المعلومات؟', options: ['Excel', 'Tableau', 'SQL', 'SPSS'], correctIndex: 1, explanation: 'Tableau مصمم لبناء لوحات المعلومات التفاعلية (Dashboards).' },
+          { id: 29, type: 'mcq', question: 'ما هي إحدى عيوب Python في تحليل البيانات؟', options: ['مكتبات محدودة', 'تحتاج معرفة برمجية وقد تكون بطيئة', 'غير مفتوحة المصدر', 'لا تتعامل مع البيانات الضخمة'], correctIndex: 1, explanation: 'تتطلب Python إتقان البرمجة وقد تكون أبطأ من بعض اللغات المجمّعة في عمليات معينة.' },
+          { id: 30, type: 'mcq', question: 'ما هي دالة Excel التي تستخدم لجمع قيم خلايا محددة؟', options: ['AVERAGE', 'SUM', 'MAX', 'MIN'], correctIndex: 1, explanation: 'دالة SUM هي المخصصة لحساب المجموع.' },
+          { id: 31, type: 'mcq', question: 'أي من الدوال التالية تستخدم لعد الخلايا التي تلبي شرطاً معيناً؟', options: ['COUNT', 'COUNTA', 'COUNTIF', 'IF'], correctIndex: 2, explanation: 'دالة COUNTIF تعدّ الخلايا التي تطابق شرطاً محدداً.' },
+          { id: 32, type: 'mcq', question: 'ما هي الخطوة الأولى في إنشاء جدول محوري Pivot Table؟', options: ['تحديث البيانات', 'اختيار نطاق البيانات وإدراج Pivot Table', 'إضافة حقول محسوبة', 'تطبيق تنسيق شرطي'], correctIndex: 1, explanation: 'نبدأ بتحديد نطاق الجدول المنظم ثم إدراج Pivot Table.' },
+          { id: 33, type: 'mcq', question: 'أي إضافة تستخدم لحل مشكلات البرمجة الخطية في Excel؟', options: ['Analysis ToolPak', 'Solver Add-In', 'Pivot Table', 'LOOKUP'], correctIndex: 1, explanation: 'أداة Solver مخصصة لحل مشكلات التحسين الرياضي والبرمجة الخطية.' },
+          { id: 34, type: 'mcq', question: 'ما هي إحدى عيوب Excel كأداة تحليل؟', options: ['سهولة الاستخدام', 'محدود في البيانات الكبيرة', 'تكامل مع Microsoft', 'وظائف متنوعة'], correctIndex: 1, explanation: 'يضعف أداء Excel مع مجموعات البيانات الضخمة جداً.' },
+          { id: 35, type: 'mcq', question: 'أي من التالي يمثل هدف التنقيب في البيانات؟', options: ['إنشاء تقارير تحليلية فقط', 'اكتشاف الأنماط والعلاقات الخفية في البيانات', 'جمع البيانات من الإنترنت فقط', 'تخزين البيانات في قواعد بيانات'], correctIndex: 1, explanation: 'الهدف الأساسي للتنقيب هو استخراج الأنماط والمعرفة الخفية.' },
+          { id: 36, type: 'mcq', question: 'أي من التقنيات التالية تستخدم في التنقيب في البيانات؟', options: ['تحليل الانحدار الخطي فقط', 'شجرة القرار والتعلم العميق', 'الجداول المحورية', 'الرسوم البيانية الوصفية'], correctIndex: 1, explanation: 'أشجار القرار والتعلم العميق من أبرز تقنيات التنقيب في البيانات.' },
+          { id: 37, type: 'mcq', question: 'أي مرحلة تأتي أولاً في دورة حياة التنقيب في البيانات؟', options: ['تحضير البيانات', 'فهم البيانات', 'النشر', 'فهم الأعمال'], correctIndex: 3, explanation: 'تبدأ دورة CRISP-DM بمرحلة فهم الأعمال (Business Understanding).' },
+          { id: 38, type: 'mcq', question: 'أي من الأدوات التالية يُستخدم في التنقيب في البيانات؟', options: ['Tableau', 'Excel', 'WEKA', 'Power BI'], correctIndex: 2, explanation: 'WEKA أداة مفتوحة المصدر مخصصة للتنقيب في البيانات وتعلم الآلة.' },
+          { id: 39, type: 'mcq', question: 'أي من التطبيقات التالية لا يندرج تحت التنقيب في البيانات؟', options: ['تحسين استراتيجيات التسويق', 'الكشف عن الاحتيال المالي', 'إعداد التقارير المالية التقليدية', 'التنبؤ بمبيعات المنتجات'], correctIndex: 2, explanation: 'إعداد التقارير المالية التقليدية يندرج تحت المحاسبة والتحليل الوصفي، لا التنقيب.' },
+          { id: 40, type: 'mcq', question: 'أي من الأدوات التالية تعد بيئة مفتوحة المصدر تستخدم للتنقيب في البيانات وتعلم الآلة؟', options: ['WEKA', 'Photoshop', 'Word', 'PowerPoint'], correctIndex: 0, explanation: 'WEKA (وكذلك KNIME وOrange) بيئة مفتوحة المصدر للتنقيب وتعلم الآلة.' },
+          { id: 41, type: 'mcq', question: 'ما الميزة الأساسية لـ KNIME؟', options: ['يعتمد على البرمجة فقط', 'يعتمد على التدفق (Workflow)', 'لا يدعم التكامل مع لغات البرمجة', 'لا يدعم التحليل التنبؤي'], correctIndex: 1, explanation: 'KNIME يتميز ببناء مسارات عمل مرئية ومتسلسلة (Workflows).' },
+          { id: 42, type: 'mcq', question: 'أي من الخوارزميات التالية تستخدم للتجميع (Clustering)؟', options: ['Decision Tree', 'Apriori', 'K-Means', 'Logistic Regression'], correctIndex: 2, explanation: 'K-Means من أشهر خوارزميات التجميع (Clustering).' },
+          { id: 43, type: 'mcq', question: 'ما نوع النتيجة التي يتنبأ بها الانحدار اللوجستي؟', options: ['قيم رقمية مستمرة', 'فئات متعددة', 'نتيجة ثنائية (نعم، لا)', 'بيانات غير مهيكلة'], correctIndex: 2, explanation: 'الانحدار اللوجستي يتنبأ باحتمالية نتيجة ثنائية فقط (نعم/لا أو 1/0).' },
+          { id: 44, type: 'mcq', question: 'أي أداة من الأدوات التالية تدعم مكتبة ggplot2 لتصور البيانات؟', options: ['Python', 'R', 'KNIME', 'Orange'], correctIndex: 1, explanation: 'مكتبة ggplot2 من أشهر مكتبات الرسم وتصور البيانات في لغة R.' },
+          { id: 45, type: 'mcq', question: 'ما الهدف الأساسي من خوارزميات التجميع؟', options: ['تصنيف البيانات إلى فئات محددة مسبقاً', 'تقسيم البيانات إلى مجموعات متجانسة دون تصنيفات مسبقة', 'التنبؤ بالقيم المستقبلية', 'اكتشاف العلاقات بين المنتجات'], correctIndex: 1, explanation: 'التجميع تعلم غير موجه يقسم البيانات دون فئات معرفة مسبقاً.' },
+          { id: 46, type: 'mcq', question: 'أي من الخوارزميات التالية يحتاج إلى تحديد عدد العناقيد مسبقاً؟', options: ['DBSCAN', 'Hierarchical', 'K-Means', 'Apriori'], correctIndex: 2, explanation: 'تتطلب K-Means تحديد عدد العناقيد (k) قبل بدء التشغيل.' },
+          { id: 47, type: 'mcq', question: 'ما ميزة رئيسية لـ DBSCAN مقارنة بـ K-Means؟', options: ['أسرع في التنفيذ', 'يحتاج عدد العناقيد مسبقاً', 'يكتشف العناقيد غير المنتظمة والنقاط الشاذة', 'يعتمد على المتوسط الحسابي'], correctIndex: 2, explanation: 'DBSCAN تكتشف العناقيد بأشكال غير منتظمة وتعزل الضوضاء والشواذ.' },
+          { id: 48, type: 'mcq', question: 'ما المعلمة التي يجب ضبطها في DBSCAN لتحديد الجوار؟', options: ['MinPts فقط', 'Epsilon فقط', 'Epsilon و MinPts', 'عدد العناقيد k'], correctIndex: 2, explanation: 'تعتمد DBSCAN على نصف القطر (Epsilon) والحد الأدنى للنقاط (MinPts).' },
+          { id: 49, type: 'mcq', question: 'أي مما يلي يعد عيباً في K-Means؟', options: ['لا يتعامل مع البيانات الكبيرة', 'يحتاج إلى تحديد K مسبقاً', 'لا يمكن تطبيقه على البيانات الرقمية', 'لا يدعم أي تحديث للمراكز'], correctIndex: 1, explanation: 'فرض تحديد عدد العناقيد (K) مسبقاً من أبرز عيوب K-Means.' },
+          { id: 50, type: 'mcq', question: 'أي من التحديات التالية يُعد من أكبر العقبات في التنقيب في البيانات؟', options: ['صغر حجم البيانات', 'تنوع البيانات الضخمة', 'قلة تنوع البيانات', 'سهولة دمج البيانات'], correctIndex: 1, explanation: 'تنوع البيانات الضخمة (مهيكلة وغير مهيكلة) يمثل عقبة رئيسية في الدمج والتحليل.' },
+          { id: 51, type: 'mcq', question: 'أي من التقنيات المستقبلية تهدف لتسريع معالجة البيانات بشكل هائل؟', options: ['الحوسبة الكمية', 'التحليل الوصفي', 'الحوسبة التقليدية', 'التخزين المحلي'], correctIndex: 0, explanation: 'الحوسبة الكمية من أبرز الاتجاهات المستقبلية لتسريع المعالجة بشكل هائل.' },
+          { id: 52, type: 'mcq', question: 'ما الهدف الأساسي من التحليلات التنبؤية؟', options: ['تحليل البيانات التاريخية فقط', 'توقع الاتجاهات المستقبلية', 'تنظيف البيانات وتحضيرها', 'تقليل حجم البيانات'], correctIndex: 1, explanation: 'التحليلات التنبؤية تهدف لتوقع المستقبل بناءً على أنماط الماضي.' },
+          { id: 53, type: 'mcq', question: 'أي من التالي يعد من القضايا الأخلاقية في التنقيب في البيانات؟', options: ['سرعة المعالجة', 'تحيز الخوارزميات', 'صعوبة الدمج', 'زيادة حجم البيانات'], correctIndex: 1, explanation: 'تحيز الخوارزميات يخل بمبدأ العدالة الاجتماعية ويُعد من أهم القضايا الأخلاقية.' },
+          { id: 54, type: 'mcq', question: 'أي من الاتجاهات التالية يُستخدم لتحليل الصور والفيديوهات؟', options: ['التحليلات التنبؤية', 'التعلم العميق', 'الحوسبة السحابية', 'التحليل الوصفي'], correctIndex: 1, explanation: 'التعلم العميق (Deep Learning) هو الأساس في تحليل الصور والفيديو.' },
+
+          // ثانياً: 55 سؤال صح أو خطأ
+          { id: 55, type: 'tf', question: 'محلل الأعمال الناجح يحتاج إلى مهارات تحليلية وتقنية وتواصل فعال.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'تجمع مهارات محلل الأعمال بين التحليل والتقنية والتواصل الفعال مع الإدارة.' },
+          { id: 56, type: 'tf', question: 'من خطوات تحليلات الأعمال تقديم التوصيات بناءً على النتائج المستخلصة.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'تقديم التوصيات خطوة أساسية لتحويل التحليل إلى قرارات عملية.' },
+          { id: 57, type: 'tf', question: 'الهدف من تحليل البيانات هو جمع أكبر قدر ممكن من البيانات بغض النظر عن جودتها.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'جودة البيانات ودقتها أهم بكثير من حجمها العشوائي.' },
+          { id: 58, type: 'tf', question: 'من أدوات تحليلات الأعمال الشائعة Excel و Power BI و Python.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'كلها من أشهر الأدوات المستخدمة في تحليلات الأعمال.' },
+          { id: 59, type: 'tf', question: 'تحليلات الأعمال تعتمد فقط على البيانات الكمية دون استخدام البيانات النوعية.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'تعتمد تحليلات الأعمال على كلٍ من البيانات الكمية والنوعية.' },
+          { id: 60, type: 'tf', question: 'تعتبر أجهزة الاستشعار جزءاً رئيسياً في أنظمة إنترنت الأشياء (IoT).', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'المستشعرات هي التي تجمع البيانات وتنقلها عبر الإنترنت في أنظمة IoT.' },
+          { id: 61, type: 'tf', question: 'Pivot Table تستخدم لجمع التفاصيل في جدول واحد وتحليلها.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'الجداول المحورية تلخص وتجمع البيانات من الجداول الكبيرة لتحليلها.' },
+          { id: 62, type: 'tf', question: 'مستودع البيانات (Data Warehouse) يستخدم غالباً في التخزين اللحظي للبيانات فقط.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'يُستخدم للتخزين التاريخي والتحليل الاستراتيجي ويُحدث دورياً.' },
+          { id: 63, type: 'tf', question: 'دالة MIN تعطي أعلى رقم في النطاق.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'دالة MIN تعطي أصغر رقم، بينما MAX تعطي أعلى رقم.' },
+          { id: 64, type: 'tf', question: 'Power BI يسمح بإنشاء مخططات تفاعلية تعتمد على البيانات المرتبطة من عدة مصادر.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'من أهم مميزات Power BI الربط بين عدة مصادر وبناء لوحات تفاعلية.' },
+          { id: 65, type: 'tf', question: 'يعتمد جمع البيانات الثانوية على التجارب العملية فقط.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'التجارب العملية من طرق جمع البيانات الأولية.' },
+          { id: 66, type: 'tf', question: 'يعتبر SPSS من أشهر البرامج للتحليل الإحصائي في الدراسات العملية.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'SPSS مشهور جداً في التحليل الإحصائي والأبحاث.' },
+          { id: 67, type: 'tf', question: 'الملاحظة البسيطة تتطلب خطة وضبط علمي.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'الملاحظة المنظمة هي التي تتطلب خطة وضبطاً علمياً مسبقاً.' },
+          { id: 68, type: 'tf', question: 'يمكن في Excel الاستفادة من ميزة Find and Replace للبحث وتعديل البيانات بسرعة.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'تتيح البحث والاستبدال الجماعي لتصحيح البيانات بسرعة.' },
+          { id: 69, type: 'tf', question: 'الملاحظة المباشرة طريقة جمع بيانات أولية.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'لأن الباحث يجمعها بنفسه مباشرة من الميدان.' },
+          { id: 70, type: 'tf', question: 'تعتبر مرحلة فهم الأعمال (Business Understanding) أول مراحل CRISP-DM.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'فهم الأعمال هي الخطوة الأولى دائماً في منهجية CRISP-DM.' },
+          { id: 71, type: 'tf', question: 'Association Rules تهدف لاكتشاف العلاقات بين البيانات.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'قواعد الارتباط تكشف العناصر التي تظهر أو تُباع معاً.' },
+          { id: 72, type: 'tf', question: 'عملية التنقيب عن البيانات تتضمن استخراج المعرفة والأنماط والعلاقات الخفية من البيانات.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'هذا هو التعريف الدقيق للتنقيب في البيانات.' },
+          { id: 73, type: 'tf', question: 'التصنيف Classification يعني تقسيم البيانات إلى مجموعات تعتمد على التشابه.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'هذا تعريف التجميع (Clustering)، أما التصنيف فيعتمد على فئات محددة مسبقاً.' },
+          { id: 74, type: 'tf', question: 'في مرحلة تجهيز البيانات يتم حذف وتنظيف وتوحيد البيانات حتى تصبح صالحة للاستخدام في النمذجة.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'تجهيز البيانات (Data Preparation) يضمن نظافتها وصلاحيتها للنمذجة.' },
+          { id: 75, type: 'tf', question: 'تحليلات الأعمال تعتمد فقط على الحدس دون بيانات.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'العكس تماماً؛ فهي تستبدل الحدس بالقرارات المبنية على البيانات.' },
+          { id: 76, type: 'tf', question: 'التعلم الآلي هو فرع من الذكاء الاصطناعي يركز على التعلم من البيانات.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'التعلم الآلي (ML) فرع رئيسي من الذكاء الاصطناعي (AI).' },
+          { id: 77, type: 'tf', question: 'في تاريخ التطور الحقبة الثالثة تعتمد على الأدوات اليدوية فقط.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'تعتمد على الأنظمة الرقمية والذكاء الاصطناعي المتطور.' },
+          { id: 78, type: 'tf', question: 'خطوة تنظيف البيانات تشمل حذف القيم الناقصة.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'تشمل معالجة أو حذف القيم الناقصة والتكرارات والأخطاء.' },
+          { id: 79, type: 'tf', question: 'مهارات محلل الأعمال تشمل التفكير النقدي والتواصل.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'من أهم المهارات الشخصية لمحلل الأعمال.' },
+          { id: 80, type: 'tf', question: 'البيانات غير الهيكلية سهلة التنظيم في جداول مثل Excel.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'صعبة التنظيم في جداول تقليدية وتحتاج أدوات متخصصة.' },
+          { id: 81, type: 'tf', question: 'الملاحظات المشاركة تتضمن مشاركة الباحث في البيئة المدروسة.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'يندمج الباحث داخل المجموعة محل الدراسة.' },
+          { id: 82, type: 'tf', question: 'قواعد البيانات غير مناسبة لاسترجاع البيانات بسرعة.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'قواعد البيانات مصممة خصيصاً للتخزين والاسترجاع السريع.' },
+          { id: 83, type: 'tf', question: 'Power BI يدعم التحليل في الوقت الفعلي والتكامل مع خدمات Microsoft.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'من أبرز مميزات Power BI.' },
+          { id: 84, type: 'tf', question: 'SAS مناسبة فقط للبيانات الصغيرة وليس للكبيرة.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'SAS قوية ومناسبة للبيانات الضخمة والمعقدة.' },
+          { id: 85, type: 'tf', question: 'دالة IF المتداخلة تستخدم للتعامل مع شرط واحد فقط.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'تُستخدم للتعامل مع عدة شروط متتالية.' },
+          { id: 86, type: 'tf', question: 'يمكن تحديث جدول محوري (Pivot Table) بالنقر بزر الماوس الأيمن واختيار Refresh.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'الطريقة القياسية لتحديث بيانات الجدول المحوري.' },
+          { id: 87, type: 'tf', question: 'دالة LOOKUP لا تحتاج إلى ترتيب تصاعدي للقيم الرياضية.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'تشترط دالة LOOKUP التقليدية ترتيباً تصاعدياً للقيم.' },
+          { id: 88, type: 'tf', question: 'ToolPak تستخدم للتحليل الإحصائي مثل الوصفي والانحدار.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'Analysis ToolPak إضافة إحصائية في Excel.' },
+          { id: 89, type: 'tf', question: 'أداة البحث والاستبدال Find and Replace تستخدم فقط للبحث عن قيم دون استبدال.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'تُستخدم للبحث عن القيم واستبدالها أيضاً.' },
+          { id: 90, type: 'tf', question: 'التنقيب في البيانات يهدف إلى استخراج تقارير وصفية من البيانات فقط.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'يهدف لاكتشاف أنماط خفية ونماذج تنبؤية.' },
+          { id: 91, type: 'tf', question: 'التعلم العميق يعد من تقنيات التنقيب في البيانات.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'التعلم العميق من التقنيات المتقدمة للتنقيب.' },
+          { id: 92, type: 'tf', question: 'تحليل البيانات يركز بشكل أكبر على التنبؤات والاكتشافات الجديدة مقارنة بتنقيب البيانات.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'العكس هو الصحيح؛ التنقيب هو الذي يركز على التنبؤات والاكتشافات الجديدة.' },
+          { id: 93, type: 'tf', question: 'جمع البيانات يمكن أن يشمل البيانات المهيكلة وغير المهيكلة.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'تعتمد المنصات الحديثة على كلا النوعين.' },
+          { id: 94, type: 'tf', question: 'دورة حياة التنقيب في البيانات وفق CRISP-DM تشمل مرحلة النشر.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'النشر (Deployment) هي المرحلة السادسة والأخيرة.' },
+          { id: 95, type: 'tf', question: 'WEKA توفر واجهة رسومية للتعامل مع البيانات بدون كتابة أكواد.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'من أهم مميزات برنامج WEKA.' },
+          { id: 96, type: 'tf', question: 'Python غير مناسبة لتحليل البيانات الكبيرة.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'Python تدعم مكتبات وأُطراً قوية للبيانات الكبيرة مثل PySpark وPandas.' },
+          { id: 97, type: 'tf', question: 'خوارزمية Apriori تُستخدم في التصنيف.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'تُستخدم في تحليل قواعد الارتباط (Association Rules).' },
+          { id: 98, type: 'tf', question: 'الشبكات العصبية تعتبر من تقنيات التصنيف والتنبؤ.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'الشبكات العصبية فعالة جداً في التصنيف والتنبؤ.' },
+          { id: 99, type: 'tf', question: 'الانحدار اللوجستي يتعامل مع أكثر من فئة Multi-class.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'في شكله الأساسي يتعامل مع نتيجة ثنائية فقط (نعم/لا).' },
+          { id: 100, type: 'tf', question: 'K-Means يمكنه اكتشاف النقاط الشاذة بشكل مباشر.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'K-Means حساسة جداً للضوضاء والنقاط الشاذة بعكس DBSCAN.' },
+          { id: 101, type: 'tf', question: 'DBSCAN لا يحتاج إلى تحديد عدد العناقيد مسبقاً.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'تكتشف العناقيد تلقائياً بناءً على الكثافة.' },
+          { id: 102, type: 'tf', question: 'تحليل العناقيد يستخدم فقط في التصنيف المسبق للبيانات.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'يُستخدم لتقسيم البيانات بدون تصنيفات مسبقة.' },
+          { id: 103, type: 'tf', question: 'K-Means يعتمد على المسافة الإقليدية غالباً لتقسيم البيانات.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'تحسب المسافة بين كل نقطة ومركز العنقود.' },
+          { id: 104, type: 'tf', question: 'DBSCAN مناسب للتعامل مع البيانات التي تحتوي على ضوضاء.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'لأنه يعزل نقاط الضوضاء والشذوذ تلقائياً.' },
+          { id: 105, type: 'tf', question: 'التحدي الأكبر في التنقيب في البيانات هو نقص البيانات.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'التحدي الأكبر هو ضخامة البيانات وتنوعها وتكاملها.' },
+          { id: 106, type: 'tf', question: 'الحوسبة السحابية تساعد في تخزين ومعالجة البيانات الضخمة.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'توفر مرونة وتوسعاً عالياً بتكلفة أقل من السيرفرات المحلية.' },
+          { id: 107, type: 'tf', question: 'التعلم العميق غير مفيد في تحليل البيانات غير المهيكلة.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'هو الأداة الأقوى في تحليل الصور والفيديو والنصوص.' },
+          { id: 108, type: 'tf', question: 'التحليلات التنبؤية تهدف إلى التنبؤ بالاتجاهات المستقبلية.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'تعتمد على أنماط الماضي لتوقع المستقبل.' },
+          { id: 109, type: 'tf', question: 'أحد الاعتبارات الأخلاقية في التنقيب في البيانات هو حماية الخصوصية.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'الخصوصية والسرية من أهم الأركان الأخلاقية في التنقيب.' }
+        ]
+      },
+
+      10: {
+        id: 10,
+        shortTitle: 'الكويز والميدتيرم',
+        fullTitle: 'اختبار الكويز والميدتيرم (40 سؤالاً)',
+        summaryHtml: `
+          <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-2xl p-4">
+            <h4 class="text-brand-cyan font-extrabold text-base sm:text-lg mb-1.5">📝 عن اختبار الكويز والميدتيرم</h4>
+            <p class="text-slate-200 text-sm leading-relaxed">
+              يجمع هذا الاختبار أسئلة <strong class="text-white">الكويز (20 سؤالاً)</strong> و<strong class="text-white">الميدتيرم (20 سؤالاً)</strong> معاً، بواقع 40 سؤالاً شاملاً لأساسيات تحليلات الأعمال وجمع البيانات وExcel. تُمنح شهادة التقدير عند تحقيق <strong class="text-amber-300">90% فأكثر (36 من 40)</strong>.
+            </p>
+          </div>
+        `,
+        questions: [
+          // --- أولاً: أسئلة الكويز (1-20) ---
+          { id: 1, type: 'mcq', question: 'أي من الأدوات التالية تُستخدم لتصور البيانات في تحليلات الأعمال؟', options: ['Tableau', 'Excel', 'Python', 'SQL'], correctIndex: 0, explanation: 'Tableau من أشهر الأدوات المتخصصة في تصور البيانات وبناء لوحات المعلومات التفاعلية.' },
+          { id: 2, type: 'tf', question: 'المقابلات شبه الموجهة تجمع بين الأسلوب المنظم والمرونة في طرح أسئلة إضافية.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'تجمع المقابلات شبه الموجهة بين وجود أسئلة أساسية محددة والمرونة في طرح أسئلة إضافية.' },
+          { id: 3, type: 'mcq', question: 'الهدف الأساسي من تحليلات الأعمال هو:', options: ['جمع البيانات فقط', 'تقديم رؤى ذات قيمة تساعد في اتخاذ القرارات', 'زيادة حجم البيانات المتاحة', 'استبدال الأنظمة التقليدية'], correctIndex: 1, explanation: 'الهدف الجوهري هو تحويل البيانات إلى رؤى تدعم اتخاذ القرارات المستنيرة.' },
+          { id: 4, type: 'tf', question: 'يُعد SPSS خياراً أسهل للمبتدئين، بينما يُعد SAS أكثر قوة ومرونة للمستخدمين المتقدمين خاصة مع مجموعات البيانات الكبيرة والمعقدة.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'يتميز SPSS بواجهة رسومية أسهل للمبتدئين، بينما يوفر SAS قوة ومرونة أعلى مع البيانات الضخمة والمعقدة.' },
+          { id: 5, type: 'mcq', question: 'إذا كانت بيانات المبيعات منظمة في صفوف وأعمدة مع تحديد واضح لكل قيمة، فما التصنيف الأنسب لها؟', options: ['البيانات الهيكلية', 'البيانات غير الهيكلية', 'البيانات العشوائية', 'البيانات غير الرقمية'], correctIndex: 0, explanation: 'البيانات الهيكلية منظمة في صفوف وأعمدة وجداول يسهل تخزينها والبحث فيها.' },
+          { id: 6, type: 'tf', question: 'محلل الأعمال الناجح يحتاج إلى مهارات تحليلية وتقنية وتواصل فعال.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'تتكامل مهارات محلل الأعمال بين التحليل والتقنية والتواصل الفعال مع الإدارة.' },
+          { id: 7, type: 'mcq', question: 'يرغب باحث في جمع آراء عينة من العملاء باستخدام مجموعة من الأسئلة المكتوبة التي يمكن أن تتضمن أسئلة مغلقة ومفتوحة. ما الأسلوب الأنسب؟', options: ['الملاحظة', 'التجربة العلمية', 'الاستبيان', 'المقابلة غير الموجهة'], correctIndex: 2, explanation: 'الاستبيان هو الأداة المخصصة لجمع الآراء عبر أسئلة مكتوبة مغلقة أو مفتوحة.' },
+          { id: 8, type: 'mcq', question: 'أي من الأدوات التالية تتيح كتابة استعلامات لاسترجاع بيانات محدودة من الجداول وفق شروط معينة؟', options: ['Power BI', 'Tableau', 'SQL', 'Python'], correctIndex: 2, explanation: 'لغة SQL هي لغة الاستعلام الهيكلية المستخدمة لاسترجاع البيانات من الجداول وفق شروط.' },
+          { id: 9, type: 'tf', question: 'تحليلات الأعمال تعتمد فقط على البيانات الكمية دون استخدام البيانات النوعية.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'تعتمد تحليلات الأعمال على كلٍ من البيانات الكمية والبيانات النوعية.' },
+          { id: 10, type: 'tf', question: 'من أدوات تحليلات الأعمال الشائعة Power BI و Excel و Python.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'كلها من أشهر الأدوات المستخدمة في تحليلات الأعمال.' },
+          { id: 11, type: 'tf', question: 'من خطوات تحليلات الأعمال تقديم التوصيات بناءً على النتائج المستخلصة.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'تقديم التوصيات خطوة أساسية لتحويل التحليل إلى قرارات عملية.' },
+          { id: 12, type: 'tf', question: 'البيانات الثانوية هي بيانات يتم جمعها مباشرة من المصدر الأصلي خصيصاً للدراسة الحالية.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'هذا تعريف البيانات الأولية، أما الثانوية فهي بيانات جاهزة ومنشورة مسبقاً.' },
+          { id: 13, type: 'mcq', question: 'في أي مرحلة من مراحل تحليلات الأعمال يتم التخلص من الأخطاء والتكرار في البيانات؟', options: ['جمع البيانات', 'تحليل البيانات', 'تنقية البيانات', 'تصور البيانات'], correctIndex: 2, explanation: 'مرحلة تنقية البيانات (Data Cleaning) مخصصة لإزالة الأخطاء والتكرار والقيم الناقصة.' },
+          { id: 14, type: 'mcq', question: 'تحتاج مؤسسة إلى تجميع بيانات تاريخية من مصادر متعددة وتحليلها لدعم القرارات الاستراتيجية طويلة الأجل. أي من الآتي هو الأنسب لهذا الغرض؟', options: ['قاعدة بيانات تشغيلية', 'استبيان إلكتروني', 'سجل معاملات يومي', 'مستودع بيانات (Data Warehouse)'], correctIndex: 3, explanation: 'مستودع البيانات مصمم لتجميع البيانات التاريخية من مصادر متعددة للتحليل الاستراتيجي.' },
+          { id: 15, type: 'tf', question: 'تتيح تقنيات إنترنت الأشياء للأجهزة جمع البيانات والتواصل عبر الشبكات، كما يمكن أن تدعم المراقبة والتحكم عن بعد.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'يربط إنترنت الأشياء (IoT) الأجهزة المزودة بمستشعرات عبر الإنترنت لجمع البيانات والتحكم عن بعد.' },
+          { id: 16, type: 'mcq', question: 'أي من المفاهيم التالية يُشير إلى عملية اكتشاف الأنماط والعلاقات داخل كميات كبيرة من البيانات؟', options: ['الذكاء الاصطناعي', 'التحليل الإحصائي', 'التعلم الآلي', 'التنقيب في البيانات'], correctIndex: 3, explanation: 'التنقيب في البيانات (Data Mining) يركز على اكتشاف الأنماط والعلاقات الخفية.' },
+          { id: 17, type: 'tf', question: 'الهدف من تحليل البيانات هو جمع أكبر قدر ممكن من البيانات بغض النظر عن جودتها.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'جودة البيانات ودقتها أهم بكثير من حجمها العشوائي.' },
+          { id: 18, type: 'tf', question: 'تساعد التحليلات التنبؤية الشركات على توقع الاتجاهات المستقبلية والطلب في السوق.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'التحليلات التنبؤية تعتمد على أنماط الماضي لتوقع المستقبل.' },
+          { id: 19, type: 'mcq', question: 'من بين الفوائد التالية، أيها تُمثل أهمية مباشرة لتحليلات الأعمال؟', options: ['زيادة الإنفاق المالي', 'تحسين القرارات وتقليل المخاطر', 'تقليل التواصل بين الإدارات', 'تقليل جودة البيانات'], correctIndex: 1, explanation: 'تساعد تحليلات الأعمال على اتخاذ قرارات مستنيرة وتقليل المخاطر.' },
+          { id: 20, type: 'mcq', question: 'أي من الآتي يعبر بدقة عن مفهوم البيانات الضخمة (Big Data)؟', options: ['بيانات صغيرة يسهل إدارتها بالأدوات التقليدية', 'مجموعات بيانات ضخمة ومعقدة', 'بيانات تاريخية فقط لا تستخدم في التحليل', 'بيانات غير هيكلية لا يمكن تحليلها بأي وسيلة'], correctIndex: 1, explanation: 'البيانات الضخمة تفوق قدرات أدوات الإدارة التقليدية في الحجم والتعقيد.' },
+
+          // --- ثانياً: أسئلة الميدتيرم (21-40) ---
+          { id: 21, type: 'mcq', question: 'ما الفرق الأساسي بين قاعدة البيانات التقليدية ومستودع البيانات؟', options: ['قاعدة البيانات تحتوي تقارير فقط', 'مستودع البيانات المصدر فيه واحد فقط', 'مستودع البيانات يحفظ التاريخي فقط', 'قاعدة البيانات تحديثها لحظي ومستودع البيانات تحديثه دوري'], correctIndex: 3, explanation: 'قواعد البيانات للعمليات اليومية اللحظية، بينما مستودعات البيانات تُحدث دورياً للتحليل الاستراتيجي.' },
+          { id: 22, type: 'mcq', question: 'قاعدة بيانات SQL تصنف على أنها؟', options: ['بيانات مختلطة', 'بيانات هيكلية', 'بيانات صوتية', 'بيانات غير هيكلية'], correctIndex: 1, explanation: 'قواعد البيانات العلائقية (SQL) تنظم البيانات في صفوف وأعمدة فهي بيانات هيكلية.' },
+          { id: 23, type: 'tf', question: 'الملاحظة البسيطة تتطلب خطة وضبط علمي.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'الملاحظة المنظمة هي التي تتطلب خطة وضبطاً علمياً مسبقاً.' },
+          { id: 24, type: 'mcq', question: 'ما هو البرنامج المشهور لتحليل البيانات؟', options: ['Excel', 'Photoshop', 'PowerPoint', 'Word'], correctIndex: 0, explanation: 'Excel هو البرنامج الأشهر والأساسي لتحليل البيانات وجداول الأعمال.' },
+          { id: 25, type: 'mcq', question: 'ما وظيفة التنسيق الشرطي (Conditional Formatting) في برنامج Excel؟', options: ['جمع الأرقام', 'ترتيب القيم', 'تلوين الخلايا حسب شروط', 'رسم بياني'], correctIndex: 2, explanation: 'التنسيق الشرطي يغير لون وتنسيق الخلايا تلقائياً حسب شروط محددة.' },
+          { id: 26, type: 'tf', question: 'Power BI يسمح بإنشاء مخططات تفاعلية تعتمد على البيانات المربوطة من عدة مصادر.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'من أهم مميزات Power BI الربط بين عدة مصادر وبناء لوحات تفاعلية.' },
+          { id: 27, type: 'tf', question: 'يمكن في Excel الاستفادة من ميزة Find and Replace للبحث وتعديل البيانات بسرعة.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'تتيح البحث والاستبدال الجماعي لتصحيح البيانات بسرعة.' },
+          { id: 28, type: 'mcq', question: 'من أدوات التحقق من صحة البيانات في Excel:', options: ['IF', 'SUM', 'COUNT', 'Data Validation'], correctIndex: 3, explanation: 'أداة Data Validation تُستخدم لتقييد نوع القيم المدخلة في الخلايا والتحقق من صحتها.' },
+          { id: 29, type: 'mcq', question: 'أي من الأدوات التالية تستخدم لإجراء عمليات تحليل What If على البيانات؟', options: ['Power BI', 'Tableau', 'SPSS', 'Excel'], correctIndex: 3, explanation: 'يوفر Excel أداة What-If Analysis لتحليل السيناريوهات والتنبؤ.' },
+          { id: 30, type: 'tf', question: 'الملاحظة المباشرة طريقة جمع بيانات أولية.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'لأن الباحث يجمعها بنفسه مباشرة من الميدان.' },
+          { id: 31, type: 'tf', question: 'Pivot Table تُستخدم لجمع التفاصيل في جدول واحد وتحليلها.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'الجداول المحورية تلخص وتجمع البيانات من الجداول الكبيرة لتحليلها.' },
+          { id: 32, type: 'tf', question: 'تعتبر أجهزة الاستشعار جزءاً رئيسياً في أنظمة إنترنت الأشياء (IoT).', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'المستشعرات هي التي تجمع البيانات وتنقلها عبر الإنترنت في أنظمة IoT.' },
+          { id: 33, type: 'tf', question: 'مستودع البيانات (Data Warehouse) يُستخدم غالباً في التخزين اللحظي للبيانات فقط.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'يُستخدم للتخزين التاريخي والتحليل الاستراتيجي ويُحدث دورياً.' },
+          { id: 34, type: 'tf', question: 'يعتمد جمع البيانات الثانوية على التجارب العلمية فقط.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'التجارب العلمية من طرق جمع البيانات الأولية.' },
+          { id: 35, type: 'mcq', question: 'هي قاعدة البيانات التي تحتوي على بيانات غير منسقة بسهولة؟', options: ['قواعد البيانات الهيكلية', 'قواعد بيانات السحابة', 'قواعد البيانات المؤقتة', 'قواعد البيانات غير الهيكلية'], correctIndex: 3, explanation: 'البيانات غير الهيكلية كالنصوص والصور والفيديو لا تتبع تنسيقاً جدولياً محدداً.' },
+          { id: 36, type: 'tf', question: 'يعتبر SPSS من أشهر البرامج للتحليل الإحصائي في الدراسات العلمية.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'SPSS مشهور جداً في التحليل الإحصائي والأبحاث.' },
+          { id: 37, type: 'mcq', question: 'ما الهدف الأساسي من استخدام الجداول المحورية (Pivot Table) في Excel؟', options: ['تلخيص وتحليل البيانات وعرضها بطرق متعددة', 'حذف البيانات تلقائياً', 'إرسال البيانات عبر الإيميل', 'إدخال بيانات جديدة'], correctIndex: 0, explanation: 'تسمح الجداول المحورية بتلخيص البيانات وتجميعها وعرضها ديناميكياً.' },
+          { id: 38, type: 'tf', question: 'دالة MIN تعطي أعلى رقم في النطاق.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'دالة MIN تعطي أصغر رقم، بينما MAX تعطي أعلى رقم.' },
+          { id: 39, type: 'mcq', question: 'عند جمع بيانات من استطلاع رأي عبر الإنترنت، تعتبر:', options: ['بيانات غير مهمة', 'بيانات أولية', 'بيانات مكررة', 'بيانات ثانوية'], correctIndex: 1, explanation: 'الاستطلاعات والاستبيانات المباشرة من المصادر الأولية لجمع البيانات.' },
+          { id: 40, type: 'mcq', question: 'أي من التالي يُعد طريقة لجمع البيانات الأولية؟', options: ['المكتبات العامة', 'المؤسسات التجارية', 'الإنترنت', 'الاستبيانات'], correctIndex: 3, explanation: 'الاستبيانات من أشهر أدوات جمع البيانات الأولية مباشرة من المستهدفين.' }
+        ]
+      },
+
+      11: {
+        id: 11,
+        shortTitle: 'كتاب المرشد الشامل',
+        fullTitle: 'امتحان كتاب المرشد الشامل (الفصول 1 - 7)',
+        summaryHtml: `
+          <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-2xl p-4">
+            <h4 class="text-brand-cyan font-extrabold text-base sm:text-lg mb-1.5">📚 عن امتحان كتاب المرشد الشامل</h4>
+            <p class="text-slate-200 text-sm leading-relaxed">
+              يجمع هذا الامتحان <strong class="text-white">جميع أسئلة كتاب المرشد</strong> للفصول من الأول إلى السابع (الجزء الثاني: محلولة، والجزء الثالث: تطبيقات السكشن) مرتبة تماماً كما وردت في ملف الـ PDF.
+            </p>
+          </div>
+        `,
+        questions: [
+          // ===================== الفصل الأول: أساسيات تحليلات الأعمال =====================
+          // الجزء الثاني: أسئلة وإجابات (محلولة) | السؤال الأول: اختر الإجابة الصحيحة
+          { id: 1, type: 'mcq', question: 'ما هي إحدى العناصر الأساسية لتحليلات الأعمال؟', options: ['جمع البيانات من مصادر متنوعة.', 'تجاهل الأخطاء في البيانات.', 'تجنب تصور البيانات.', 'عدم تقديم توصيات.'], correctIndex: 0, explanation: 'الإجابة: (أ) جمع البيانات من مصادر متنوعة.' },
+          { id: 2, type: 'mcq', question: 'ما أهمية تحليلات الأعمال في تعزيز رضا العملاء؟', options: ['تجاهل احتياجات العملاء.', 'فهم احتياجاتهم وتحسين المنتجات.', 'زيادة الهدر.', 'تقليل الكفاءة.'], correctIndex: 1, explanation: 'الإجابة: (ب) فهم احتياجاتهم وتحسين المنتجات.' },
+          { id: 3, type: 'mcq', question: 'أي أداة تستخدم لتصور البيانات الاحترافي؟', options: ['Excel', 'Tableau', 'SQL', 'WEKA'], correctIndex: 1, explanation: 'الإجابة: (ب) Tableau' },
+          { id: 4, type: 'mcq', question: 'ما هو تعريف البيانات الضخمة؟', options: ['مجموعات بيانات صغيرة سهلة التحليل.', 'مجموعات ضخمة تتجاوز الأدوات التقليدية.', 'بيانات غير هيكلية فقط.', 'بيانات يدوية.'], correctIndex: 1, explanation: 'الإجابة: (ب) مجموعات ضخمة تتجاوز الأدوات التقليدية.' },
+          // الجزء الثاني: السؤال الثاني: ضع علامة (√) أو (X)
+          { id: 5, type: 'tf', question: 'تحليلات الأعمال تعتمد فقط على الحدس دون بيانات.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'تحليلات الأعمال تعتمد على جمع وتحليل البيانات الدقيقة لاتخاذ قرارات مستنيرة، لا على الحدس أو التخمين.' },
+          { id: 6, type: 'tf', question: 'التعلم الآلي هو فرع من الذكاء الاصطناعي يركز على التعلم من البيانات.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'التعلم الآلي يطور أنظمة تتعلم وتحسن من البيانات دون برمجة صريحة.' },
+          { id: 7, type: 'tf', question: 'خطوة تنظيف البيانات تشمل حذف القيم الناقصة.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'تنظيف البيانات يشمل تصحيح الأخطاء وحذف القيم الناقصة لضمان جودة البيانات.' },
+          { id: 8, type: 'tf', question: 'مهارات محلل الأعمال تشمل التفكير النقدي والتواصل.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'المحلل الناجح يحتاج إلى فهم البيانات التفكير النقدي، التواصل لتوضيح النتائج، وحل المشكلات.' },
+          // الجزء الثالث: أسئلة غير محلولة (تطبيقات السكشن) | السؤال الأول: اختر
+          { id: 9, type: 'mcq', question: 'أي تقنية تستخدم في التنقيب عن البيانات؟', options: ['التعلم الآلي والإحصاءات.', 'الأدوات اليدوية فقط.', 'تجاهل الأنماط.', 'البرمجة الصريحة دون بيانات.'], correctIndex: 0, explanation: 'الإجابة: (أ) التعلم الآلي والإحصاءات.' },
+          { id: 10, type: 'mcq', question: 'أي مكون أساسي في تحليلات الأعمال؟', options: ['البيانات الهيكلية وغير الهيكلية.', 'تجاهل الخبرة.', 'عدم استخدام أدوات.', 'التركيز على الحدس.'], correctIndex: 0, explanation: 'الإجابة: (أ) البيانات الهيكلية وغير الهيكلية.' },
+          // الجزء الثالث: السؤال الثاني: صح أو خطأ
+          { id: 11, type: 'tf', question: 'أدوات مثل Power BI تستخدم للتحليل المتقدم ولوحات التفاعلية.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'الإجابة: صح (√)' },
+          { id: 12, type: 'tf', question: 'التنبؤ بالمستقبل ليس من أهمية تحليلات الأعمال.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'الإجابة: خطأ (X)' },
+          { id: 13, type: 'tf', question: 'SQL هو أداة لاستخراج البيانات من قواعد البيانات.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'الإجابة: صح (√)' },
+          { id: 14, type: 'tf', question: 'تحليلات الأعمال تساعد في تحديد المخاطر قبل أن تصبح مشكلات كبيرة.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'الإجابة: صح (√)' },
+
+          // ===================== الفصل الثاني: جمع البيانات وتحليلها =====================
+          // الجزء الثاني: محلولة | السؤال الأول: اختر
+          { id: 15, type: 'mcq', question: 'ما هي إحدى خصائص البيانات الهيكلية؟', options: ['غير منظمة وتحتاج تقنيات متقدمة.', 'قابلة للبحث بسهولة باستخدام SQL.', 'حجم كبير وغير قابلة للتخزين الفعال.', 'تشمل النصوص والصور فقط.'], correctIndex: 1, explanation: 'الإجابة: (ب) قابلة للبحث بسهولة باستخدام SQL.' },
+          { id: 16, type: 'mcq', question: 'أي طريقة من طرق جمع البيانات الأولية توفر بيانات نوعية عميقة؟', options: ['الاستبيانات.', 'المقابلات.', 'الملاحظات البسيطة.', 'التجارب المعملية.'], correctIndex: 1, explanation: 'الإجابة: (ب) المقابلات.' },
+          { id: 17, type: 'mcq', question: 'ما هي إحدى مميزات جمع البيانات الثانوية؟', options: ['تكلفة عالية.', 'توفير الوقت والتكلفة المنخفضة.', 'عدم إمكانية الوصول إلى بيانات واسعة.', 'عدم دعم التحليل التاريخي.'], correctIndex: 1, explanation: 'الإجابة: (ب) توفير الوقت والتكلفة المنخفضة.' },
+          { id: 18, type: 'mcq', question: 'أي أداة تستخدم لتصور البيانات التفاعلية ولوحات المعلومات؟', options: ['Excel', 'Tableau', 'SQL', 'SPSS'], correctIndex: 1, explanation: 'الإجابة: (ب) Tableau' },
+          { id: 19, type: 'mcq', question: 'ما هي إحدى عيوب Python في تحليل البيانات؟', options: ['مكتبات محدودة.', 'تحتاج معرفة برمجية وقد تكون بطيئة.', 'غير مفتوحة المصدر.', 'لا تتعامل مع البيانات الضخمة.'], correctIndex: 1, explanation: 'الإجابة: (ب) تحتاج معرفة برمجية وقد تكون بطيئة.' },
+          // الجزء الثاني: السؤال الثاني: صح أو خطأ
+          { id: 20, type: 'tf', question: 'البيانات غير الهيكلية سهلة التنظيم في جداول مثل Excel.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'البيانات غير الهيكلية غير منظمة وتحتاج تقنيات متقدمة مثل التنقيب النصي لتحويلها، بخلاف الهيكلية التي تكون جاهزة للجداول.' },
+          { id: 21, type: 'tf', question: 'الملاحظات المشاركة تتضمن مشاركة الباحث في البيئة المدروسة.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'في الملاحظة المشاركة يشارك الباحث لفهم أعمق للسلوكيات.' },
+          { id: 22, type: 'tf', question: 'قواعد البيانات غير مناسبة لاسترجاع البيانات بسرعة.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'قواعد البيانات مصممة لتنظيم واسترجاع البيانات بكفاءة عبر أنظمة DBMS.' },
+          { id: 23, type: 'tf', question: 'Power BI يدعم التحليل في الوقت الفعلي والتكامل مع خدمات Microsoft.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'يوفر Power BI تحديثاً فورياً للبيانات ويتكامل مع Excel و Azure.' },
+          { id: 24, type: 'tf', question: 'SAS مناسبة فقط للبيانات الصغيرة وليس للكبيرة.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'SAS فعالة في التعامل مع البيانات الكبيرة والمعقدة، مع دعم للتحليل التنبؤي.' },
+          // الجزء الثالث: تطبيقات السكشن | السؤال الأول: اختر
+          { id: 25, type: 'mcq', question: 'أي نوع من البيانات يشمل قواعد البيانات العلائقية مثل MySQL؟', options: ['غير هيكلية.', 'هيكلية.', 'ثانوية فقط.', 'أولية فقط.'], correctIndex: 1, explanation: 'الإجابة: (ب) هيكلية.' },
+          { id: 26, type: 'mcq', question: 'أي مصدر من مصادر البيانات الثانوية؟', options: ['مقابلات فردية.', 'تقارير حكومية.', 'ملاحظات ميدانية.', 'استبيانات جديدة.'], correctIndex: 1, explanation: 'الإجابة: (ب) تقارير حكومية.' },
+          { id: 27, type: 'mcq', question: 'ما هي إحدى عيوب التجارب في جمع البيانات؟', options: ['توفير وقت قصير.', 'موارد كبيرة وقد لا تعكس الظروف الحقيقية.', 'عدم تحكم في المتغيرات.', 'بيانات سطحية فقط.'], correctIndex: 1, explanation: 'الإجابة: (ب) موارد كبيرة وقد لا تعكس الظروف الحقيقية.' },
+          { id: 28, type: 'mcq', question: 'ما هي إحدى مميزات SQL؟', options: ['مناسبة للبيانات غير الهيكلية.', 'كفاءة في استعلام وتحليل البيانات الهيكلية.', 'لا تدعم إدارة الأذونات.', 'غير متوافقة مع قواعد البيانات.'], correctIndex: 1, explanation: 'الإجابة: (ب) كفاءة في استعلام وتحليل البيانات الهيكلية.' },
+          { id: 29, type: 'mcq', question: 'أي أداة تستخدم مكتبات مثل Pandas لتحليل البيانات؟', options: ['Tableau', 'Power BI', 'Python', 'SPSS'], correctIndex: 2, explanation: 'الإجابة: (ج) Python' },
+          // الجزء الثالث: السؤال الثاني: صح أو خطأ
+          { id: 30, type: 'tf', question: 'الاستبيانات تستخدم لجمع بيانات كمية أو نوعية من مجموعة كبيرة.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'الإجابة: صح (√)' },
+          { id: 31, type: 'tf', question: 'SPSS محدودة في التعامل مع البيانات غير الهيكلية.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'الإجابة: صح (√)' },
+          { id: 32, type: 'tf', question: 'Tableau يدعم التحليل المتقدم مثل توقعات البيانات.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'الإجابة: صح (√)' },
+          { id: 33, type: 'tf', question: 'جمع البيانات الثانوية يتطلب موارد كبيرة مقارنة بالأولية.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'الإجابة: خطأ (X)' },
+          { id: 34, type: 'tf', question: 'Python تدعم البرمجة الكائنية التوجه ومتعددة الاستخدامات.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'الإجابة: صح (√)' },
+
+          // ===================== الفصل الثالث: أداة تحليلات الأعمال الشائعة (Excel) =====================
+          // الجزء الثاني: محلولة | السؤال الأول: اختر
+          { id: 35, type: 'mcq', question: 'ما هي دالة Excel التي تستخدم لجمع قيم خلايا محددة؟', options: ['AVERAGE', 'SUM', 'MAX', 'IF'], correctIndex: 1, explanation: 'الإجابة: (ب) SUM.' },
+          { id: 36, type: 'mcq', question: 'أي من الدوال التالية تستخدم لعدد الخلايا التي تلبي شرطاً معيناً؟', options: ['COUNT', 'COUNTA', 'COUNTIF', 'MIN'], correctIndex: 2, explanation: 'الإجابة: (ج) COUNTIF.' },
+          { id: 37, type: 'mcq', question: 'أي إضافة تستخدم لحل مشكلات البرمجة الخطية في Excel؟', options: ['Analysis ToolPak', 'Solver Add-In', 'Pivot Table', 'LOOKUP'], correctIndex: 1, explanation: 'الإجابة: (ب) Solver Add-In.' },
+          { id: 38, type: 'mcq', question: 'ما هي إحدى عيوب Excel كأداة تحليل؟', options: ['سهولة الاستخدام.', 'محدود في البيانات الكبيرة.', 'تكامل مع Microsoft.', 'وظائف متنوعة.'], correctIndex: 1, explanation: 'الإجابة: (ب) محدود في البيانات الكبيرة.' },
+          // الجزء الثاني: السؤال الثاني: صح أو خطأ
+          { id: 39, type: 'tf', question: 'دالة IF المتداخلة تستخدم للتعامل مع شرط واحد فقط.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'دالة IF المتداخلة تستخدم لشروط متعددة، كما في تصنيف الدرجات إلى ممتاز، جيد جداً، جيد.' },
+          { id: 40, type: 'tf', question: 'أداة البحث والاستبدال (Find and Replace) تستخدم فقط للبحث عن قيم دون استبدال.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'تسمح بالبحث والاستبدال بقيم أخرى.' },
+          // الجزء الثالث: تطبيقات السكشن | السؤال الأول: اختر
+          { id: 41, type: 'mcq', question: 'أي دالة تستخدم لإيجاد أكبر قيمة في نطاق خلايا؟', options: ['MIN', 'MAX', 'AVERAGE', 'COUNT'], correctIndex: 1, explanation: 'الإجابة: (ب) MAX.' },
+          { id: 42, type: 'mcq', question: 'ما هي إحدى فوائد الجداول المحورية (Pivot Tables)؟', options: ['عدم المرونة في العرض.', 'توفير الوقت في التلخيص.', 'عدم التفاعلية.', 'الحاجة إلى صيغ يدوية كثيرة.'], correctIndex: 1, explanation: 'الإجابة: (ب) توفير الوقت في التلخيص.' },
+          { id: 43, type: 'mcq', question: 'ما هي دالة COUNTA؟', options: ['عدد خلايا عددية فقط.', 'عدد خلايا غير فارغة.', 'متوسط القيم.', 'أصغر قيمة.'], correctIndex: 1, explanation: 'الإجابة: (ب) عدد خلايا غير فارغة.' },
+          // الجزء الثالث: السؤال الثاني: صح أو خطأ
+          { id: 44, type: 'tf', question: 'دالة SUM تقوم بجمع قيم خلايا تحتوي على أرقام فقط.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'الإجابة: صح (√)' },
+          { id: 45, type: 'tf', question: 'دالة IF تعتمد على سؤال منطقي ينتج True أو False.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'الإجابة: صح (√)' },
+
+          // ===================== الفصل الرابع: التنقيب في البيانات =====================
+          // الجزء الثاني: محلولة | السؤال الأول: اختر
+          { id: 46, type: 'mcq', question: 'أي من التالي يمثل هدف التنقيب في البيانات؟', options: ['إنشاء تقارير تحليلية فقط', 'اكتشاف الأنماط والعلاقات الخفية في البيانات', 'جمع البيانات من الإنترنت فقط', 'تخزين البيانات في قواعد بيانات'], correctIndex: 1, explanation: 'الإجابة: (ب) اكتشاف الأنماط والعلاقات الخفية في البيانات.' },
+          { id: 47, type: 'mcq', question: 'أي من التقنيات التالية تُستخدم في التنقيب في البيانات؟', options: ['تحليل الانحدار الخطي فقط', 'شجرة القرار والتعلم العميق', 'الجداول المحورية', 'الرسوم البيانية الوصفية'], correctIndex: 1, explanation: 'الإجابة: (ب) شجرة القرار والتعلم العميق.' },
+          { id: 48, type: 'mcq', question: 'أي مرحلة تأتي أولاً في دورة حياة التنقيب في البيانات؟', options: ['تحضير البيانات', 'فهم البيانات', 'النشر', 'فهم الأعمال'], correctIndex: 3, explanation: 'الإجابة: (د) فهم الأعمال.' },
+          { id: 49, type: 'mcq', question: 'أي من الأدوات التالية يُستخدم في التنقيب في البيانات؟', options: ['Tableau', 'Excel', 'WEKA', 'Power BI'], correctIndex: 2, explanation: 'الإجابة: (ج) WEKA.' },
+          { id: 50, type: 'mcq', question: 'أي من التطبيقات التالية لا يندرج تحت التنقيب في البيانات؟', options: ['تحسين استراتيجيات التسويق', 'الكشف عن الاحتيال المالي', 'إعداد التقارير المالية التقليدية', 'التنبؤ بمبيعات المنتجات'], correctIndex: 2, explanation: 'الإجابة: (ج) إعداد التقارير المالية التقليدية.' },
+          // الجزء الثاني: السؤال الثاني: صح أو خطأ
+          { id: 51, type: 'tf', question: 'التنقيب في البيانات يهدف إلى استخراج تقارير وصفية من البيانات فقط.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'الهدف هو اكتشاف الأنماط والعلاقات الخفية وليس مجرد التقارير الوصفية.' },
+          { id: 52, type: 'tf', question: 'التعلم العميق يعد من تقنيات التنقيب في البيانات.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'لأنه من خوارزميات التعلم الآلي المتقدمة.' },
+          { id: 53, type: 'tf', question: 'تحليل البيانات يركز بشكل أكبر على التنبؤات والاكتشافات الجديدة مقارنة بتنقيب البيانات.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'التنقيب يركز على التنبؤات والاكتشافات الجديدة، بينما تحليل البيانات يركز على الفهم والتفسير.' },
+          { id: 54, type: 'tf', question: 'جمع البيانات يمكن أن يشمل البيانات المهيكلة وغير المهيكلة.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'تشمل النصوص، الصور، الفيديوهات، وغيرها.' },
+          { id: 55, type: 'tf', question: 'دورة حياة التنقيب في البيانات وفق CRISP-DM تشمل مرحلة النشر.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'النشر هو المرحلة النهائية لتطبيق النماذج.' },
+          // الجزء الثالث: تطبيقات السكشن | السؤال الأول: اختر
+          { id: 56, type: 'mcq', question: 'أي مما يلي يمثل مثالاً على تقنية التجميع (Clustering)؟', options: ['تقسيم العملاء حسب العمر', 'تقسيم العملاء بناءً على أنماط الشراء', 'التنبؤ بالمبيعات المستقبلية', 'تحليل العلاقة بين المنتجات'], correctIndex: 1, explanation: 'الإجابة: (ب) تقسيم العملاء بناءً على أنماط الشراء.' },
+          { id: 57, type: 'mcq', question: 'أي مرحلة تأتي بعد مرحلة تحضير البيانات في دورة حياة التنقيب في البيانات؟', options: ['فهم البيانات', 'النمذجة', 'التقييم', 'جمع البيانات'], correctIndex: 1, explanation: 'الإجابة: (ب) النمذجة.' },
+          { id: 58, type: 'mcq', question: 'أي من التحديات التالية لا ترتبط بجمع البيانات؟', options: ['جودة البيانات', 'تنوع البيانات', 'تصميم الخوارزميات', 'حجم البيانات'], correctIndex: 2, explanation: 'الإجابة: (ج) تصميم الخوارزميات.' },
+          { id: 59, type: 'mcq', question: 'أي أداة من الأدوات التالية تُستخدم في جمع البيانات من الويب؟', options: ['Scrapy', 'Excel', 'Tableau', 'Power BI'], correctIndex: 0, explanation: 'الإجابة: (أ) Scrapy' },
+          { id: 60, type: 'mcq', question: 'أي من التالي يعد تطبيقاً للتنقيب في البيانات في المجال الصحي؟', options: ['إعداد الفواتير الطبية', 'تحسين التشخيص والعلاج', 'إنشاء قواعد البيانات الصحية', 'تصميم الأجهزة الطبية'], correctIndex: 1, explanation: 'الإجابة: (ب) تحسين التشخيص والعلاج.' },
+          // الجزء الثالث: السؤال الثاني: صح أو خطأ
+          { id: 61, type: 'tf', question: 'منهجية CRISP-DM تُستخدم في إدارة قواعد البيانات.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'الإجابة: خطأ (X)' },
+          { id: 62, type: 'tf', question: 'التصنيف (Classification) يُستخدم لتقسيم البيانات إلى فئات محددة.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'الإجابة: صح (√)' },
+          { id: 63, type: 'tf', question: 'جميع البيانات التي يتم جمعها للتنقيب في البيانات تكون مهيكلة فقط.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'الإجابة: خطأ (X)' },
+          { id: 64, type: 'tf', question: 'الحوسبة السحابية ساعدت في تسهيل تحليل البيانات الضخمة.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'الإجابة: صح (√)' },
+          { id: 65, type: 'tf', question: 'التنقيب في البيانات لا يمكن تطبيقه في المجال التعليمي.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'الإجابة: خطأ (X)' },
+
+          // ===================== الفصل الخامس: أدوات وتقنيات التنقيب في البيانات =====================
+          // الجزء الثاني: محلولة | السؤال الأول: اختر
+          { id: 66, type: 'mcq', question: 'أي من الأدوات التالية تُعد بيئة مفتوحة المصدر تستخدم للتنقيب في البيانات وتعلم الآلة؟', options: ['WEKA', 'Excel', 'Power BI', 'Tableau'], correctIndex: 0, explanation: 'الإجابة: (أ) WEKA.' },
+          { id: 67, type: 'mcq', question: 'ما الميزة الأساسية لـ KNIME؟', options: ['يعتمد على البرمجة فقط', 'يعتمد على التدفق (Workflow)', 'لا يدعم التكامل مع لغات البرمجة', 'لا يدعم التحليل التنبؤي'], correctIndex: 1, explanation: 'الإجابة: (ب) يعتمد على التدفق (Workflow).' },
+          { id: 68, type: 'mcq', question: 'أي من الخوارزميات التالية تُستخدم للتجميع (Clustering)؟', options: ['Decision Tree', 'Apriori', 'K-Means', 'Logistic Regression'], correctIndex: 2, explanation: 'الإجابة: (ج) K-Means.' },
+          { id: 69, type: 'mcq', question: 'ما نوع النتيجة التي يتنبأ بها الانحدار اللوجستي؟', options: ['قيم رقمية مستمرة', 'فئات متعددة', 'نتيجة ثنائية (نعم / لا)', 'بيانات غير مهيكلة'], correctIndex: 2, explanation: 'الإجابة: (ج) نتيجة ثنائية (نعم/لا).' },
+          // الجزء الثاني: السؤال الثاني: صح أو خطأ
+          { id: 70, type: 'tf', question: 'WEKA توفر واجهة رسومية للتعامل مع البيانات بدون كتابة أكواد.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'لأنها مصممة لتسهيل الاستخدام في التعليم والتجارب البحثية.' },
+          { id: 71, type: 'tf', question: 'Python غير مناسبة لتحليل البيانات الكبيرة.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'Python توفر مكتبات مثل pandas و Spark لتحليل البيانات الضخمة.' },
+          { id: 72, type: 'tf', question: 'خوارزمية Apriori تُستخدم في التصنيف.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'Apriori تُستخدم في تحليل الارتباط وليس التصنيف.' },
+          { id: 73, type: 'tf', question: 'الشبكات العصبية تعتبر من تقنيات التصنيف والتنبؤ.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'تستخدم الشبكات العصبية في التعرف على الأنماط والتصنيف.' },
+          { id: 74, type: 'tf', question: 'الانحدار اللوجستي يتعامل مع أكثر من فئة (Multi-class).', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'الانحدار اللوجستي الأساسي يتعامل مع الفئات الثنائية.' },
+          // الجزء الثالث: تطبيقات السكشن | السؤال الأول: اختر
+          { id: 75, type: 'mcq', question: 'أي أداة من الأدوات التالية تعتمد على التدفق (Workflow) في تحليل البيانات؟', options: ['WEKA', 'KNIME', 'Python', 'R'], correctIndex: 1, explanation: 'الإجابة: (ب) KNIME.' },
+          { id: 76, type: 'mcq', question: 'أي خوارزمية تُستخدم لاكتشاف العلاقات بين المنتجات في تحليل سلة التسوق؟', options: ['Decision Tree', 'Apriori', 'K-Means', 'DBSCAN'], correctIndex: 1, explanation: 'الإجابة: (ب) Apriori.' },
+          { id: 77, type: 'mcq', question: 'أي من المكتبات التالية تُستخدم في Python لتعلم الآلة؟', options: ['ggplot2', 'seaborn', 'scikit-learn', 'BeautifulSoup'], correctIndex: 2, explanation: 'الإجابة: (ج) scikit-learn.' },
+          { id: 78, type: 'mcq', question: 'ما هي التقنية التي تستخدم لاكتشاف الحالات غير الطبيعية في البيانات؟', options: ['Classification', 'Association Analysis', 'Anomaly Detection', 'Clustering'], correctIndex: 2, explanation: 'الإجابة: (ج) Anomaly Detection.' },
+          { id: 79, type: 'mcq', question: 'أي من الخوارزميات التالية يعتمد على كثافة النقاط لتحديد التجمعات؟', options: ['K-Means', 'Apriori', 'DBSCAN', 'Logistic Regression'], correctIndex: 2, explanation: 'الإجابة: (ج) DBSCAN.' },
+          // الجزء الثالث: السؤال الثاني: صح أو خطأ
+          { id: 80, type: 'tf', question: 'أداة Orange لا توفر أي تكامل مع Python.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'الإجابة: خطأ (X)' },
+          { id: 81, type: 'tf', question: 'الانحدار اللوجستي يُستخدم للتنبؤ باحتمالية وقوع حدث معين.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'الإجابة: صح (√)' },
+          { id: 82, type: 'tf', question: 'الشبكات العصبية تتطلب كميات قليلة من البيانات للتدريب.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'الإجابة: خطأ (X)' },
+          { id: 83, type: 'tf', question: 'خوارزمية K-Means تُستخدم في التصنيف.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'الإجابة: خطأ (X)' },
+
+          // ===================== الفصل السادس: خوارزميات التجميع =====================
+          // الجزء الثاني: محلولة | السؤال الأول: اختر
+          { id: 84, type: 'mcq', question: 'ما الهدف الأساسي من خوارزميات التجميع؟', options: ['تصنيف البيانات إلى فئات محددة مسبقاً', 'تقسيم البيانات إلى مجموعات متجانسة دون تصنيفات مسبقة', 'التنبؤ بالقيم المستقبلية', 'اكتشاف العلاقات بين المنتجات'], correctIndex: 1, explanation: 'الإجابة: (ب) تقسيم البيانات إلى مجموعات متجانسة دون تصنيفات مسبقة.' },
+          { id: 85, type: 'mcq', question: 'أي من الخوارزميات التالية يحتاج إلى تحديد عدد العناقيد مسبقاً؟', options: ['DBSCAN', 'Hierarchical', 'K-Means', 'Apriori'], correctIndex: 2, explanation: 'الإجابة: (ج) K-Means.' },
+          { id: 86, type: 'mcq', question: 'ما ميزة رئيسية لـ DBSCAN مقارنة بـ K-Means؟', options: ['أسرع في التنفيذ', 'يحتاج عدد العناقيد مسبقاً', 'يكتشف العناقيد غير المنتظمة والنقاط الشاذة', 'يعتمد على المتوسط الحسابي'], correctIndex: 2, explanation: 'الإجابة: (ج) يكتشف العناقيد غير المنتظمة والنقاط الشاذة.' },
+          { id: 87, type: 'mcq', question: 'ما المعلمة التي يجب ضبطها في DBSCAN لتحديد الجوار؟', options: ['MinPts فقط', 'Epsilon فقط', 'Epsilon و MinPts', 'عدد العناقيد'], correctIndex: 2, explanation: 'الإجابة: (ج) Epsilon و MinPts.' },
+          { id: 88, type: 'mcq', question: 'أي مما يلي يعد عيباً في K-Means؟', options: ['لا يتعامل مع البيانات الكبيرة', 'يحتاج إلى تحديد K مسبقاً', 'لا يمكن تطبيقه على البيانات الرقمية', 'لا يدعم أي تحديث للمراكز'], correctIndex: 1, explanation: 'الإجابة: (ب) يحتاج إلى تحديد K مسبقاً.' },
+          // الجزء الثاني: السؤال الثاني: صح أو خطأ
+          { id: 89, type: 'tf', question: 'K-Means يمكنه اكتشاف النقاط الشاذة بشكل مباشر.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'لا يتعرف على النقاط الشاذة، كل نقطة تنتمي إلى عنقود.' },
+          { id: 90, type: 'tf', question: 'DBSCAN لا يحتاج إلى تحديد عدد العناقيد مسبقاً.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'يحدد العناقيد بناءً على الكثافة والمسافة.' },
+          { id: 91, type: 'tf', question: 'تحليل العناقيد يُستخدم فقط في التصنيف المسبق للبيانات.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'يُستخدم في التعلم غير المراقب لاكتشاف الأنماط.' },
+          { id: 92, type: 'tf', question: 'K-Means يعتمد على المسافة الإقليدية غالباً لتقسيم البيانات.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'المسافة الإقليدية هي الأكثر شيوعاً.' },
+          { id: 93, type: 'tf', question: 'DBSCAN مناسب للتعامل مع البيانات التي تحتوي على ضوضاء.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'لأنه يصنف النقاط الشاذة كـ Noise.' },
+          // الجزء الثالث: تطبيقات السكشن | السؤال الأول: اختر
+          { id: 94, type: 'mcq', question: 'أي من الخوارزميات التالية يعتمد على الكثافة لتحديد العناقيد؟', options: ['K-Means', 'DBSCAN', 'Apriori', 'Decision Tree'], correctIndex: 1, explanation: 'الإجابة: (ب) DBSCAN.' },
+          { id: 95, type: 'mcq', question: 'ما العيب الرئيسي لـ K-Means؟', options: ['لا يتعامل مع البيانات الكبيرة', 'يعتمد على كثافة النقاط', 'يحتاج تحديد عدد العناقيد مسبقاً', 'لا يقسم البيانات'], correctIndex: 2, explanation: 'الإجابة: (ج) يحتاج تحديد عدد العناقيد مسبقاً.' },
+          { id: 96, type: 'mcq', question: 'أي المعلمات يجب تحديدها في خوارزمية DBSCAN؟', options: ['K', 'Epsilon و MinPts', 'عدد المجموعات', 'معدل التكرار'], correctIndex: 1, explanation: 'الإجابة: (ب) Epsilon و MinPts.' },
+          { id: 97, type: 'mcq', question: 'ما الميزة الأساسية لخوارزمية DBSCAN مقارنة بـ K-Means؟', options: ['أسرع في التنفيذ', 'لا تحتاج تحديد K مسبقاً', 'تعمل فقط على البيانات النصية', 'لا تتعامل مع الضوضاء'], correctIndex: 1, explanation: 'الإجابة: (ب) لا تحتاج تحديد K مسبقاً.' },
+          { id: 98, type: 'mcq', question: 'أي من التطبيقات التالية لا يُعد مناسباً لتحليل العناقيد؟', options: ['تقسيم العملاء إلى شرائح تسويقية', 'اكتشاف النقاط الشاذة في الشبكات', 'التنبؤ بسعر السهم غداً', 'تحليل أنماط الحضور في الجامعات'], correctIndex: 2, explanation: 'الإجابة: (ج) التنبؤ بسعر السهم غداً.' },
+          // الجزء الثالث: السؤال الثاني: صح أو خطأ
+          { id: 99, type: 'tf', question: 'خوارزمية K-Means تعتمد على اختيار مراكز مبدئية للعناقيد.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'الإجابة: صح (√)' },
+          { id: 100, type: 'tf', question: 'يمكن لـ DBSCAN تكوين عناقيد بأي شكل.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'الإجابة: صح (√)' },
+          { id: 101, type: 'tf', question: 'يجب تحديد K في كل خوارزميات التجميع.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'الإجابة: خطأ (X)' },
+          { id: 102, type: 'tf', question: 'تحليل العناقيد هو نوع من التعلم المراقب.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'الإجابة: خطأ (X)' },
+          { id: 103, type: 'tf', question: 'النقاط الشاذة لا يتم التعامل معها في خوارزمية DBSCAN.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'الإجابة: خطأ (X)' },
+
+          // ===================== الفصل السابع: التحديات والاتجاهات المستقبلية =====================
+          // الجزء الثاني: محلولة | السؤال الأول: اختر
+          { id: 104, type: 'mcq', question: 'أي من التحديات التالية يُعد من أكبر العقبات في التنقيب في البيانات؟', options: ['صغر حجم البيانات', 'تنوع البيانات الضخم', 'قلة تنوع البيانات', 'سهولة دمج البيانات'], correctIndex: 1, explanation: 'الإجابة: (ب) تنوع البيانات الضخم.' },
+          { id: 105, type: 'mcq', question: 'أي من التقنيات المستقبلية تهدف لتسريع معالجة البيانات بشكل هائل؟', options: ['الحوسبة الكمية', 'التحليل الوصفي', 'الحوسبة التقليدية', 'التخزين المحلي'], correctIndex: 0, explanation: 'الإجابة: (أ) الحوسبة الكمية.' },
+          { id: 106, type: 'mcq', question: 'ما الهدف الأساسي من التحليلات التنبؤية؟', options: ['تحليل البيانات التاريخية فقط', 'توقع الاتجاهات المستقبلية', 'تنظيف البيانات وتحضيرها', 'تقليل حجم البيانات'], correctIndex: 1, explanation: 'الإجابة: (ب) توقع الاتجاهات المستقبلية.' },
+          { id: 107, type: 'mcq', question: 'أي من التالي يُعد من القضايا الأخلاقية في التنقيب في البيانات؟', options: ['سرعة المعالجة', 'تحيز الخوارزميات', 'صعوبة الدمج', 'زيادة حجم البيانات'], correctIndex: 1, explanation: 'الإجابة: (ب) تحيز الخوارزميات.' },
+          { id: 108, type: 'mcq', question: 'أي من الاتجاهات التالية يُستخدم لتحليل الصور والفيديوهات؟', options: ['التحليلات التنبؤية', 'التعلم العميق', 'الحوسبة السحابية', 'التحليل الوصفي'], correctIndex: 1, explanation: 'الإجابة: (ب) التعلم العميق.' },
+          // الجزء الثاني: السؤال الثاني: صح أو خطأ
+          { id: 109, type: 'tf', question: 'التحدي الأكبر في التنقيب في البيانات هو نقص البيانات.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'التحدي الأكبر هو حجم البيانات الكبير وتنوعها.' },
+          { id: 110, type: 'tf', question: 'الحوسبة السحابية تساعد في تخزين ومعالجة البيانات الضخمة.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'توفر بنية تحتية مرنة للتخزين والمعالجة.' },
+          { id: 111, type: 'tf', question: 'التعلم العميق غير مفيد في تحليل البيانات غير المهيكلة.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'التعلم العميق من أهم التقنيات لمعالجة البيانات غير المهيكلة.' },
+          { id: 112, type: 'tf', question: 'التحليلات التنبؤية تهدف إلى التنبؤ بالاتجاهات المستقبلية.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'هدفها الأساسي التوقع والتنبؤ.' },
+          { id: 113, type: 'tf', question: 'أحد الاعتبارات الأخلاقية في التنقيب في البيانات هو حماية الخصوصية.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'لأنها تضمن استخدام البيانات بشكل قانوني وآمن.' },
+          // الجزء الثالث: تطبيقات السكشن | السؤال الأول: اختر
+          { id: 114, type: 'mcq', question: 'أي من الاتجاهات التالية يعتمد على الذكاء الاصطناعي لفهم السلوكيات البشرية؟', options: ['الحوسبة الكمية', 'التحليلات المعرفية', 'التحليلات الوصفية', 'الحوسبة التقليدية'], correctIndex: 1, explanation: 'الإجابة: (ب) التحليلات المعرفية.' },
+          { id: 115, type: 'mcq', question: 'أي من التحديات التالية يرتبط بصعوبة دمج البيانات من مصادر متعددة؟', options: ['خصوصية البيانات', 'تكامل البيانات', 'الأمان السيبراني', 'نقص الموارد'], correctIndex: 1, explanation: 'الإجابة: (ب) تكامل البيانات.' },
+          { id: 116, type: 'mcq', question: 'أي من الاتجاهات التالية يُعد مهماً للتنبؤ بسلوك المستهلك؟', options: ['التحليلات التنبؤية', 'التحليلات الوصفية', 'الحوسبة الكمية', 'التنقيب التقليدي'], correctIndex: 0, explanation: 'الإجابة: (أ) التحليلات التنبؤية.' },
+          { id: 117, type: 'mcq', question: 'أي من التقنيات التالية تُستخدم لزيادة كفاءة معالجة البيانات الضخمة؟', options: ['التحليلات الوصفية', 'الحوسبة السحابية', 'التحليل التقليدي', 'الجداول المحورية'], correctIndex: 1, explanation: 'الإجابة: (ب) الحوسبة السحابية.' },
+          { id: 118, type: 'mcq', question: 'أي مما يلي يمثل اعتباراً قانونياً عند استخدام البيانات؟', options: ['سهولة المعالجة', 'الامتثال للـ GDPR', 'التعلم غير المراقب', 'التكامل التكنولوجي'], correctIndex: 1, explanation: 'الإجابة: (ب) الامتثال للـ GDPR.' },
+          // الجزء الثالث: السؤال الثاني: صح أو خطأ
+          { id: 119, type: 'tf', question: 'الذكاء الاصطناعي هو التوجه الأساسي لتحسين تقنيات التنقيب في البيانات.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'الإجابة: صح (√)' },
+          { id: 120, type: 'tf', question: 'لا تمثل قضايا الخصوصية أي تحدٍ في التنقيب في البيانات.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'الإجابة: خطأ (X)' },
+          { id: 121, type: 'tf', question: 'التحليلات التنبؤية تعتمد على البيانات التاريخية للتوقعات المستقبلية.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 0, explanation: 'الإجابة: صح (√)' },
+          { id: 122, type: 'tf', question: 'الحوسبة الكمية يمكنها استبدال جميع أنظمة الحوسبة التقليدية اليوم.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'الإجابة: خطأ (X)' },
+          { id: 123, type: 'tf', question: 'التحليلات المعرفية تُستخدم فقط في التطبيقات الطبية.', options: ['صواب ✓', 'خطأ ✗'], correctIndex: 1, explanation: 'الإجابة: خطأ (X)' }
+        ]
+      }
 
     };
 
@@ -3065,6 +4211,172 @@
       }
       document.getElementById('name-modal').classList.remove('hidden');
       setTimeout(() => nameInput.focus(), 100);
+    };
+
+    // فتح وإغلاق قاموس المصطلحات الإنجليزية
+    window.openGlossaryModal = function() {
+      document.getElementById('glossary-modal').classList.remove('hidden');
+    };
+    window.closeGlossaryModal = function() {
+      document.getElementById('glossary-modal').classList.add('hidden');
+    };
+
+    // بيانات بوصلة الأسئلة (54 اختياري + 55 صح وخطأ)
+    const compassMcq = [
+      ["1. من بين الفوائد التالية أيها تمثل أهمية مباشرة لتحليلات الأعمال؟", "تحسين القرارات وتقليل المخاطر"],
+      ["2. في أي مرحلة من مراحل تحليلات الأعمال يتم التخلص من الأخطاء والتكرار في البيانات؟", "تنقية البيانات"],
+      ["3. أي من الأدوات التالية تستخدم لتصور البيانات في تحليلات الأعمال؟", "Tableau"],
+      ["4. الهدف الأساسي من تحليلات الأعمال هو:", "تقديم رؤى ذات قيمة تساعد في اتخاذ القرارات"],
+      ["5. أي من المفاهيم التالية تشير إلى عملية اكتشاف الأنماط والعلاقات داخل كميات كبيرة من البيانات؟", "التنقيب في البيانات"],
+      ["6. عند جمع البيانات من استطلاع رأي عبر الإنترنت، تعتبر:", "بيانات أولية"],
+      ["7. أي من الأدوات التالية تستخدم لإجراء عمليات تحليل What-If على البيانات؟", "Excel"],
+      ["8. أي من التالي يعد طريقة لجمع البيانات الأولية؟", "الاستبيانات"],
+      ["9. ما الهدف الأساسي من استخدام الجداول المحورية (Pivot Table) في Excel؟", "تلخيص وتحليل البيانات وعرضها بطرق متعددة"],
+      ["10. ما الفرق الأساسي بين قاعدة البيانات التقليدية ومستودع البيانات؟", "قاعدة البيانات تحديثها لحظي ومستودع البيانات تحديثه دوري"],
+      ["11. ما هو البرنامج المشهور لتحليل البيانات؟", "Excel"],
+      ["12. قاعدة بيانات SQL تصنف على أنها:", "بيانات هيكلية"],
+      ["13. ما وظيفة التنسيق الشرطي (Conditional Formatting) في برنامج Excel؟", "تلوين الخلايا حسب شروط"],
+      ["14. هي قاعدة البيانات التي تحتوي على بيانات غير منسقة بسهولة:", "قواعد البيانات غير الهيكلية"],
+      ["15. من أدوات التحقق من صحة البيانات في Excel:", "Data Validation"],
+      ["16. ماذا نقصد بـ Anomaly Detection في التنقيب عن البيانات؟", "اكتشاف القيم أو الحالات الشاذة"],
+      ["17. أي من الأدوات التالية ليست من أدوات التنقيب عن البيانات؟", "Photoshop"],
+      ["18. آخر مرحلة في عملية CRISP-DM هي:", "النشر والاستخدام الفعلي للنظام"],
+      ["19. في أي مرحلة من مراحل CRISP-DM يتم دراسة وفحص طبيعة وتركيبة البيانات المتاحة؟", "فهم البيانات"],
+      ["20. عملية Clustering تعني:", "تجميع البيانات في مجموعات متشابهة"],
+      ["21. ما هي إحدى العناصر الأساسية لتحليلات الأعمال؟", "جمع البيانات من مصادر متنوعة"],
+      ["22. ما أهمية تحليلات الأعمال في تعزيز رضا العملاء؟", "فهم احتياجاتهم وتحسين المنتجات"],
+      ["23. أي أداة تستخدم لتصور البيانات الاحترافي؟", "Tableau"],
+      ["24. ما هو تعريف البيانات الضخمة؟", "مجموعات ضخمة تتجاوز الأدوات التقليدية"],
+      ["25. ما هي إحدى خصائص البيانات الهيكلية؟", "قابلة للبحث بسهولة باستخدام SQL"],
+      ["26. أي طريقة من طرق جمع البيانات الأولية توفر بيانات نوعية عميقة؟", "المقابلات"],
+      ["27. ما هي إحدى مميزات جمع البيانات الثانوية؟", "توفير الوقت والتكلفة المنخفضة"],
+      ["28. أي أداة تستخدم لتصور البيانات التفاعلية ولوحات المعلومات؟", "Tableau"],
+      ["29. ما هي إحدى عيوب Python في تحليل البيانات؟", "تحتاج معرفة برمجية وقد تكون بطيئة"],
+      ["30. ما هي دالة Excel التي تستخدم لجمع قيم خلايا محددة؟", "SUM"],
+      ["31. أي من الدوال التالية تستخدم لعد الخلايا التي تلبي شرطاً معيناً؟", "COUNTIF"],
+      ["32. ما هي الخطوة الأولى في إنشاء جدول محوري Pivot Table؟", "اختيار نطاق البيانات وإدراج Pivot Table"],
+      ["33. أي إضافة تستخدم لحل مشكلات البرمجة الخطية في Excel؟", "Solver Add-In"],
+      ["34. ما هي إحدى عيوب Excel كأداة تحليل؟", "محدود في البيانات الكبيرة"],
+      ["35. أي من التالي يمثل هدف التنقيب في البيانات؟", "اكتشاف الأنماط والعلاقات الخفية في البيانات"],
+      ["36. أي من التقنيات التالية تستخدم في التنقيب في البيانات؟", "شجرة القرار والتعلم العميق"],
+      ["37. أي مرحلة تأتي أولاً في دورة حياة التنقيب في البيانات؟", "فهم الأعمال"],
+      ["38. أي من الأدوات التالية يُستخدم في التنقيب في البيانات؟", "WEKA"],
+      ["39. أي من التطبيقات التالية لا يندرج تحت التنقيب في البيانات؟", "إعداد التقارير المالية التقليدية"],
+      ["40. أي من الأدوات التالية تعد بيئة مفتوحة المصدر تستخدم للتنقيب في البيانات وتعلم الآلة؟", "WEKA / KNIME / Orange (بيئات مفتوحة المصدر)"],
+      ["41. ما الميزة الأساسية لـ KNIME؟", "يعتمد على التدفق (Workflow)"],
+      ["42. أي من الخوارزميات التالية تستخدم للتجميع (Clustering)؟", "K-Means"],
+      ["43. ما نوع النتيجة التي يتنبأ بها الانحدار اللوجستي؟", "نتيجة ثنائية (نعم، لا)"],
+      ["44. أي أداة من الأدوات التالية تدعم مكتبة ggplot2 لتصور البيانات؟", "R"],
+      ["45. ما الهدف الأساسي من خوارزميات التجميع؟", "تقسيم البيانات إلى مجموعات متجانسة دون تصنيفات مسبقة"],
+      ["46. أي من الخوارزميات التالية يحتاج إلى تحديد عدد العناقيد مسبقاً؟", "K-Means"],
+      ["47. ما ميزة رئيسية لـ DBSCAN مقارنة بـ K-Means؟", "يكتشف العناقيد غير المنتظمة والنقاط الشاذة"],
+      ["48. ما المعلمة التي يجب ضبطها في DBSCAN لتحديد الجوار؟", "Epsilon و MinPts"],
+      ["49. أي مما يلي يعد عيباً في K-Means؟", "يحتاج إلى تحديد K مسبقاً"],
+      ["50. أي من التحديات التالية يُعد من أكبر العقبات في التنقيب في البيانات؟", "تنوع البيانات الضخمة"],
+      ["51. أي من التقنيات المستقبلية تهدف لتسريع معالجة البيانات بشكل هائل؟", "الحوسبة الكمية"],
+      ["52. ما الهدف الأساسي من التحليلات التنبؤية؟", "توقع الاتجاهات المستقبلية"],
+      ["53. أي من التالي يعد من القضايا الأخلاقية في التنقيب في البيانات؟", "تحيز الخوارزميات"],
+      ["54. أي من الاتجاهات التالية يُستخدم لتحليل الصور والفيديوهات؟", "التعلم العميق"]
+    ];
+
+    const compassTf = [
+      ["1. محلل الأعمال الناجح يحتاج إلى مهارات تحليلية وتقنية وتواصل فعال", true],
+      ["2. من خطوات تحليلات الأعمال تقديم التوصيات بناءً على النتائج المستخلصة", true],
+      ["3. الهدف من تحليل البيانات هو جمع أكبر قدر ممكن من البيانات بغض النظر عن جودتها", false],
+      ["4. من أدوات تحليلات الأعمال الشائعة Excel و Power BI و Python", true],
+      ["5. تحليلات الأعمال تعتمد فقط على البيانات الكمية دون استخدام البيانات النوعية", false],
+      ["6. تعتبر أجهزة الاستشعار جزءاً رئيسياً في أنظمة إنترنت الأشياء (IoT)", true],
+      ["7. Pivot Table تستخدم لجمع التفاصيل في جدول واحد وتحليلها", true],
+      ["8. مستودع البيانات (Data Warehouse) يستخدم غالباً في التخزين اللحظي للبيانات فقط", false],
+      ["9. دالة MIN تعطي أعلى رقم في النطاق", false],
+      ["10. Power BI يسمح بإنشاء مخططات تفاعلية تعتمد على البيانات المرتبطة من عدة مصادر", true],
+      ["11. يعتمد جمع البيانات الثانوية على التجارب العملية فقط", false],
+      ["12. يعتبر SPSS من أشهر البرامج للتحليل الإحصائي في الدراسات العملية", true],
+      ["13. الملاحظة البسيطة تتطلب خطة وضبط علمي", false],
+      ["14. يمكن في Excel الاستفادة من ميزة Find and Replace للبحث وتعديل البيانات بسرعة", true],
+      ["15. الملاحظة المباشرة طريقة جمع بيانات أولية", true],
+      ["16. تعتبر مرحلة فهم الأعمال (Business Understanding) أول مراحل CRISP-DM", true],
+      ["17. Association Rules تهدف لاكتشاف العلاقات بين البيانات", true],
+      ["18. عملية التنقيب عن البيانات تتضمن استخراج المعرفة والأنماط والعلاقات الخفية من البيانات", true],
+      ["19. التصنيف Classification يعني تقسيم البيانات إلى مجموعات تعتمد على التشابه", false],
+      ["20. في مرحلة تجهيز البيانات يتم حذف وتنظيف وتوحيد البيانات حتى تصبح صالحة للاستخدام في النمذجة", true],
+      ["21. تحليلات الأعمال تعتمد فقط على الحدس دون بيانات", false],
+      ["22. التعلم الآلي هو فرع من الذكاء الاصطناعي يركز على التعلم من البيانات", true],
+      ["23. في تاريخ التطور الحقبة الثالثة تعتمد على الأدوات اليدوية فقط", false],
+      ["24. خطوة تنظيف البيانات تشمل حذف القيم الناقصة", true],
+      ["25. مهارات محلل الأعمال تشمل التفكير النقدي والتواصل", true],
+      ["26. البيانات غير الهيكلية سهلة التنظيم في جداول مثل Excel", false],
+      ["27. الملاحظات المشاركة تتضمن مشاركة الباحث في البيئة المدروسة", true],
+      ["28. قواعد البيانات غير مناسبة لاسترجاع البيانات بسرعة", false],
+      ["29. Power BI يدعم التحليل في الوقت الفعلي والتكامل مع خدمات Microsoft", true],
+      ["30. SAS مناسبة فقط للبيانات الصغيرة وليس للكبيرة", false],
+      ["31. دالة IF المتداخلة تستخدم للتعامل مع شرط واحد فقط", false],
+      ["32. يمكن تحديث جدول محوري (Pivot Table) بالنقر بزر الماوس الأيمن واختيار Refresh", true],
+      ["33. دالة LOOKUP لا تحتاج إلى ترتيب تصاعدي للقيم الرياضية", false],
+      ["34. ToolPak تستخدم للتحليل الإحصائي مثل الوصفي والانحدار", true],
+      ["35. أداة البحث والاستبدال Find and Replace تستخدم فقط للبحث عن قيم دون استبدال", false],
+      ["36. التنقيب في البيانات يهدف إلى استخراج تقارير وصفية من البيانات فقط", false],
+      ["37. التعلم العميق يعد من تقنيات التنقيب في البيانات", true],
+      ["38. تحليل البيانات يركز بشكل أكبر على التنبؤات والاكتشافات الجديدة مقارنة بتنقيب البيانات", false],
+      ["39. جمع البيانات يمكن أن يشمل البيانات المهيكلة وغير المهيكلة", true],
+      ["40. دورة حياة التنقيب في البيانات وفق CRISP-DM تشمل مرحلة النشر", true],
+      ["41. WEKA توفر واجهة رسومية للتعامل مع البيانات بدون كتابة أكواد", true],
+      ["42. Python غير مناسبة لتحليل البيانات الكبيرة", false],
+      ["43. خوارزمية Apriori تُستخدم في التصنيف", false],
+      ["44. الشبكات العصبية تعتبر من تقنيات التصنيف والتنبؤ", true],
+      ["45. الانحدار اللوجستي يتعامل مع أكثر من فئة Multi-class", false],
+      ["46. K-Means يمكنه اكتشاف النقاط الشاذة بشكل مباشر", false],
+      ["47. DBSCAN لا يحتاج إلى تحديد عدد العناقيد مسبقاً", true],
+      ["48. تحليل العناقيد يستخدم فقط في التصنيف المسبق للبيانات", false],
+      ["49. K-Means يعتمد على المسافة الإقليدية غالباً لتقسيم البيانات", true],
+      ["50. DBSCAN مناسب للتعامل مع البيانات التي تحتوي على ضوضاء", true],
+      ["51. التحدي الأكبر في التنقيب في البيانات هو نقص البيانات", false],
+      ["52. الحوسبة السحابية تساعد في تخزين ومعالجة البيانات الضخمة", true],
+      ["53. التعلم العميق غير مفيد في تحليل البيانات غير المهيكلة", false],
+      ["54. التحليلات التنبؤية تهدف إلى التنبؤ بالاتجاهات المستقبلية", true],
+      ["55. أحد الاعتبارات الأخلاقية في التنقيب في البيانات هو حماية الخصوصية", true]
+    ];
+
+    function renderCompassContent() {
+      const mcqEl = document.getElementById('compass-mcq-list');
+      const tfEl = document.getElementById('compass-tf-list');
+      if (mcqEl.innerHTML.trim() === '') {
+        mcqEl.innerHTML = compassMcq.map(([q, a]) => `
+          <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span class="text-slate-100 font-bold leading-relaxed">${q}</span>
+            <span class="px-3 py-1 rounded-xl bg-brand-emerald/15 text-brand-emerald border border-brand-emerald/40 font-extrabold text-xs shrink-0">${a}</span>
+          </div>
+        `).join('');
+      }
+      if (tfEl.innerHTML.trim() === '') {
+        tfEl.innerHTML = compassTf.map(([q, ans]) => `
+          <div class="bg-slatebg-900/90 border border-slatebg-700 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+            <span class="text-slate-100 font-bold leading-relaxed">${q}</span>
+            <span class="px-3.5 py-1 rounded-xl font-black text-xs shrink-0 border ${ans ? 'bg-brand-emerald/15 text-brand-emerald border-brand-emerald/40' : 'bg-rose-500/15 text-rose-400 border-rose-500/40'}">
+              ${ans ? '✔ صح' : '✖ خطأ'}
+            </span>
+          </div>
+        `).join('');
+      }
+    }
+
+    window.openCompassModal = function() {
+      renderCompassContent();
+      document.getElementById('compass-modal').classList.remove('hidden');
+    };
+    window.closeCompassModal = function() {
+      document.getElementById('compass-modal').classList.add('hidden');
+    };
+    window.switchCompassTab = function(tab) {
+      const isMcq = tab === 'mcq';
+      document.getElementById('compass-mcq-list').classList.toggle('hidden', !isMcq);
+      document.getElementById('compass-tf-list').classList.toggle('hidden', isMcq);
+      document.getElementById('tab-mcq-btn').className = isMcq
+        ? 'px-4 py-2 rounded-xl bg-amber-400 text-slatebg-950 font-black text-xs sm:text-sm transition'
+        : 'px-4 py-2 rounded-xl bg-slatebg-800 text-slate-300 border border-slatebg-700 hover:text-white font-bold text-xs sm:text-sm transition';
+      document.getElementById('tab-tf-btn').className = !isMcq
+        ? 'px-4 py-2 rounded-xl bg-amber-400 text-slatebg-950 font-black text-xs sm:text-sm transition'
+        : 'px-4 py-2 rounded-xl bg-slatebg-800 text-slate-300 border border-slatebg-700 hover:text-white font-bold text-xs sm:text-sm transition';
     };
 
     // ==========================================
@@ -3172,6 +4484,8 @@
 
           displayStudentName.textContent = studentName;
           quizChapterPill.textContent = chapter.shortTitle;
+          document.getElementById('total-q-top').textContent = chapter.questions.length;
+          document.getElementById('total-q-badge').textContent = chapter.questions.length;
           unansweredWarning.classList.add('hidden');
 
           showScreen('quiz');
@@ -3223,10 +4537,10 @@
           questionTextEl.textContent = q.question;
 
           if (q.type === 'mcq') {
-            questionSectionBadge.textContent = 'أولاً: الاختيار من متعدد (10 أسئلة)';
+            questionSectionBadge.textContent = 'أولاً: الاختيار من متعدد';
             questionSectionBadge.className = 'px-3.5 py-1 rounded-full text-xs font-extrabold bg-brand-cyan/15 text-brand-cyan border border-brand-cyan/30';
           } else {
-            questionSectionBadge.textContent = 'ثانياً: الصواب والخطأ (10 أسئلة)';
+            questionSectionBadge.textContent = 'ثانياً: الصواب والخطأ';
             questionSectionBadge.className = 'px-3.5 py-1 rounded-full text-xs font-extrabold bg-purple-500/15 text-purple-300 border border-purple-400/30';
           }
 
@@ -3349,13 +4663,13 @@
 
           let gradeText = '';
           let badgeIcon = '🎉';
-          if (score >= 18) {
+          if (percentage >= 90) {
             gradeText = 'ممتاز مع مرتبة الشرف';
             badgeIcon = '🏆';
-          } else if (score >= 15) {
+          } else if (percentage >= 75) {
             gradeText = 'جيد جداً';
             badgeIcon = '🌟';
-          } else if (score >= 12) {
+          } else if (percentage >= 60) {
             gradeText = 'جيد';
             badgeIcon = '👍';
           } else {
@@ -3367,6 +4681,7 @@
           document.getElementById('result-chapter-badge').textContent = chapter.fullTitle;
           document.getElementById('result-student-greeting').textContent = `الطالب / الطالبة: ${studentName}`;
           document.getElementById('final-score').textContent = score;
+          document.getElementById('final-total').textContent = total;
           document.getElementById('final-percentage').textContent = `${percentage}%`;
           document.getElementById('final-grade').textContent = gradeText;
 
@@ -3375,7 +4690,7 @@
           const certificateSection = document.getElementById('certificate-section');
           const noCertificateSection = document.getElementById('no-certificate-section');
 
-          if (score >= 18) {
+          if (percentage >= 90) {
             certificateSection.classList.remove('hidden');
             noCertificateSection.classList.add('hidden');
             drawCertificateCanvas(studentName, chapter.fullTitle, score, total);
@@ -3760,5 +5075,108 @@
       }
     });
   </script>
+  <!-- ============================================================ -->
+  <!-- نافذة قاموس المصطلحات والاختصارات الإنجليزية                 -->
+  <!-- ============================================================ -->
+  <div id="glossary-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slatebg-800 border-2 border-brand-cyan/50 rounded-3xl max-w-5xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <!-- رأس النافذة -->
+      <div class="px-6 py-4 bg-slatebg-900 border-b border-slatebg-700 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">📚</span>
+          <div>
+            <h3 class="text-base sm:text-xl font-black text-white">
+              قاموس المصطلحات والاختصارات الإنجليزية (المنهج بالكامل)
+            </h3>
+            <p class="text-xs text-slate-400">مرتب حسب الفصول السبعة مع الاختصارات والمعنى الدقيق بالعربية</p>
+          </div>
+        </div>
+        <button onclick="closeGlossaryModal()" type="button" class="w-9 h-9 rounded-xl bg-slatebg-800 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 flex items-center justify-center font-bold transition shrink-0">
+          ✕
+        </button>
+      </div>
+
+      <!-- الجدول القابل للتمرير -->
+      <div class="p-4 sm:p-6 overflow-y-auto">
+        <div class="overflow-x-auto rounded-2xl border border-slatebg-700">
+          <table class="w-full text-right text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr class="bg-slatebg-900 text-brand-cyan border-b border-slatebg-700">
+                <th class="p-3 font-black">الاختصار</th>
+                <th class="p-3 font-black">المصطلح بالإنجليزية (Full Term)</th>
+                <th class="p-3 font-black">المعنى بالعربية والشرح المختصر</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slatebg-700/70 text-slate-200">
+              <!-- الفصل الأول -->
+              <tr class="bg-brand-indigo/10"><td colspan="3" class="p-2.5 font-black text-indigo-300">الفصل الأول: أساسيات تحليلات الأعمال</td></tr>
+              <tr class="hover:bg-slatebg-700/40"><td class="p-3 font-mono text-amber-300 font-bold" dir="ltr">BA</td><td class="p-3 font-mono" dir="ltr">Business Analytics</td><td class="p-3">تحليلات الأعمال: عملية جمع البيانات وتحليلها لدعم القرارات.</td></tr>
+              <tr class="hover:bg-slatebg-700/40"><td class="p-3 font-mono text-amber-300 font-bold" dir="ltr">ERP</td><td class="p-3 font-mono" dir="ltr">Enterprise Resource Planning</td><td class="p-3">تخطيط موارد المؤسسات (مصدر بيانات داخلي).</td></tr>
+              <tr class="hover:bg-slatebg-700/40"><td class="p-3 font-mono text-amber-300 font-bold" dir="ltr">CRM</td><td class="p-3 font-mono" dir="ltr">Customer Relationship Management</td><td class="p-3">إدارة علاقات العملاء (مصدر بيانات داخلي).</td></tr>
+              <tr class="hover:bg-slatebg-700/40"><td class="p-3 font-mono text-amber-300 font-bold" dir="ltr">AI</td><td class="p-3 font-mono" dir="ltr">Artificial Intelligence</td><td class="p-3">الذكاء الاصطناعي.</td></tr>
+              <tr class="hover:bg-slatebg-700/40"><td class="p-3 font-mono text-amber-300 font-bold" dir="ltr">ML</td><td class="p-3 font-mono" dir="ltr">Machine Learning</td><td class="p-3">التعلم الآلي (فرع من الذكاء الاصطناعي).</td></tr>
+              <tr class="hover:bg-slatebg-700/40"><td class="p-3 font-mono text-slate-500">—</td><td class="p-3 font-mono" dir="ltr">Big Data</td><td class="p-3">البيانات الضخمة والمعقدة.</td></tr>
+              <tr class="hover:bg-slatebg-700/40"><td class="p-3 font-mono text-slate-500">—</td><td class="p-3 font-mono" dir="ltr">Data Cleaning</td><td class="p-3">تنقية وتنظيف البيانات من الأخطاء والتكرار.</td></tr>
+              <tr class="hover:bg-slatebg-700/40"><td class="p-3 font-mono text-slate-500">—</td><td class="p-3 font-mono" dir="ltr">Data Visualization</td><td class="p-3">عرض وتصور البيانات بالرسوم والمخططات.</td></tr>
+
+              <!-- الفصل الثاني -->
+              <tr class="bg-brand-emerald/10"><td colspan="3" class="p-2.5 font-black text-emerald-300">الفصل الثاني: جمع البيانات وتحليلها</td></tr>
+              <tr class="hover:bg-slatebg-700/40"><td class="p-3 font-mono text-amber-300 font-bold" dir="ltr">SQL</td><td class="p-3 font-mono" dir="ltr">Structured Query Language</td><td class="p-3">لغة الاستعلام الهيكلية لإدارة قواعد البيانات (SELECT, UPDATE).</td></tr>
+              <tr class="hover:bg-slatebg-700/40"><td class="p-3 font-mono text-amber-300 font-bold" dir="ltr">IoT</td><td class="p-3 font-mono" dir="ltr">Internet of Things</td><td class="p-3">إنترنت الأشياء (أجهزة ومستشعرات متصلة بالإنترنت).</td></tr>
+              <tr class="hover:bg-slatebg-700/40"><td class="p-3 font-mono text-amber-300 font-bold" dir="ltr">DW</td><td class="p-3 font-mono" dir="ltr">Data Warehouse</td><td class="p-3">مستودع البيانات (تخزين تاريخي للتحليل الاستراتيجي).</td></tr>
+              <tr class="hover:bg-slatebg-700/40"><td class="p-3 font-mono text-slate-500">—</td><td class="p-3 font-mono" dir="ltr">Structured Data</td><td class="p-3">البيانات الهيكلية المنظمة في صفوف وأعمدة.</td></tr>
+              <tr class="hover:bg-slatebg-700/40"><td class="p-3 font-mono text-slate-500">—</td><td class="p-3 font-mono" dir="ltr">Unstructured Data</td><td class="p-3">البيانات غير الهيكلية (صور، فيديو، نصوص حرة).</td></tr>
+              <tr class="hover:bg-slatebg-700/40"><td class="p-3 font-mono text-slate-500">—</td><td class="p-3 font-mono" dir="ltr">Text Mining</td><td class="p-3">التنقيب النصي (تحويل النصوص لبيانات هيكلية).</td></tr>
+              <tr class="hover:bg-slatebg-700/40"><td class="p-3 font-mono text-slate-500">—</td><td class="p-3 font-mono" dir="ltr">Computer Vision</td><td class="p-3">الرؤية الحاسوبية (تحليل الصور والفيديو).</td></tr>
+
+              <!-- الفصل الثالث -->
+              <tr class="bg-brand-amber/10"><td colspan="3" class="p-2.5 font-black text-amber-300">الفصل الثالث: أداة تحليلات الأعمال (Excel)</td></tr>
+              <tr class="hover:bg-slatebg-700/40"><td class="p-3 font-mono text-slate-500">—</td><td class="p-3 font-mono" dir="ltr">Pivot Tables</td><td class="p-3">الجداول المحورية (تلخيص البيانات بالسحب والإفلات).</td></tr>
+              <tr class="hover:bg-slatebg-700/40"><td class="p-3 font-mono text-slate-500">—</td><td class="p-3 font-mono" dir="ltr">What-If Analysis</td><td class="p-3">تحليل السيناريوهات والتنبؤ في إكسيل.</td></tr>
+              <tr class="hover:bg-slatebg-700/40"><td class="p-3 font-mono text-slate-500">—</td><td class="p-3 font-mono" dir="ltr">Solver</td><td class="p-3">أداة الحل والتحسين الرياضي للمشكلات المعقدة.</td></tr>
+              <tr class="hover:bg-slatebg-700/40"><td class="p-3 font-mono text-slate-500">—</td><td class="p-3 font-mono" dir="ltr">Conditional Formatting</td><td class="p-3">التنسيق الشرطي (تلوين الخلايا حسب قيمتها).</td></tr>
+
+              <!-- الفصل الرابع والخامس -->
+              <tr class="bg-brand-cyan/10"><td colspan="3" class="p-2.5 font-black text-brand-cyan">الفصل الرابع والخامس: التنقيب في البيانات وأدواته</td></tr>
+              <tr class="hover:bg-slatebg-700/40"><td class="p-3 font-mono text-amber-300 font-bold" dir="ltr">DM</td><td class="p-3 font-mono" dir="ltr">Data Mining</td><td class="p-3">التنقيب في البيانات (استخراج أنماط مخفية).</td></tr>
+              <tr class="hover:bg-slatebg-700/40"><td class="p-3 font-mono text-amber-300 font-bold" dir="ltr">CRISP-DM</td><td class="p-3 font-mono" dir="ltr">Cross-Industry Standard Process for Data Mining</td><td class="p-3">المنهجية القياسية لمشاريع التنقيب (6 مراحل).</td></tr>
+              <tr class="hover:bg-slatebg-700/40"><td class="p-3 font-mono text-amber-300 font-bold" dir="ltr">GUI</td><td class="p-3 font-mono" dir="ltr">Graphical User Interface</td><td class="p-3">واجهة المستخدم الرسومية (بدون كود مثل WEKA).</td></tr>
+              <tr class="hover:bg-slatebg-700/40"><td class="p-3 font-mono text-amber-300 font-bold" dir="ltr">CSV</td><td class="p-3 font-mono" dir="ltr">Comma-Separated Values</td><td class="p-3">صيغة ملفات قيم مفصولة بفواصل.</td></tr>
+              <tr class="hover:bg-slatebg-700/40"><td class="p-3 font-mono text-slate-500">—</td><td class="p-3 font-mono" dir="ltr">Classification</td><td class="p-3">التصنيف (توزيع البيانات في فئات محددة مسبقاً).</td></tr>
+              <tr class="hover:bg-slatebg-700/40"><td class="p-3 font-mono text-slate-500">—</td><td class="p-3 font-mono" dir="ltr">Association Rules</td><td class="p-3">قواعد الارتباط (المنتجات التي تُباع معاً: Apriori, Eclat).</td></tr>
+              <tr class="hover:bg-slatebg-700/40"><td class="p-3 font-mono text-slate-500">—</td><td class="p-3 font-mono" dir="ltr">Anomaly Detection</td><td class="p-3">الكشف عن الشذوذ والقيم الغريبة والاحتيال.</td></tr>
+              <tr class="hover:bg-slatebg-700/40"><td class="p-3 font-mono text-slate-500">—</td><td class="p-3 font-mono" dir="ltr">Logistic Regression</td><td class="p-3">الانحدار اللوجستي (تنبؤ بنتيجة ثنائية فقط: نعم/لا).</td></tr>
+              <tr class="hover:bg-slatebg-700/40"><td class="p-3 font-mono text-slate-500">—</td><td class="p-3 font-mono" dir="ltr">Autoencoders</td><td class="p-3">الشبكات العصبية غير المتماثلة (لكشف الشذوذ).</td></tr>
+
+              <!-- الفصل السادس -->
+              <tr class="bg-teal-500/10"><td colspan="3" class="p-2.5 font-black text-teal-300">الفصل السادس: خوارزميات التجميع (Clustering)</td></tr>
+              <tr class="hover:bg-slatebg-700/40"><td class="p-3 font-mono text-amber-300 font-bold" dir="ltr">DBSCAN</td><td class="p-3 font-mono" dir="ltr">Density-Based Spatial Clustering of Applications with Noise</td><td class="p-3">التجميع القائم على الكثافة الفضائية مع عزل الضوضاء.</td></tr>
+              <tr class="hover:bg-slatebg-700/40"><td class="p-3 font-mono text-amber-300 font-bold" dir="ltr">Eps</td><td class="p-3 font-mono" dir="ltr">Epsilon (Distance Radius)</td><td class="p-3">نصف قطر الجوار المسموح به حول كل نقطة في DBSCAN.</td></tr>
+              <tr class="hover:bg-slatebg-700/40"><td class="p-3 font-mono text-amber-300 font-bold" dir="ltr">MinPts</td><td class="p-3 font-mono" dir="ltr">Minimum Points</td><td class="p-3">الحد الأدنى للنقاط داخل Eps لتصبح النقطة مركزية.</td></tr>
+              <tr class="hover:bg-slatebg-700/40"><td class="p-3 font-mono text-slate-500">—</td><td class="p-3 font-mono" dir="ltr">Centroid</td><td class="p-3">مركز العنقود (المتوسط الحسابي لنقاط العنقود في K-Means).</td></tr>
+              <tr class="hover:bg-slatebg-700/40"><td class="p-3 font-mono text-slate-500">—</td><td class="p-3 font-mono" dir="ltr">Core / Border / Noise Point</td><td class="p-3">النقطة المركزية / النقطة الحدودية / نقطة الضوضاء (الشذوذ).</td></tr>
+
+              <!-- الفصل السابع -->
+              <tr class="bg-rose-500/10"><td colspan="3" class="p-2.5 font-black text-rose-300">الفصل السابع: التحديات والأخلاقيات والمستقبل</td></tr>
+              <tr class="hover:bg-slatebg-700/40"><td class="p-3 font-mono text-amber-300 font-bold" dir="ltr">DNN</td><td class="p-3 font-mono" dir="ltr">Deep Neural Networks</td><td class="p-3">الشبكات العصبية العميقة (تعمل كصندوق أسود Black Box).</td></tr>
+              <tr class="hover:bg-slatebg-700/40"><td class="p-3 font-mono text-amber-300 font-bold" dir="ltr">SVM</td><td class="p-3 font-mono" dir="ltr">Support Vector Machines</td><td class="p-3">نماذج دعم المتجهات.</td></tr>
+              <tr class="hover:bg-slatebg-700/40"><td class="p-3 font-mono text-amber-300 font-bold" dir="ltr">XAI</td><td class="p-3 font-mono" dir="ltr">Explainable Artificial Intelligence</td><td class="p-3">الذكاء الاصطناعي القابل للشرح (حل مشكلة الصندوق الأسود).</td></tr>
+              <tr class="hover:bg-slatebg-700/40"><td class="p-3 font-mono text-amber-300 font-bold" dir="ltr">NLP</td><td class="p-3 font-mono" dir="ltr">Natural Language Processing</td><td class="p-3">معالجة اللغات الطبيعية.</td></tr>
+              <tr class="hover:bg-slatebg-700/40"><td class="p-3 font-mono text-amber-300 font-bold" dir="ltr">GPUs</td><td class="p-3 font-mono" dir="ltr">Graphics Processing Units</td><td class="p-3">وحدات معالجة الرسوميات (لتسريع التحليل والتعلم العميق).</td></tr>
+              <tr class="hover:bg-slatebg-700/40"><td class="p-3 font-mono text-amber-300 font-bold" dir="ltr">GDPR</td><td class="p-3 font-mono" dir="ltr">General Data Protection Regulation</td><td class="p-3">اللائحة العامة لحماية البيانات (إطار قانوني دولي).</td></tr>
+              <tr class="hover:bg-slatebg-700/40"><td class="p-3 font-mono text-slate-500">—</td><td class="p-3 font-mono" dir="ltr">Anonymization</td><td class="p-3">إخفاء الهوية والتجهيل (مسح الاسم والرقم القومي).</td></tr>
+              <tr class="hover:bg-slatebg-700/40"><td class="p-3 font-mono text-slate-500">—</td><td class="p-3 font-mono" dir="ltr">Parallel Processing</td><td class="p-3">المعالجة المتوازية (توزيع العمليات على عدة معالجات).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <!-- تذييل نافذة القاموس -->
+      <div class="px-6 py-3.5 bg-slatebg-900 border-t border-slatebg-700 flex justify-end">
+        <button onclick="closeGlossaryModal()" type="button" class="px-5 py-2 rounded-xl bg-slatebg-800 hover:bg-slatebg-700 text-white border border-slatebg-700 font-bold text-sm transition">
+          إغلاق القاموس
+        </button>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
