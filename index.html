@@ -152,6 +152,17 @@
       </div>
 
       <!-- أزرار سريعة أثناء الاختبار أو المراجعة -->
+       <button
+        id="open-history-btn"
+        type="button"
+        onclick="openHistoryModal()"
+        class="px-3.5 py-2 rounded-xl bg-slatebg-800 hover:bg-slatebg-700 text-amber-300 border border-amber-400/40 hover:border-amber-400 text-xs sm:text-sm font-bold transition flex items-center gap-1.5 shadow-sm"
+      >
+        <span>📜</span>
+        <span>سجل نتائجي</span>
+        <span id="history-count-badge" class="px-1.5 py-0.5 rounded-full bg-amber-400 text-slatebg-950 font-black text-[11px]">0</span>
+      </button>
+
       <div id="header-actions" class="hidden flex items-center gap-2 sm:gap-3">
         <button
           id="header-summary-btn"
@@ -928,6 +939,9 @@
             <span class="px-3 py-1 rounded-lg bg-slatebg-900 text-brand-cyan border border-slatebg-700">
               المُجاب: <span id="answered-count" class="text-brand-emerald">0</span> / <span id="total-q-top">20</span>
             </span>
+            <span class="px-3 py-1 rounded-lg bg-slatebg-900 text-amber-300 border border-slatebg-700 mr-2 inline-flex items-center gap-1">
+              ⏱️<span id="quiz-timer" class="font-mono font-extrabold">00:00</span>
+           </span>
           </div>
         </div>
 
@@ -1052,6 +1066,9 @@
           <div class="bg-slatebg-900 border border-slatebg-700 rounded-2xl p-4">
             <div class="text-xs text-slate-400 mb-1">التقدير العام</div>
             <div id="final-grade" class="text-2xl font-black text-amber-400">-</div>
+            <div class="text-sm text-slate-300 font-bold mb-6">
+              الزمن المستغرق: <span id="final-time-taken" class="text-brand-cyan font-mono font-black">00:00</span>
+            </div>
           </div>
         </div>
 
@@ -1275,6 +1292,31 @@
     </div>
   </div>
 
+  <!-- نافذة سجل النتائج المحفوظة -->
+  <div id="history-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slatebg-800 border border-amber-400/40 rounded-3xl max-w-4xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-slatebg-900 border-b border-slatebg-700 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">📜</span>
+          <h3 class="text-base sm:text-xl font-black text-white">سجل نتائجي السابقة</h3>
+        </div>
+        <button type="button" onclick="closeHistoryModal()" class="w-9 h-9 rounded-xl bg-slatebg-800 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 flex items-center justify-center font-bold transition">✕</button>
+      </div>
+
+      <div id="history-modal-body" class="p-6 overflow-y-auto space-y-4">
+        <!-- يُملأ تلقائياً من JavaScript -->
+      </div>
+
+      <div class="px-6 py-4 bg-slatebg-900 border-t border-slatebg-700 flex flex-wrap items-center justify-between gap-3">
+        <button type="button" onclick="clearExamHistory()" class="px-4 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/40 font-bold text-xs sm:text-sm transition">
+          🗑️ مسح السجل بالكامل
+        </button>
+        <button type="button" onclick="closeHistoryModal()" class="px-4 py-2 rounded-xl bg-slatebg-800 hover:bg-slatebg-700 text-slate-200 border border-slatebg-700 font-bold text-xs sm:text-sm transition">
+          إغلاق
+        </button>
+      </div>
+    </div>
+  </div>
   <!-- ============================================================ -->
   <!-- التذييل (Footer)                                             -->
   <!-- ============================================================ -->
@@ -4158,6 +4200,125 @@
     let currentQuestionIndex = 0;
     let userAnswers = [];
 
+    // ===== متغيرات المؤقت =====
+    let timerInterval = null;
+    let elapsedSeconds = 0;
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function startQuizTimer() {
+      stopQuizTimer();
+      elapsedSeconds = 0;
+      const timerEl = document.getElementById('quiz-timer');
+      if (timerEl) timerEl.textContent = '00:00';
+      timerInterval = setInterval(() => {
+        elapsedSeconds++;
+        if (timerEl) timerEl.textContent = formatTime(elapsedSeconds);
+      }, 1000);
+    }
+
+    function stopQuizTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    // ===== دوال سجل النتائج (localStorage) =====
+    const HISTORY_KEY = 'ba_exam_history';
+
+    function getExamHistory() {
+      try {
+        return JSON.parse(localStorage.getItem(HISTORY_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function updateHistoryBadge() {
+      const badge = document.getElementById('history-count-badge');
+      if (badge) badge.textContent = getExamHistory().length;
+    }
+
+    function saveExamAttempt(entry) {
+      const history = getExamHistory();
+      history.unshift(entry);
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+      updateHistoryBadge();
+    }
+
+    window.openHistoryModal = function() {
+      const body = document.getElementById('history-modal-body');
+      const history = getExamHistory();
+
+      if (history.length === 0) {
+        body.innerHTML = `<div class="text-center py-10 text-slate-400 font-bold">لا توجد محاولات مسجلة بعد. ابدأ أي امتحان ليتم حفظ نتيجتك هنا تلقائياً!</div>`;
+      } else {
+        const best = Math.max(...history.map(h => h.percentage));
+        const avg = Math.round(history.reduce((s, h) => s + h.percentage, 0) / history.length);
+        body.innerHTML = `
+          <div class="grid grid-cols-3 gap-3 text-center mb-4">
+            <div class="bg-slatebg-900 border border-slatebg-700 rounded-2xl p-3">
+              <div class="text-xs text-slate-400">المحاولات</div>
+              <div class="text-xl font-black text-white">${history.length}</div>
+            </div>
+            <div class="bg-slatebg-900 border border-slatebg-700 rounded-2xl p-3">
+              <div class="text-xs text-slate-400">أعلى نسبة</div>
+              <div class="text-xl font-black text-brand-emerald">${best}%</div>
+            </div>
+            <div class="bg-slatebg-900 border border-slatebg-700 rounded-2xl p-3">
+              <div class="text-xs text-slate-400">المتوسط</div>
+              <div class="text-xl font-black text-brand-cyan">${avg}%</div>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-right text-xs sm:text-sm border-collapse">
+              <thead>
+                <tr class="bg-slatebg-900 text-slate-300 border-b border-slatebg-700">
+                  <th class="p-3">الطالب</th>
+                  <th class="p-3">الامتحان</th>
+                  <th class="p-3">الدرجة</th>
+                  <th class="p-3">النسبة</th>
+                  <th class="p-3">الوقت</th>
+                  <th class="p-3">التاريخ</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slatebg-700">
+                ${history.map(h => `
+                  <tr class="hover:bg-slatebg-900/50">
+                    <td class="p-3 font-bold text-white">${h.studentName}</td>
+                    <td class="p-3 text-slate-200">${h.chapterTitle}</td>
+                    <td class="p-3 font-bold text-brand-emerald">${h.score} / ${h.total}</td>
+                    <td class="p-3 font-bold text-brand-cyan">${h.percentage}%</td>
+                    <td class="p-3 font-mono text-amber-300">${h.timeTaken}</td>
+                    <td class="p-3 text-slate-400">${h.date}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+      document.getElementById('history-modal').classList.remove('hidden');
+    };
+
+    window.closeHistoryModal = function() {
+      document.getElementById('history-modal').classList.add('hidden');
+    };
+
+    window.clearExamHistory = function() {
+      if (confirm('هل أنت متأكد من مسح جميع النتائج المحفوظة؟')) {
+        localStorage.removeItem(HISTORY_KEY);
+        updateHistoryBadge();
+        openHistoryModal();
+      }
+    };
+
+
     // ==========================================
     // دوال التنقل وفتح النوافذ
     // ==========================================
@@ -4173,6 +4334,7 @@
       resultScreen.classList.add('hidden');
 
       if (screenName === 'home') {
+        stopQuizTimer();
         homeScreen.classList.remove('hidden');
         headerActions.classList.add('hidden');
         headerSubtitle.innerHTML = '<span dir="ltr" class="inline-block font-bold text-brand-cyan">Eng Rahma ayman</span> • المستوى الرابع - نظم معلومات الأعمال';
@@ -4383,6 +4545,7 @@
     // تهيئة الأحداث عند تحميل الصفحة
     // ==========================================
     document.addEventListener('DOMContentLoaded', () => {
+      updateHistoryBadge();
       try {
         const nameModal = document.getElementById('name-modal');
         const studentNameInput = document.getElementById('student-name-input');
@@ -4489,6 +4652,7 @@
           unansweredWarning.classList.add('hidden');
 
           showScreen('quiz');
+          startQuizTimer();
           renderQuestionNav();
           renderCurrentQuestion();
         }
@@ -4676,6 +4840,22 @@
             gradeText = 'يحتاج إلى مراجعة';
             badgeIcon = '📚';
           }
+
+          stopQuizTimer();
+          const timeTakenStr = formatTime(elapsedSeconds);
+          const finalTimeEl = document.getElementById('final-time-taken');
+          if (finalTimeEl) finalTimeEl.textContent = timeTakenStr;
+
+          saveExamAttempt({
+            studentName,
+            chapterTitle: chapter.shortTitle,
+            score,
+            total,
+            percentage,
+            grade: gradeText,
+            timeTaken: timeTakenStr,
+            date: new Date().toLocaleDateString('ar-EG')
+          });
 
           document.getElementById('result-badge-icon').textContent = badgeIcon;
           document.getElementById('result-chapter-badge').textContent = chapter.fullTitle;
